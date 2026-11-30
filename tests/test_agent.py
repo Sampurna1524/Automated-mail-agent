@@ -139,8 +139,9 @@ class MailerAndDailyLoopTests(unittest.TestCase):
             for rel in ("config/profile.json", "config/companies.json", "drafts/tailored_emails.json"):
                 (tmp_root / rel).write_text((REPO_ROOT / rel).read_text(encoding="utf-8"), encoding="utf-8")
 
-            args = parse_args(["--root", str(tmp_root), "--no-discover"])
-            exit_code = run_agent(args)
+            with patch.dict("os.environ", {"GITHUB_STEP_SUMMARY": ""}):
+                args = parse_args(["--root", str(tmp_root), "--no-discover"])
+                exit_code = run_agent(args)
             self.assertEqual(exit_code, 2)
 
     def test_llm_failover_falls_back_to_curated_draft_without_keys(self) -> None:
@@ -259,7 +260,15 @@ class MailerAndDailyLoopTests(unittest.TestCase):
                     return msg["Message-ID"]
 
             with (
-                patch.dict("os.environ", {"GMAIL_APP_PASSWORD": "test-app-password", "GEMINI_API_KEY": "", "GROQ_API_KEY": ""}),
+                patch.dict(
+                    "os.environ",
+                    {
+                        "GMAIL_APP_PASSWORD": "test-app-password",
+                        "GEMINI_API_KEY": "",
+                        "GROQ_API_KEY": "",
+                        "GITHUB_STEP_SUMMARY": "",
+                    },
+                ),
                 patch("src.agent.discover_new_companies", return_value=fake_discovered),
                 patch("src.agent.GmailMailer", FakeMailer),
             ):

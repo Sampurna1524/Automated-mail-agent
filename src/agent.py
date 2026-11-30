@@ -91,7 +91,8 @@ def write_github_summary(summary_lines: list[str]) -> None:
     summary_file = os.getenv("GITHUB_STEP_SUMMARY", "").strip()
     if not summary_file:
         return
-    Path(summary_file).write_text("\n".join(summary_lines) + "\n", encoding="utf-8")
+    with Path(summary_file).open("a", encoding="utf-8") as fh:
+        fh.write("\n".join(summary_lines) + "\n")
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
