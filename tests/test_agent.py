@@ -58,8 +58,8 @@ class ConfigAndDraftIntegrityTests(unittest.TestCase):
         careers_draft = resolve_draft(profile=profile, drafts_map=drafts_map, company=wadhwani, contact=careers)
         neha_draft = resolve_draft(profile=profile, drafts_map=drafts_map, company=wadhwani, contact=neha)
 
-        self.assertTrue(careers_draft.body.startswith("Hello Wadhwani AI Careers,"))
-        self.assertTrue(neha_draft.body.startswith("Hello Neha,"))
+        self.assertTrue(careers_draft.body.startswith("Dear Wadhwani AI Careers,"))
+        self.assertTrue(neha_draft.body.startswith("Dear Neha,"))
 
 
 class DiscoveryAndDynamicDraftTests(unittest.TestCase):
@@ -99,7 +99,7 @@ class DiscoveryAndDynamicDraftTests(unittest.TestCase):
         draft = build_dynamic_fallback_draft(profile=profile, company=comp, contact=comp.contacts[0])
         self.assertEqual(draft.source, "dynamic_template")
         self.assertIn("YOLOv8", draft.body)
-        self.assertTrue(draft.body.startswith("Hi Rohan,"))
+        self.assertTrue(draft.body.startswith("Dear Rohan,"))
         self.assertIn("VisionBot AI", draft.subject)
 
 

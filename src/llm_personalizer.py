@@ -53,32 +53,33 @@ def build_dynamic_fallback_draft(
         angle = "AI/ML & GenAI Engineering"
 
     if contact.role_type == "hr":
-        salutation = f"Hello {greeting}," if not greeting.lower().endswith("team") else f"Hello {greeting},"
-        subject = f"Application: {angle} Engineer — {profile['full_name']} ({company.company})"
+        salutation = f"Dear {greeting},"
+        subject = f"Application for {angle} Engineer — {profile['full_name']} ({company.company})"
         opening = (
-            f"I am reaching out to express my interest in {angle} and Python engineering roles at {company.company}. "
+            f"I am writing to express my interest in {angle} and Python engineering opportunities at {company.company}. "
             f"Your focus on {company.focus_area[:110].rstrip('.')} aligns closely with the production AI systems I build."
         )
     elif contact.role_type == "team_manager":
-        salutation = f"Hi {greeting},"
-        subject = f"{angle} Builder (Production RAG, CV & IEEE Best Paper) — {company.company}"
+        salutation = f"Dear {greeting},"
+        subject = f"{angle} Engineer (Production RAG, CV & IEEE Best Paper) — {company.company}"
         opening = (
-            f"I have been following what your engineering team at {company.company} is building around {company.focus_area[:110].rstrip('.')} "
-            "and would love to explore contributing to your AI/engineering team."
+            f"I have been following your engineering team's work at {company.company} in {company.focus_area[:110].rstrip('.')} "
+            "and am writing to inquire about contributing to your AI or engineering team."
         )
     else:
-        salutation = f"Hi {greeting},"
-        subject = f"Production {angle} Engineer — Interest in {company.company}"
+        salutation = f"Dear {greeting},"
+        subject = f"Production {angle} Engineer — {company.company}"
         opening = (
-            f"{company.company}'s work on {company.focus_area[:110].rstrip('.')} strongly resonates with my hands-on AI engineering background."
+            f"{company.company}'s work in {company.focus_area[:110].rstrip('.')} aligns closely with my applied AI engineering background, "
+            "and I am writing to express my interest in suitable openings on your team."
         )
 
     body = (
         f"{salutation}\n\n"
         f"{opening}\n\n"
         f"I am a 2026 B.Tech CSE (AIML) graduate from Amity University Mumbai (CGPA 8.54, Rank 23). {highlight}\n\n"
-        f"I have attached my resume for your review and would welcome a brief conversation about how I can add value at {company.company}.\n\n"
-        "Best regards,\n"
+        f"Please find my resume attached for your consideration. I would welcome the opportunity to discuss how I can contribute to {company.company}.\n\n"
+        "Sincerely,\n"
         f"{profile['full_name']}\n"
         f"{profile['phone']} | {profile['sender_email']}\n"
         f"LinkedIn: {profile['linkedin']} | GitHub: {profile['github']}"
@@ -99,7 +100,7 @@ def _build_prompt(
         "1. Use ONLY facts present in the Candidate Profile and Base Draft below. Never invent jobs, metrics, degrees, or URLs.\n"
         "2. Tailor the opening and highlight selection specifically to the Target Company's Focus Area and the Recipient's Role Type "
         "(hr = concise qualification + availability; hiring_manager = end-to-end ownership & shipped metrics; team_manager = technical peer-level stack alignment).\n"
-        "3. Keep the email concise (130-190 words), natural, and confident.\n"
+        "3. Keep the email concise (130-190 words), formal, polite, and direct—written as an executive-ready cold outreach email (use 'Dear ...' and 'Sincerely,', avoid casual slang or exclamation marks).\n"
         "4. Never include placeholder brackets like [Name] or {Company}.\n"
         "5. Always mention that Sampurna's resume is attached and preserve Sampurna's contact footer.\n"
         "6. Return ONLY a JSON object with exact keys: \"subject\" and \"body\".\n\n"
