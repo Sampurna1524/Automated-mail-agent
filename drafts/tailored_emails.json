@@ -1,0 +1,202 @@
+{
+  "qure-ai": {
+    "hr": {
+      "subject": "Application: AI/ML & Computer Vision Engineer — Sampurna Roy (3 Medical AI Papers, IEEE Best Paper)",
+      "body": "Hello Qure.ai Talent Team,\n\nI am writing to express my interest in AI/ML and Computer Vision Engineer opportunities with Qure.ai in Mumbai.\n\nCurrently, I work as an AI/ML Developer at Selec Controls Pvt. Ltd., where I built a production YOLOv8 + OpenCV visual inspection pipeline (tested across 1,000 units) alongside a multimodal RAG assistant (SELTALKS) using Gemini Vision, LangChain, and FAISS. Prior to this, I completed my B.Tech in CSE (AIML) from Amity University Mumbai (CGPA 8.54, Rank 23) and built edge computer vision pipelines for Roboserv4i's DuctBot robot.\n\nWhat excites me most about Qure.ai is your clinical impact in radiology diagnostics—an area I have actively researched through 3 peer-reviewed publications on brain tumor prognosis (Taylor & Francis, 2025) and longitudinal Alzheimer's MRI staging using hybrid RL + Spatio-Temporal GNNs (98.2% ADNI accuracy; Best Paper, IEEE ICETET-SIP-25).\n\nI have attached my resume for your review and would welcome a conversation.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | connect.sampurnacs@gmail.com\nLinkedIn: https://linkedin.com/in/sampurna-roy | GitHub: https://github.com/Sampurna1524"
+    },
+    "team_manager": {
+      "subject": "Medical Imaging AI & CV Engineer (98.2% ADNI MRI, IEEE Best Paper) — Interest in Qure.ai Research/Eng",
+      "body": "Hi Preetham,\n\nI have been following Qure.ai's diagnostic radiology models—particularly how your research team translates deep learning into clinical-grade X-ray and CT/MRI triage.\n\nI am a Mumbai-based AI/ML Developer at Selec Controls Pvt. Ltd. (B.Tech CSE-AIML, Amity University Mumbai, 8.54 CGPA). My background bridges medical imaging research and production computer vision:\n- Published 3 papers on neuroimaging & oncology, including hybrid RL + ST-GNN + VAE + SimCLR for Alzheimer's MRI progression (98.2% ADNI accuracy, IEEE ICETET-SIP-25 Best Paper) and explainable multimodal CNN/Transformer + GradCAM staging (ETASR, Feb 2026).\n- Shipped an automated OpenCV + YOLOv8 PCB inspection pipeline tested on 1,000 units and a multimodal RAG/OCR suite with LLM-as-a-Judge verification.\n\nI would love to contribute to Qure.ai's AI Research or Computer Vision engineering team in Mumbai. My resume is attached.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    },
+    "hiring_manager": {
+      "subject": "AI/ML & Medical Imaging Engineer (Mumbai) — Sampurna Roy | 3 Publications + Production CV",
+      "body": "Hi Prashant,\n\nQure.ai's work scaling radiology AI globally from Mumbai has been a major inspiration behind my focus on medical computer vision.\n\nI am an AI/ML Developer at Selec Controls Pvt. Ltd. (graduated 2026 in B.Tech CSE-AIML, Rank 23) with both production CV delivery (OpenCV + YOLOv8 inspection tested on 1,000 units; multimodal RAG with Gemini Vision OCR) and 3 published neuroimaging/oncology papers—including an IEEE Best Paper (98.2% ADNI MRI accuracy) and an explainable GradCAM/Transformer staging study.\n\nIf Qure.ai's Mumbai AI or CV engineering teams have openings where a builder with medical imaging research depth can add immediate value, I would be grateful for a brief chat. Resume attached.\n\nWarm regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    }
+  },
+  "wadhwani-ai": {
+    "hr": {
+      "subject": "Application: Applied AI / ML Engineer (Mumbai) — Sampurna Roy",
+      "body": "Hello {recipient_greeting},\n\nI am reaching out to apply for Applied AI / Machine Learning Engineer roles at Wadhwani AI in Mumbai.\n\nI am currently an AI/ML Developer at Selec Controls Pvt. Ltd. and a 2026 B.Tech CSE (AIML) graduate from Amity University Mumbai (CGPA 8.54, Rank 23). My experience spans edge-deployed computer vision (multi-threaded YOLO/OpenCV inference on Raspberry Pi for Roboserv4i's DuctBot, Winner at IIT Mandi's Hive 3.0 Pitch Challenge), production RAG and Text-to-SQL assistants (LangChain, Gemini, Groq, FAISS), and 3 peer-reviewed healthcare AI publications (including IEEE Best Paper).\n\nWadhwani AI's mission to deploy robust AI in real-world healthcare and public-sector environments strongly resonates with my work. I have attached my resume and would appreciate the opportunity to connect.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | connect.sampurnacs@gmail.com\nLinkedIn: https://linkedin.com/in/sampurna-roy | GitHub: https://github.com/Sampurna1524"
+    },
+    "team_manager": {
+      "subject": "Applied AI & Edge CV Engineer (IEEE Best Paper + Raspberry Pi YOLO) — Wadhwani AI",
+      "body": "Hi Dr. Raval,\n\nI deeply admire Wadhwani AI's engineering rigor in building AI models that operate reliably under real-world field constraints.\n\nAs an AI/ML Developer at Selec Controls Pvt. Ltd. (and former Python Developer Intern at Roboserv4i), I have focused on making ML work outside clean lab setups:\n- Edge Computer Vision: Built a multi-threaded YOLO + OpenCV pipeline on Raspberry Pi for Roboserv4i's DuctBot robot and a YOLOv8/OpenCV inspection system tested on 1,000 units.\n- Production LLM Systems: Shipped multimodal RAG (FAISS + Gemini Vision) with an LLM-as-a-Judge grounding score and a scikit-learn TF-IDF field-engineer diagnostic copilot.\n- Healthcare AI Research: Published 3 papers (Taylor & Francis, IEEE Best Paper, ETASR) on brain tumor prognosis and explainable Alzheimer's MRI staging.\n\nI would love to explore contributing to your AI/ML science team in Mumbai. My resume is attached.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    },
+    "hiring_manager": {
+      "subject": "AI/ML & Full-Stack Python Engineer (Mumbai) — Sampurna Roy",
+      "body": "Hi Abhishek,\n\nI am reaching out regarding AI/ML and Applied Engineering roles on your Product & Engineering team at Wadhwani AI in Mumbai.\n\nAt Selec Controls Pvt. Ltd., I own end-to-end AI systems from data pipelines to deployment—including SELTALKS (Flask/LangChain/FAISS multimodal RAG with RBAC and prompt-injection guards), a Streamlit field-service copilot, a Text-to-SQL production assistant, and an automated OpenCV/YOLOv8 vision pipeline tested on 1,000 units. Previously at Roboserv4i, I optimized real-time YOLO inference on Raspberry Pi with encrypted Amazon RDS logging.\n\nI would be excited to bring this full-stack ML execution to Wadhwani AI. Resume attached for your review.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    }
+  },
+  "arya-ai": {
+    "hr": {
+      "subject": "Application: AI/ML Engineer / Data Scientist (Mumbai) — Sampurna Roy",
+      "body": "Hello Arya.ai People Team,\n\nI am writing to express my interest in AI/ML Engineer and Data Scientist roles at Arya.ai in Mumbai.\n\nI currently work as an AI/ML Developer at Selec Controls Pvt. Ltd. after graduating in B.Tech CSE (AIML) from Amity University Mumbai (CGPA 8.54, Rank 23) and earning the IBM Data Science Professional Certificate. My recent work includes multimodal RAG with an LLM-as-a-Judge grounding layer (0–100%), Text-to-SQL pipelines eliminating hallucinated metrics, and explainable deep learning research (CNN/Transformer + XGBoost with GradCAM/attention, ETASR 2026).\n\nArya.ai's focus on reliable, explainable enterprise AI aligns directly with the verification and interpretability problems I enjoy solving. My resume is attached.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    },
+    "hiring_manager": {
+      "subject": "Explainable AI & Production LLM/ML Engineer (Mumbai) — Sampurna Roy",
+      "body": "Hello Arya.ai Engineering Team,\n\nI have been following Arya.ai's work on autonomous, explainable deep learning systems for enterprise and BFSI workflows in Mumbai.\n\nAs an AI/ML Developer at Selec Controls Pvt. Ltd., I build high-trust production AI—combining multimodal RAG (Gemini, LangChain, FAISS) with an LLM-as-a-Judge context scorer, prompt-injection guards, role-based access, and Text-to-SQL over SQLite to prevent hallucinated numbers. On the research side, I have published 3 papers, including an explainable multimodal GradCAM/Transformer framework (ETASR, Feb 2026) and an IEEE Best Paper.\n\nI would welcome the chance to discuss how I can contribute to Arya.ai's ML engineering team. Resume attached.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    }
+  },
+  "quidich-innovation-labs": {
+    "hr": {
+      "subject": "Application: Computer Vision / AI Engineer (Mumbai) — Sampurna Roy",
+      "body": "Hello Quidich Talent Team,\n\nI am writing to apply for Computer Vision and AI/ML Engineer roles at Quidich Innovation Labs in Mumbai.\n\nI have hands-on experience building real-time computer vision systems from prototype to production: at Selec Controls Pvt. Ltd., I engineered an OpenCV + YOLOv8 inspection pipeline tested on 1,000 hardware units with a live visual GUI, and at Roboserv4i, I built a real-time YOLO + OpenCV multi-camera streaming and defect-overlay pipeline on Raspberry Pi for the DuctBot robot (Winner, IIT Mandi Hive 3.0 Pitch Challenge).\n\nQuidich's real-time CV and tracking technology in live sports broadcasts is right in my wheelhouse. I have attached my resume and would love to connect.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    },
+    "hiring_manager": {
+      "subject": "Real-Time Computer Vision Engineer (YOLOv8, OpenCV, Multi-Camera Edge) — Quidich",
+      "body": "Hi Rahat,\n\nQuidich's computer vision and drone-tracking tech for live sports broadcasts is some of the coolest applied CV engineering in Mumbai.\n\nI am an AI/ML Developer at Selec Controls (B.Tech CSE-AIML, Amity Mumbai, 8.54 CGPA). Recently I shipped a YOLOv8 + OpenCV inspection pipeline (HSV masking, contour/spatial analysis, multi-angle detection across 1,000 units), and at Roboserv4i I built a multi-threaded YOLO + OpenCV live video inference and multi-camera streaming pipeline on Raspberry Pi for DuctBot.\n\nIf your Mumbai CV engineering team is looking for someone who loves low-latency detection and tracking pipelines, I would love to chat. Resume attached.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    }
+  },
+  "fractal-analytics": {
+    "hr": {
+      "subject": "Application: AI/ML Engineer / Data Scientist (Mumbai) — Sampurna Roy",
+      "body": "Hello Fractal Hiring Team,\n\nI am reaching out to express my interest in Data Scientist, AI/ML Engineer, and GenAI roles at Fractal Analytics in Mumbai.\n\nI am an AI/ML Developer at Selec Controls Pvt. Ltd. (B.Tech CSE-AIML, Amity University Mumbai, CGPA 8.54, Rank 23) and hold the IBM Data Science Professional Certificate. At Selec Controls, I built a production GenAI suite—including a multimodal RAG assistant (Flask, Gemini, LangChain, FAISS) with an LLM-as-a-Judge scoring layer, a TF-IDF diagnostic copilot, and a LangChain + Groq Text-to-SQL analytics assistant.\n\nI also bring 3 peer-reviewed ML publications (including an IEEE Best Paper Award) and strong Python, SQL, PyTorch, and TensorFlow skills. My resume is attached for your consideration.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | connect.sampurnacs@gmail.com\nLinkedIn: https://linkedin.com/in/sampurna-roy | GitHub: https://github.com/Sampurna1524"
+    }
+  },
+  "synergetics-india": {
+    "hr": {
+      "subject": "Application: AI/ML & Python Data Engineer (Mumbai) — Sampurna Roy",
+      "body": "Hi Nisha,\n\nI am writing to express my interest in AI/ML Engineer, GenAI Developer, or Python Data Engineering roles with Synergetics India in Mumbai.\n\nI currently work as an AI/ML Developer at Selec Controls Pvt. Ltd., building production Python applications across Flask, FastAPI, Streamlit, LangChain, FAISS, and SQLite/MySQL/Amazon RDS—alongside full-stack REST API experience from my internship at FoundIt (Java Spring Boot, MySQL, Gemini chatbot). I graduated in 2026 in B.Tech CSE (AIML) with an 8.54 CGPA (Rank 23) and completed the IBM Data Science Professional Certificate.\n\nI have attached my resume and would welcome the chance to discuss open roles on your Mumbai engineering teams.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    },
+    "hiring_manager": {
+      "subject": "Production GenAI & Python/SQL Engineer (Mumbai) — Sampurna Roy",
+      "body": "Hello Synergetics Engineering Team,\n\nI am an AI/ML Developer based in Thane/Mumbai looking to contribute to Synergetics India's enterprise AI and cloud data engineering projects.\n\nAt Selec Controls Pvt. Ltd., I built end-to-end production apps including a multimodal RAG chatbot (Flask, Gemini, LangChain, FAISS, RBAC, prompt-injection guards) and a Text-to-SQL reporting assistant over SQLite, plus a YOLOv8/OpenCV inspection pipeline. Previously, I interned at FoundIt (Java Spring Boot + MySQL + Gemini recommendations) and Roboserv4i (Python/YOLO/Amazon RDS).\n\nI would love to connect with a team manager regarding relevant openings. Resume attached.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    }
+  },
+  "frappe": {
+    "hr": {
+      "subject": "Application: Python / AI Software Engineer (Mumbai / Remote) — Sampurna Roy",
+      "body": "Hello Frappe Hiring Team,\n\nI have long admired Frappe's open-source culture and engineering craft around ERPNext and the Frappe Framework, and I would love to apply for Python or AI Engineering roles.\n\nI am currently an AI/ML Developer at Selec Controls Pvt. Ltd., where I build production Python web systems (Flask, FastAPI, Streamlit, SQLite/SQL) including a multimodal RAG assistant with live admin correction loops, a Text-to-SQL assistant that syncs directly with production Excel/DB records, and role-based auth. Previously, I built full-stack e-commerce REST APIs at FoundIt and robotics data pipelines (SQLite/Amazon RDS) at Roboserv4i.\n\nI am based in Thane/Mumbai, comfortable working hybrid or remote, and have attached my resume.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    },
+    "team_manager": {
+      "subject": "Python & Applied AI Engineer (Flask/FastAPI/Text-to-SQL) — Interest in Frappe Engineering",
+      "body": "Hi Shivam,\n\nI have been following Frappe's product engineering out of Mumbai and love how cleanly your team builds full-stack Python frameworks and enterprise workflows.\n\nI am an AI/ML Developer at Selec Controls Pvt. Ltd. where I built production Python/SQL tools from scratch—including a Text-to-SQL assistant (LangChain + Groq over SQLite with RBAC), a multimodal RAG diagnostic app with live index updates (Flask, FAISS, Gemini), and ScoutAI (FastAPI, Playwright, Pydantic). I also interned at FoundIt building REST APIs and at Roboserv4i building Python/RDS inspection pipelines.\n\nI would love to hear if your engineering team is looking for a Python/AI builder in Mumbai or remote. Resume attached.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    }
+  },
+  "talentica-software": {
+    "hr": {
+      "subject": "Application: AI/ML & GenAI Engineer (Pune) — Sampurna Roy",
+      "body": "Hello Talentica Careers Team,\n\nI am writing to apply for AI/ML Engineer and GenAI Product Engineering roles at Talentica Software in Pune.\n\nI currently work as an AI/ML Developer at Selec Controls Pvt. Ltd., shipping production AI systems end-to-end: a multimodal RAG suite (Flask, Gemini, LangChain, FAISS) with LLM-as-a-Judge scoring and prompt-injection guards, a LangChain + Groq Text-to-SQL assistant, and a YOLOv8/OpenCV PCB inspection pipeline tested on 1,000 units. I also built ScoutAI (FastAPI, Playwright, Gemini->Groq failover) and hold 3 published ML papers (including an IEEE Best Paper).\n\nTalentica's deep-tech product engineering for fast-moving AI startups is an ideal fit for my zero-to-one execution style. Resume attached.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    },
+    "hiring_manager": {
+      "subject": "0-to-1 AI/ML Product Engineer (RAG, Text-to-SQL, CV) — Talentica Software Pune",
+      "body": "Hi Nitin,\n\nTalentica's track record building core AI/ML products for global tech startups out of Pune strongly resonates with how I like to work.\n\nAs an AI/ML Developer at Selec Controls Pvt. Ltd., I have taken four distinct AI products from prototype to production—covering multimodal RAG (Gemini Vision + FAISS + LLM-as-a-Judge), Text-to-SQL analytics, TF-IDF search copilots, and YOLOv8/OpenCV inspection across 1,000 units—alongside building ScoutAI (FastAPI + Playwright) and publishing 3 ML papers (IEEE Best Paper).\n\nI am eager to relocate to Pune and would appreciate the chance to connect with your engineering leaders. My resume is attached.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    }
+  },
+  "muks-robotics": {
+    "hr": {
+      "subject": "Application: AI/ML, Computer Vision & Robotics Engineer (Pune) — Sampurna Roy",
+      "body": "Hello Muks Robotics HR Team,\n\nI am writing to apply for AI/ML and Computer Vision Engineering roles with Dr. Mukesh Bangar's robotics team at Muks Robotics in Baner, Pune.\n\nI have direct industrial robotics AI experience: as a Python Developer Intern at Roboserv4i, I built the real-time YOLO + OpenCV defect-detection pipeline, multi-camera Kivy control GUI, and multi-threaded Raspberry Pi inference engine for the DuctBot inspection robot—which won the Hive 3.0 iHub Pitch Challenge at IIT Mandi (2025). Currently at Selec Controls Pvt. Ltd., I also built a YOLOv8 + OpenCV visual inspection pipeline tested on 1,000 units and a multimodal RAG diagnostic suite.\n\nI am excited to relocate to Pune and contribute to Muks Robotics' embodied AI systems. Resume attached.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    }
+  },
+  "e42-ai": {
+    "hiring_manager": {
+      "subject": "Agentic AI & Enterprise NLP Engineer (Pune) — Sampurna Roy",
+      "body": "Hi Animesh,\n\nI have been following E42.ai's platform for building enterprise cognitive AI workers out of Pune, and the architecture aligns closely with the systems I build.\n\nAt Selec Controls Pvt. Ltd., I built SELTALKS (a multimodal RAG platform with Gemini Vision OCR, FAISS, an LLM-as-a-Judge reliability scorer, admin 'Teach AI' live feedback loops, and prompt-injection guards) and a LangChain + Groq Text-to-SQL assistant over production SQLite databases. Outside work, I built ScoutAI—an autonomous Playwright + Gemini/Groq failover agent that crawls ATS portals and scores candidate fit.\n\nI would love to bring this production agentic AI experience to E42.ai in Pune. Resume attached.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    },
+    "hr": {
+      "subject": "Application: AI/ML & Agentic AI Engineer (Pune) — Sampurna Roy",
+      "body": "Hello E42.ai Talent Team,\n\nI am reaching out regarding AI/ML and NLP/Agentic AI Engineer roles at E42.ai in Pune.\n\nI am currently an AI/ML Developer at Selec Controls Pvt. Ltd. (B.Tech CSE-AIML, Amity University Mumbai, CGPA 8.54, Rank 23), where I shipped production multimodal RAG, TF-IDF diagnostic copilots, Text-to-SQL pipelines, and LLM-as-a-Judge guardrails. I also built ScoutAI (an autonomous FastAPI + Playwright + Gemini/Groq agent) and published 3 peer-reviewed AI papers (including an IEEE Best Paper Award).\n\nI have attached my resume and would be glad to speak with your Pune hiring team.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    }
+  },
+  "composio": {
+    "hr": {
+      "subject": "Application: AI / Agent Infrastructure Engineer (Remote) — Sampurna Roy",
+      "body": "Hello Composio Hiring Team,\n\nI have been following Composio's developer infrastructure for tool-calling AI agents and would love to apply for AI Engineer / Python Engineering roles.\n\nI build production agentic systems: recently I created ScoutAI (FastAPI, Playwright, Pydantic, Gemini 2.0 Flash -> Groq Llama 3.3 failover) to autonomously crawl ATS portals, score fit, and execute browser workflows with human-in-the-loop checkpoints. At Selec Controls Pvt. Ltd., I also shipped SELTALKS—a multimodal RAG assistant with LLM-as-a-Judge scoring, ticket-escalation tools, live index updates, multi-key rotation, and prompt-injection guards.\n\nMy resume is attached, and I would love to chat with your engineering team.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    }
+  },
+  "langfuse": {
+    "hr": {
+      "subject": "Application: AI / Forward Deployed / Product Engineer (Remote) — Sampurna Roy",
+      "body": "Hello Langfuse Team,\n\nI am reaching out to express my interest in AI / Product / Forward Deployed Engineering roles at Langfuse.\n\nIn my current role as an AI/ML Developer at Selec Controls Pvt. Ltd., I ran headfirst into LLM evaluation and observability challenges while shipping production RAG and Text-to-SQL assistants—which led me to build an LLM-as-a-Judge layer scoring every response (0–100%) against retrieved context, automated escalation alerts, an admin 'Teach AI' correction loop, and prompt-injection guards.\n\nI also built ScoutAI (FastAPI, Playwright, Gemini->Groq failover) and have strong Python, SQL, and full-stack skills. Resume attached!\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    },
+    "team_manager": {
+      "subject": "Builder of Production LLM-as-a-Judge & RAG Evals — Interest in Langfuse Engineering",
+      "body": "Hi Clemens,\n\nLangfuse's open-source approach to LLM tracing and evaluation resonates deeply with what I have been building in production.\n\nAt Selec Controls Pvt. Ltd., I built SELTALKS (a multimodal RAG system using Flask, Gemini, LangChain, and FAISS) and had to solve reliability in production: I implemented a 0–100% LLM-as-a-Judge context-grounding evaluator, automated ticket escalation, an admin 'Teach AI' feedback loop that injects verified fixes into the live index, multi-key rotation, and a LangChain + Groq Text-to-SQL assistant.\n\nI would love to contribute to Langfuse's engineering or developer-facing AI team remotely from India. Resume attached.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    }
+  },
+  "maxim-ai": {
+    "hr": {
+      "subject": "Application: AI/ML & LLM Evaluation Engineer (Remote) — Sampurna Roy",
+      "body": "Hello Maxim AI Careers Team,\n\nI am writing to apply for AI/ML and LLM Evaluation Engineering roles at Maxim AI.\n\nAt Selec Controls Pvt. Ltd., I built production LLM applications where evaluation and reliability were non-negotiable—including an LLM-as-a-Judge layer scoring responses (0–100%) against retrieved FAISS context, prompt-injection guards, multi-key rotation, and a Text-to-SQL pipeline designed to eliminate hallucinated production figures. I also built ScoutAI with a Gemini 2.0 Flash -> Groq Llama 3.3 failover chain.\n\nI am excited about Maxim AI's mission to make AI agent evaluation and simulation seamless, and have attached my resume.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    },
+    "hiring_manager": {
+      "subject": "Production LLM-as-a-Judge & Agent Reliability Builder — Maxim AI",
+      "body": "Hi Vaibhavi,\n\nI have been following Maxim AI's work on end-to-end LLM evaluation and agent simulation, and it directly mirrors the reliability problems I have solved in production.\n\nAs an AI/ML Developer at Selec Controls Pvt. Ltd., I shipped a multimodal RAG suite featuring a 0–100% LLM-as-a-Judge evaluator, prompt-injection safeguards, and a live 'Teach AI' correction loop—plus ScoutAI, an autonomous FastAPI + Playwright job agent with a Gemini/Groq failover chain. I also hold 3 ML publications (including an IEEE Best Paper).\n\nIf you are hiring AI/ML engineers remotely in India, I would love to connect. Resume attached.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    }
+  },
+  "portkey-ai": {
+    "hiring_manager": {
+      "subject": "AI Gateway & Multi-LLM Failover Builder — Interest in Portkey.ai",
+      "body": "Hi Rohit,\n\nPortkey's focus on reliable LLM routing, guardrails, and multi-provider gateways solves the exact pain points I ran into deploying production AI at Selec Controls Pvt. Ltd.\n\nOver the past year, I built multi-key rotation, prompt-injection guards, and an LLM-as-a-Judge (0–100%) context scorer for SELTALKS (our Flask/LangChain/FAISS multimodal RAG assistant), as well as a Gemini 2.0 Flash -> Groq Llama 3.3 failover chain in ScoutAI and a LangChain + Groq Text-to-SQL pipeline.\n\nI would love to contribute to Portkey's engineering or solutions AI team remotely from Mumbai. My resume is attached.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    }
+  },
+  "truefoundry": {
+    "hiring_manager": {
+      "subject": "Applied AI & LLMOps/Python Engineer (Remote) — Sampurna Roy",
+      "body": "Hi Nikunj,\n\nTrueFoundry's platform for taking LLMs and ML models smoothly into enterprise production strongly aligns with my engineering background.\n\nAt Selec Controls Pvt. Ltd., I built and deployed four production AI systems—spanning multimodal RAG (Flask, LangChain, FAISS, Gemini Vision), Text-to-SQL over SQLite, TF-IDF diagnostic search, and YOLOv8/OpenCV inspection—and previously optimized real-time YOLO inference on Raspberry Pi with Amazon RDS logging at Roboserv4i.\n\nI would love to explore AI/ML or Applied Engineering roles at TrueFoundry. Resume attached for your review.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    },
+    "team_manager": {
+      "subject": "Production RAG, Multi-Key Failover & Edge ML Engineer — TrueFoundry",
+      "body": "Hi Abhishek,\n\nI have been following TrueFoundry's LLMOps and AI Gateway engineering and would love to connect regarding Applied AI or MLOps/Python roles.\n\nIn production at Selec Controls Pvt. Ltd., I implemented multi-key rotation, prompt-injection guards, LLM-as-a-Judge grounding checks, and Text-to-SQL pipelines—and at Roboserv4i I multi-threaded YOLO/OpenCV inference on Raspberry Pi with encrypted Amazon RDS traceability. I also built ScoutAI (FastAPI, Playwright, Gemini->Groq failover).\n\nI have attached my resume and would welcome the chance to chat with your engineering team.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    }
+  },
+  "unsloth-ai": {
+    "team_manager": {
+      "subject": "Deep Learning & PyTorch/RL/GNN Researcher + Production AI Engineer — Unsloth AI",
+      "body": "Hi Daniel,\n\nUnsloth's impact on making open-source LLM fine-tuning fast and accessible is incredible, and I would love to explore contributing to your ML engineering team.\n\nMy background blends deep learning research and production AI systems: I have published 3 peer-reviewed papers (Taylor & Francis, IEEE ICETET-SIP-25 Best Paper, ETASR) using PyTorch, TensorFlow, Hybrid RL + Spatio-Temporal GNNs + VAE + SimCLR (98.2% ADNI accuracy), and explainable Transformer/CNN + GradCAM architectures. In industry, I build production Python/RAG/Text-to-SQL and YOLOv8/OpenCV systems at Selec Controls Pvt. Ltd.\n\nI have attached my resume and would love to chat if you have remote ML engineering openings.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    },
+    "hr": {
+      "subject": "Application: ML / Deep Learning Engineer (Remote) — Sampurna Roy",
+      "body": "Hello Unsloth AI Team,\n\nI am writing to express my interest in remote Machine Learning and AI Engineering roles at Unsloth AI.\n\nI am a 2026 B.Tech CSE (AIML) graduate (CGPA 8.54, Rank 23) currently working as an AI/ML Developer at Selec Controls Pvt. Ltd. I combine 3 peer-reviewed Deep Learning publications (including an IEEE Best Paper in PyTorch/RL/GNNs) with hands-on production LLM/RAG/Text-to-SQL and edge inference optimization experience.\n\nMy resume is attached for your review, and I would love to connect.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    }
+  },
+  "posthog": {
+    "hr": {
+      "subject": "Application: Product / AI / Data Engineer (Remote) — Sampurna Roy",
+      "body": "Hello PostHog Talent Team,\n\nI love how PostHog builds developer-first analytics and ships fast in the open, and I am applying for remote Product, Data, or AI Engineering roles.\n\nAt Selec Controls Pvt. Ltd., I built end-to-end Python/SQL tools including a Text-to-SQL assistant (LangChain + Groq over SQLite) so operators can query production defect data without hallucinated metrics, alongside a multimodal RAG assistant (Flask, FAISS, Gemini) and a Streamlit diagnostic copilot. Previously at FoundIt, I built an e-commerce analytics dashboard with Gemini insights and Spring Boot REST APIs.\n\nMy resume is attached and I would be thrilled to interview.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    },
+    "team_manager": {
+      "subject": "Full-Stack Python, Text-to-SQL & AI Product Builder — PostHog",
+      "body": "Hi Tim,\n\nI have been following PostHog's engineering handbook and AI tooling, and I would love to contribute as a remote Product/AI Engineer.\n\nI enjoy owning products end-to-end: at Selec Controls Pvt. Ltd., I built a Text-to-SQL production analytics assistant (LangChain + Groq + SQLite), a multimodal RAG diagnostic app (Flask + FAISS + LLM-as-a-Judge), and an automated CV inspection pipeline. On the side, I built ScoutAI (FastAPI, Playwright, Pydantic, Gemini/Groq failover) to automate ATS crawling and scoring.\n\nResume attached—would love to connect if your team is hiring builders.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    },
+    "hiring_manager": {
+      "subject": "Product-Minded AI & Python/SQL Engineer (Remote) — Sampurna Roy",
+      "body": "Hi James,\n\nPostHog's transparent engineering culture and rapid product velocity are exactly the environment I thrive in.\n\nI am an AI/ML Developer at Selec Controls Pvt. Ltd. where I built four production internal tools—from Text-to-SQL analytics and Streamlit copilots to a multimodal RAG suite with live admin feedback loops—plus a Playwright/FastAPI autonomous engine (ScoutAI) and an IEEE Best Paper in ML. I have attached my resume and would love to be considered for remote engineering roles.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    }
+  },
+  "supabase": {
+    "hr": {
+      "subject": "Application: AI / Python / Full-Stack Engineer (Remote) — Sampurna Roy",
+      "body": "Hello Supabase Careers Team,\n\nI am writing to express my interest in remote AI, Python, or Developer-focused Engineering roles at Supabase.\n\nI work extensively at the intersection of databases and AI: at Selec Controls Pvt. Ltd., I built a LangChain + Groq Text-to-SQL pipeline over SQLite with role-based access control and a multimodal RAG system powered by FAISS and Gemini Vision. Previously, I managed MySQL/Amazon RDS inspection pipelines at Roboserv4i and built Java Spring Boot/MySQL REST APIs at FoundIt.\n\nMy resume is attached, and I would be excited to connect with your hiring team.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    },
+    "team_manager": {
+      "subject": "Vector Search, Text-to-SQL & Full-Stack AI Engineer — Supabase",
+      "body": "Hi Ant,\n\nSupabase's fusion of Postgres, pgvector, and developer-first AI tooling is right in line with the systems I love building.\n\nAs an AI/ML Developer at Selec Controls Pvt. Ltd., I built production vector-retrieval pipelines (FAISS + Gemini Vision OCR with live zero-restart index updates), Text-to-SQL over relational schemas to prevent LLM hallucinations, and ScoutAI (FastAPI + Playwright + Pydantic). I also worked with Amazon RDS/SQLite/MySQL across Roboserv4i and FoundIt.\n\nIf your team has remote roles for engineers bridging AI and data systems, I would love to chat. Resume attached.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    },
+    "hiring_manager": {
+      "subject": "AI & Database-First Python Engineer (Remote) — Sampurna Roy",
+      "body": "Hi Paul,\n\nI have been following Supabase's growth as the default backend for AI apps and would love to apply for remote AI or Backend/Full-Stack Engineering roles.\n\nCurrently at Selec Controls Pvt. Ltd., I ship production RAG (FAISS, LangChain, Gemini), Text-to-SQL over SQLite with RBAC, and automated CV inspection systems—building on prior internships at FoundIt (REST APIs, MySQL, Gemini) and Roboserv4i (Python, Amazon RDS). My resume is attached for your review.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    }
+  },
+  "sarvam-ai": {
+    "hr": {
+      "subject": "Application: AI/ML & Applied GenAI Engineer — Sampurna Roy",
+      "body": "Hello Sarvam AI Careers Team,\n\nI am writing to apply for AI/ML and Applied GenAI Engineering roles at Sarvam AI.\n\nI am an AI/ML Developer at Selec Controls Pvt. Ltd. (B.Tech CSE-AIML, Amity University Mumbai, CGPA 8.54, Rank 23), where I built a multimodal RAG suite (Flask, Gemini, LangChain, FAISS) with LLM-as-a-Judge evaluation, a TF-IDF diagnostic copilot, and a Text-to-SQL production assistant. I also bring audio/speech ML experience (BirdCLEF MFCC + CNN classification) and 3 peer-reviewed ML papers (IEEE Best Paper Award).\n\nSarvam AI's work building sovereign AI and voice/LLM systems for India is deeply exciting. My resume is attached.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    },
+    "hiring_manager": {
+      "subject": "Multimodal RAG, Speech ML & Production LLM Engineer — Sarvam AI",
+      "body": "Hello Sarvam AI Engineering Team,\n\nI have been following Sarvam AI's rapid progress on Indian foundational models and voice-first enterprise AI, and would love to contribute as an AI/ML Engineer.\n\nAt Selec Controls Pvt. Ltd., I built end-to-end production GenAI systems—multimodal RAG over complex PDFs/wiring diagrams, LLM-as-a-Judge context scoring, Text-to-SQL pipelines, and prompt-injection guards—alongside speech/audio CNN modeling (MFCC + TensorFlow) and 3 published deep learning papers (IEEE Best Paper).\n\nI have attached my resume and would welcome the chance to connect with a team lead.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    }
+  },
+  "niramai": {
+    "team_manager": {
+      "subject": "Medical Imaging & Explainable AI Researcher/Engineer (3 Papers, IEEE Best Paper) — Niramai",
+      "body": "Hi Dr. Manjunath,\n\nNiramai's Thermalytix work using non-invasive AI imaging for early cancer screening is truly inspiring, and closely matches my research focus.\n\nI am an AI/ML Developer at Selec Controls Pvt. Ltd. (B.Tech CSE-AIML, Amity Mumbai, 8.54 CGPA) with 3 published papers in medical imaging & oncology:\n- Adaptive ML for tailored brain tumor prognosis (Taylor & Francis, June 2025)\n- Hybrid RL + ST-GNN + VAE + SimCLR for Alzheimer's MRI progression (98.2% ADNI accuracy; Best Paper, IEEE ICETET-SIP-25)\n- NeuroFusion explainable multimodal staging with GradCAM & attention (ETASR, Feb 2026)\n\nIn industry, I also ship production OpenCV + YOLOv8 inspection pipelines (1,000 units tested) and edge YOLO inference on Raspberry Pi. I would be honored to contribute to Niramai's AI/CV team. Resume attached.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    },
+    "hr": {
+      "subject": "Application: AI/ML & Computer Vision Engineer (Medical AI) — Sampurna Roy",
+      "body": "Hello Niramai Team,\n\nI am writing to express my interest in AI/ML and Computer Vision Engineer roles at Niramai Health Analytix.\n\nI bring both production computer vision engineering (OpenCV + YOLOv8 inspection systems tested on 1,000 units at Selec Controls; real-time YOLO on Raspberry Pi at Roboserv4i) and 3 peer-reviewed publications in medical imaging AI—including brain tumor prognosis (Taylor & Francis) and explainable GradCAM/Transformer neuroimaging (ETASR, IEEE Best Paper).\n\nI have attached my resume and would welcome a conversation with your AI/CV hiring team.\n\nBest regards,\nSampurna Roy\n+91-8355890319 | https://linkedin.com/in/sampurna-roy | https://github.com/Sampurna1524"
+    }
+  }
+}

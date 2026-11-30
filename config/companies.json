@@ -1,0 +1,550 @@
+{
+  "metadata": {
+    "total_companies": 20,
+    "regions": ["Mumbai (Onsite/Hybrid)", "Pune (Onsite/Hybrid)", "Remote (India & Global)"],
+    "note": "All email addresses were collected from public company pages, GitHub/developer disclosures, research papers, or public hiring listings."
+  },
+  "companies": [
+    {
+      "id": "qure-ai",
+      "company": "Qure.ai",
+      "location": "Mumbai, India",
+      "work_mode": "onsite_mumbai",
+      "website": "https://www.qure.ai",
+      "focus_area": "Medical imaging AI (radiology X-ray, CT, MRI computer vision diagnostics)",
+      "target_roles": ["AI/ML Engineer", "Computer Vision Engineer", "Deep Learning Research Engineer"],
+      "why_sampurna_fits": "Published 3 peer-reviewed papers on brain tumor prognosis and Alzheimer's MRI staging (98.2% accuracy with hybrid RL + ST-GNN, IEEE ICETET-SIP-25 Best Paper) alongside production OpenCV + YOLOv8 inspection pipelines.",
+      "contacts": [
+        {
+          "name": "Qure.ai Careers Team",
+          "title": "Talent Acquisition / HR",
+          "role_type": "hr",
+          "email": "careers@qure.ai",
+          "source": "qure.ai public careers listing"
+        },
+        {
+          "name": "Qure.ai HR Team",
+          "title": "Human Resources",
+          "role_type": "hr",
+          "email": "hr@qure.ai",
+          "source": "public HR contact listing"
+        },
+        {
+          "name": "Preetham Putha",
+          "title": "Chief AI Officer, Research",
+          "role_type": "team_manager",
+          "email": "preetham.putha@qure.ai",
+          "source": "OpenReview / public research publication"
+        },
+        {
+          "name": "Prashant Warier",
+          "title": "Co-founder & CEO",
+          "role_type": "hiring_manager",
+          "email": "prashant.warier@qure.ai",
+          "source": "qure.ai public leadership contact"
+        }
+      ]
+    },
+    {
+      "id": "wadhwani-ai",
+      "company": "Wadhwani AI",
+      "location": "Mumbai, India",
+      "work_mode": "onsite_mumbai",
+      "website": "https://www.wadhwaniai.org",
+      "focus_area": "Applied AI, Computer Vision & ML solutions for healthcare, agriculture, and public systems",
+      "target_roles": ["Machine Learning Engineer", "Applied AI Scientist", "Computer Vision Engineer"],
+      "why_sampurna_fits": "Built edge-deployed real-time YOLO/OpenCV inference on Raspberry Pi (Roboserv4i DuctBot), production multimodal RAG + Text-to-SQL systems at Selec Controls, and published medical AI research.",
+      "contacts": [
+        {
+          "name": "Wadhwani AI Careers",
+          "title": "Talent Acquisition",
+          "role_type": "hr",
+          "email": "careers@wadhwaniai.org",
+          "source": "wadhwaniai.org careers page"
+        },
+        {
+          "name": "Neha Vats",
+          "title": "Associate Director – HR",
+          "role_type": "hr",
+          "email": "neha.vats@wadhwaniai.org",
+          "source": "wadhwaniai.org team directory"
+        },
+        {
+          "name": "Abhishek Kumar",
+          "title": "VP – Product and Engineering",
+          "role_type": "hiring_manager",
+          "email": "abhishek.kumar@wadhwaniai.org",
+          "source": "wadhwaniai.org team directory"
+        },
+        {
+          "name": "Dr. Alpan Raval",
+          "title": "Chief Scientist, AI/ML",
+          "role_type": "team_manager",
+          "email": "alpan.raval@wadhwaniai.org",
+          "source": "data.org / wadhwaniai.org leadership"
+        }
+      ]
+    },
+    {
+      "id": "arya-ai",
+      "company": "Arya.ai",
+      "location": "Mumbai, India",
+      "work_mode": "onsite_mumbai",
+      "website": "https://arya.ai",
+      "focus_area": "Enterprise Deep Learning, Explainable AI, and BFSI Autonomous AI Systems",
+      "target_roles": ["AI/ML Engineer", "Data Scientist", "Deep Learning Engineer"],
+      "why_sampurna_fits": "Experience building explainable multimodal deep learning (GradCAM/attention in ETASR 2026 paper), LLM-as-a-Judge evaluation layers, and production Python/LangChain/FAISS pipelines.",
+      "contacts": [
+        {
+          "name": "Arya.ai People Team",
+          "title": "People & Talent Operations",
+          "role_type": "hr",
+          "email": "people@arya.ai",
+          "source": "arya-ai.com public HR listing"
+        },
+        {
+          "name": "Arya.ai Engineering & Leadership",
+          "title": "AI Team Intake",
+          "role_type": "hiring_manager",
+          "email": "hello@arya.ai",
+          "source": "arya.ai contact page"
+        }
+      ]
+    },
+    {
+      "id": "quidich-innovation-labs",
+      "company": "Quidich Innovation Labs",
+      "location": "Mumbai, India",
+      "work_mode": "onsite_mumbai",
+      "website": "https://www.quidich.com",
+      "focus_area": "Real-time Computer Vision, Drone Tracking, and Broadcast Sports AI",
+      "target_roles": ["Computer Vision Engineer", "Python / AI Engineer", "ML Engineer"],
+      "why_sampurna_fits": "Hands-on real-time OpenCV + YOLOv8 object/defect detection (PCB inspection tested on 1,000 units and Roboserv4i DuctBot live video stream inference with multi-threaded edge optimization).",
+      "contacts": [
+        {
+          "name": "Quidich Careers Team",
+          "title": "HR / Talent Acquisition",
+          "role_type": "hr",
+          "email": "careers@quidich.com",
+          "source": "quidich.com careers page"
+        },
+        {
+          "name": "Rahat Kulshreshtha",
+          "title": "Co-Founder & Director",
+          "role_type": "hiring_manager",
+          "email": "rahat@quidich.com",
+          "source": "public speaker/company contact"
+        }
+      ]
+    },
+    {
+      "id": "fractal-analytics",
+      "company": "Fractal Analytics",
+      "location": "Mumbai, India",
+      "work_mode": "onsite_mumbai",
+      "website": "https://fractal.ai",
+      "focus_area": "Enterprise AI, Generative AI, Decision Science, and Large-Scale Data Science",
+      "target_roles": ["Data Scientist", "AI/ML Engineer", "GenAI Engineer"],
+      "why_sampurna_fits": "IBM Data Science certified, Rank 23 in B.Tech CSE (AIML), production GenAI suite at Selec Controls (multimodal RAG, Text-to-SQL, LLM-as-a-Judge), and strong PyTorch/TensorFlow/SQL skills.",
+      "contacts": [
+        {
+          "name": "Fractal Hiring Team",
+          "title": "Talent Acquisition",
+          "role_type": "hr",
+          "email": "hiring@fractal.ai",
+          "source": "fractal.ai Workday hiring support"
+        },
+        {
+          "name": "Fractal India Hiring Support",
+          "title": "India Recruitment Operations",
+          "role_type": "hr",
+          "email": "HiringsupportIndia@fractal.ai",
+          "source": "fractal.ai Workday India support"
+        }
+      ]
+    },
+    {
+      "id": "synergetics-india",
+      "company": "Synergetics India",
+      "location": "Mumbai, India",
+      "work_mode": "onsite_mumbai",
+      "website": "https://www.synergetics-india.com",
+      "focus_area": "Enterprise AI, Cloud Data Engineering, and Applied GenAI Solutions",
+      "target_roles": ["AI/ML Engineer", "Python & Data Engineer", "GenAI Developer"],
+      "why_sampurna_fits": "Full-stack AI engineering from Python/Flask/FastAPI/Streamlit and SQL/Amazon RDS backends to production RAG chatbots and enterprise workflow automation.",
+      "contacts": [
+        {
+          "name": "Nisha Kapoor",
+          "title": "HR Contact",
+          "role_type": "hr",
+          "email": "nishakapoor@synergetics-india.com",
+          "source": "synergetics-consulting.com public HR listing"
+        },
+        {
+          "name": "Synergetics Engineering & Delivery",
+          "title": "Technical Practice Intake",
+          "role_type": "hiring_manager",
+          "email": "info@synergetics-india.com",
+          "source": "synergetics-india.com contact page"
+        }
+      ]
+    },
+    {
+      "id": "frappe",
+      "company": "Frappe Technologies",
+      "location": "Mumbai / Remote India",
+      "work_mode": "hybrid_mumbai",
+      "website": "https://frappe.io",
+      "focus_area": "Open-source Python web framework, ERPNext, and enterprise AI workflows",
+      "target_roles": ["Python Engineer", "AI / Full-Stack Engineer", "Software Engineer"],
+      "why_sampurna_fits": "Deep Python production experience (Flask, FastAPI, Streamlit, SQLite/MySQL/RDS), Java Spring Boot full-stack background from FoundIt, and experience shipping open-source-style modular AI tools.",
+      "contacts": [
+        {
+          "name": "Frappe Jobs Team",
+          "title": "People & Hiring",
+          "role_type": "hr",
+          "email": "jobs@frappe.io",
+          "source": "frappe.io careers page"
+        },
+        {
+          "name": "Shivam (Frappe Engineering)",
+          "title": "Engineering Team Lead",
+          "role_type": "team_manager",
+          "email": "shivam@frappe.io",
+          "source": "frappe.cloud public engineering contact"
+        }
+      ]
+    },
+    {
+      "id": "talentica-software",
+      "company": "Talentica Software",
+      "location": "Pune, India",
+      "work_mode": "onsite_pune",
+      "website": "https://www.talentica.com",
+      "focus_area": "Deep-tech AI/ML and GenAI product engineering for global startups",
+      "target_roles": ["AI/ML Engineer", "Python Developer", "GenAI Product Engineer"],
+      "why_sampurna_fits": "Proven startup-velocity product builder: shipped 3 production GenAI/RAG/Text-to-SQL apps and an industrial CV system at Selec Controls, plus ScoutAI autonomous Playwright/LLM engine.",
+      "contacts": [
+        {
+          "name": "Talentica Careers Team",
+          "title": "Talent Acquisition",
+          "role_type": "hr",
+          "email": "careers@talentica.com",
+          "source": "talentica.com careers page"
+        },
+        {
+          "name": "Nitin Shimpi",
+          "title": "CEO & Co-Founder",
+          "role_type": "hiring_manager",
+          "email": "nitins@talentica.com",
+          "source": "public corporate directory"
+        }
+      ]
+    },
+    {
+      "id": "muks-robotics",
+      "company": "Muks Robotics",
+      "location": "Baner, Pune, India",
+      "work_mode": "onsite_pune",
+      "website": "https://www.muksrobotics.com",
+      "focus_area": "Humanoid robotics, embodied AI, and real-time computer vision",
+      "target_roles": ["AI/ML & Robotics Engineer", "Computer Vision Engineer", "Python Engineer"],
+      "why_sampurna_fits": "Directly built AI automation for Roboserv4i's DuctBot industrial inspection robot (YOLO, OpenCV, Raspberry Pi multi-threaded inference, Kivy GUI) — winning IIT Mandi's Hive 3.0 Pitch Challenge.",
+      "contacts": [
+        {
+          "name": "Muks Robotics HR Team",
+          "title": "Human Resources (for Dr. Mukesh Bangar's AI/Robotics Team)",
+          "role_type": "hr",
+          "email": "hr@muksrobotics.com",
+          "source": "muksrobotics.com careers page"
+        }
+      ]
+    },
+    {
+      "id": "e42-ai",
+      "company": "E42.ai",
+      "location": "Pune, India",
+      "work_mode": "onsite_pune",
+      "website": "https://e42.ai",
+      "focus_area": "Enterprise Cognitive AI Workers, NLP, and Autonomous Multi-Agent Automation",
+      "target_roles": ["AI/ML Engineer", "NLP / Agentic AI Engineer", "Python Developer"],
+      "why_sampurna_fits": "Built enterprise agentic & RAG workflows with LLM-as-a-Judge quality scoring, prompt-injection guards, Text-to-SQL over production databases, and Playwright autonomous agents.",
+      "contacts": [
+        {
+          "name": "Animesh Samuel",
+          "title": "Co-founder & CEO",
+          "role_type": "hiring_manager",
+          "email": "animesh@e42.ai",
+          "source": "public founder/press contact"
+        },
+        {
+          "name": "E42.ai Team & Careers",
+          "title": "Talent & General Intake",
+          "role_type": "hr",
+          "email": "interact@e42.ai",
+          "source": "e42.ai contact page"
+        }
+      ]
+    },
+    {
+      "id": "composio",
+      "company": "Composio",
+      "location": "Remote (India & Global)",
+      "work_mode": "remote_global",
+      "website": "https://composio.dev",
+      "focus_area": "AI Agent Tooling, Function Calling, and Autonomous Workflow Infrastructure",
+      "target_roles": ["AI Engineer", "Agent Infrastructure Engineer", "Python Engineer"],
+      "why_sampurna_fits": "Built ScoutAI (autonomous Playwright + Gemini/Groq failover agent) and SELTALKS (tool-augmented multimodal RAG with live admin feedback loop and guardrails).",
+      "contacts": [
+        {
+          "name": "Composio Hiring Team",
+          "title": "Engineering & Talent",
+          "role_type": "hr",
+          "email": "hiring@composio.dev",
+          "source": "public startup hiring listing"
+        }
+      ]
+    },
+    {
+      "id": "langfuse",
+      "company": "Langfuse",
+      "location": "Remote (Global)",
+      "work_mode": "remote_global",
+      "website": "https://langfuse.com",
+      "focus_area": "Open-source LLM Engineering, Tracing, Prompt Management, and Evals",
+      "target_roles": ["AI / Product Engineer", "Forward Deployed AI Engineer", "Python / Backend Engineer"],
+      "why_sampurna_fits": "Implemented an LLM-as-a-Judge evaluation layer (0–100% context scoring), multi-key failover, and human-in-the-loop 'Teach AI' feedback loops in production at Selec Controls.",
+      "contacts": [
+        {
+          "name": "Langfuse Careers",
+          "title": "Talent & Engineering Hiring",
+          "role_type": "hr",
+          "email": "careers@langfuse.com",
+          "source": "langfuse GitHub / careers disclosure"
+        },
+        {
+          "name": "Clemens Rawert",
+          "title": "Co-founder & Engineering Lead",
+          "role_type": "team_manager",
+          "email": "clemens@langfuse.com",
+          "source": "langfuse.com team disclosure"
+        }
+      ]
+    },
+    {
+      "id": "maxim-ai",
+      "company": "Maxim AI",
+      "location": "Remote (India & Global)",
+      "work_mode": "remote_global",
+      "website": "https://www.getmaxim.ai",
+      "focus_area": "End-to-End AI Evaluation, Agent Simulation, and LLM Observability",
+      "target_roles": ["AI/ML Engineer", "LLM Evaluation Engineer", "Python Backend Engineer"],
+      "why_sampurna_fits": "Hands-on experience designing LLM-as-a-Judge reliability scoring, prompt-injection safeguards, and multi-provider Gemini/Groq failover chains in production.",
+      "contacts": [
+        {
+          "name": "Maxim AI Careers",
+          "title": "Talent Acquisition",
+          "role_type": "hr",
+          "email": "careers@getmaxim.ai",
+          "source": "getmaxim.ai/careers"
+        },
+        {
+          "name": "Vaibhavi Gangwar",
+          "title": "Co-founder & CEO",
+          "role_type": "hiring_manager",
+          "email": "vaibhavi@getmaxim.ai",
+          "source": "public founder contact"
+        }
+      ]
+    },
+    {
+      "id": "portkey-ai",
+      "company": "Portkey.ai",
+      "location": "Remote (India & Global)",
+      "work_mode": "remote_global",
+      "website": "https://portkey.ai",
+      "focus_area": "Enterprise AI Gateway, Multi-LLM Routing, Guardrails, and Observability",
+      "target_roles": ["AI Engineer", "Backend / Python Engineer", "Solutions AI Engineer"],
+      "why_sampurna_fits": "Built production multi-key rotation, Gemini 2.0 Flash -> Groq Llama 3.3 failover routing, and prompt-injection guards for enterprise RAG and agent systems.",
+      "contacts": [
+        {
+          "name": "Rohit Agarwal",
+          "title": "Co-founder & CEO",
+          "role_type": "hiring_manager",
+          "email": "rohit@portkey.ai",
+          "source": "public founder profile"
+        }
+      ]
+    },
+    {
+      "id": "truefoundry",
+      "company": "TrueFoundry",
+      "location": "Remote (India & Global)",
+      "work_mode": "remote_global",
+      "website": "https://www.truefoundry.com",
+      "focus_area": "Enterprise LLMOps, Model Deployment, and AI Gateway Infrastructure",
+      "target_roles": ["MLOps / AI Engineer", "Python Backend Engineer", "Applied AI Engineer"],
+      "why_sampurna_fits": "Deployed end-to-end ML & LLM systems (FAISS vector pipelines, Amazon RDS/SQLite backends, multi-threaded Raspberry Pi inference, and FastAPI/Flask services).",
+      "contacts": [
+        {
+          "name": "Nikunj Bajaj",
+          "title": "Co-founder & CEO",
+          "role_type": "hiring_manager",
+          "email": "nikunj@truefoundry.com",
+          "source": "public founder contact"
+        },
+        {
+          "name": "Abhishek Choudhary",
+          "title": "Co-founder & CTO",
+          "role_type": "team_manager",
+          "email": "abhishek@truefoundry.com",
+          "source": "public CTO contact"
+        }
+      ]
+    },
+    {
+      "id": "unsloth-ai",
+      "company": "Unsloth AI",
+      "location": "Remote (Global)",
+      "work_mode": "remote_global",
+      "website": "https://unsloth.ai",
+      "focus_area": "High-Speed Open-Source LLM Fine-Tuning and Efficient Deep Learning",
+      "target_roles": ["ML / Deep Learning Engineer", "AI Research Engineer", "Python Engineer"],
+      "why_sampurna_fits": "Strong PyTorch/TensorFlow/RL/GNN research foundation (3 peer-reviewed publications, IEEE Best Paper) combined with practical production LLM & Vision deployment.",
+      "contacts": [
+        {
+          "name": "Daniel Han",
+          "title": "Co-founder & Engineering Lead",
+          "role_type": "team_manager",
+          "email": "daniel@unsloth.ai",
+          "source": "public founder disclosure"
+        },
+        {
+          "name": "Unsloth AI Team",
+          "title": "General & Hiring Intake",
+          "role_type": "hr",
+          "email": "info@unsloth.ai",
+          "source": "unsloth.ai contact page"
+        }
+      ]
+    },
+    {
+      "id": "posthog",
+      "company": "PostHog",
+      "location": "Remote (Global)",
+      "work_mode": "remote_global",
+      "website": "https://posthog.com",
+      "focus_area": "Open-Source Product Analytics, Data Pipelines, and AI Developer Tools",
+      "target_roles": ["Product Engineer (Python/AI)", "Data / ML Engineer"],
+      "why_sampurna_fits": "Built full-stack analytics dashboards (FoundIt Gemini analytics), Text-to-SQL over structured databases, and autonomous developer/AI tooling (ScoutAI).",
+      "contacts": [
+        {
+          "name": "PostHog Talent Team",
+          "title": "Hiring & People Ops",
+          "role_type": "hr",
+          "email": "careers@posthog.com",
+          "source": "posthog.com careers page"
+        },
+        {
+          "name": "Tim Glaser",
+          "title": "Co-founder, Co-CEO & CTO",
+          "role_type": "team_manager",
+          "email": "tim@posthog.com",
+          "source": "posthog GitHub commit / public profile"
+        },
+        {
+          "name": "James Hawkins",
+          "title": "Co-founder & Co-CEO",
+          "role_type": "hiring_manager",
+          "email": "james@posthog.com",
+          "source": "public founder contact"
+        }
+      ]
+    },
+    {
+      "id": "supabase",
+      "company": "Supabase",
+      "location": "Remote (Global)",
+      "work_mode": "remote_global",
+      "website": "https://supabase.com",
+      "focus_area": "Open-Source Postgres Platform, pgvector, and AI Application Backends",
+      "target_roles": ["AI / Python Engineer", "Developer Experience / Full-Stack Engineer"],
+      "why_sampurna_fits": "Production experience with vector search (FAISS), Text-to-SQL pipelines, relational DB design (MySQL/SQLite/AWS RDS), and full-stack Python + REST APIs.",
+      "contacts": [
+        {
+          "name": "Supabase Careers",
+          "title": "Talent Acquisition",
+          "role_type": "hr",
+          "email": "careers@supabase.com",
+          "source": "supabase.com careers disclosure"
+        },
+        {
+          "name": "Ant Wilson",
+          "title": "Co-founder & CTO",
+          "role_type": "team_manager",
+          "email": "ant@supabase.com",
+          "source": "public CTO contact"
+        },
+        {
+          "name": "Paul Copplestone",
+          "title": "Co-founder & CEO",
+          "role_type": "hiring_manager",
+          "email": "paul@supabase.com",
+          "source": "public founder contact"
+        }
+      ]
+    },
+    {
+      "id": "sarvam-ai",
+      "company": "Sarvam AI",
+      "location": "India (Remote-Friendly / Hybrid)",
+      "work_mode": "remote_india",
+      "website": "https://www.sarvam.ai",
+      "focus_area": "Sovereign Indian LLMs, Multilingual Speech/Voice AI, and Enterprise GenAI",
+      "target_roles": ["AI/ML Engineer", "Applied GenAI Engineer", "Data & Speech ML Engineer"],
+      "why_sampurna_fits": "Hands-on experience with multimodal RAG, audio/speech deep learning (BirdCLEF MFCC + CNNs), and production LLM orchestration with evaluation guardrails.",
+      "contacts": [
+        {
+          "name": "Sarvam AI Careers",
+          "title": "Talent Acquisition",
+          "role_type": "hr",
+          "email": "careers@sarvam.ai",
+          "source": "public hiring disclosure"
+        },
+        {
+          "name": "Sarvam AI Team",
+          "title": "General & Engineering Intake",
+          "role_type": "hiring_manager",
+          "email": "contact@sarvam.ai",
+          "source": "sarvam.ai public contact"
+        }
+      ]
+    },
+    {
+      "id": "niramai",
+      "company": "Niramai Health Analytix",
+      "location": "India (Remote-Friendly / Hybrid)",
+      "work_mode": "remote_india",
+      "website": "https://www.niramai.com",
+      "focus_area": "AI-powered Thermalytix Medical Imaging and Computer Vision Diagnostics",
+      "target_roles": ["AI/ML Research Engineer", "Computer Vision Engineer", "Data Scientist"],
+      "why_sampurna_fits": "Deep alignment with medical imaging AI: 3 published papers in oncology/neuroimaging (Taylor & Francis, IEEE Best Paper, ETASR) plus real-time OpenCV + YOLOv8 production pipelines.",
+      "contacts": [
+        {
+          "name": "Dr. Geetha Manjunath",
+          "title": "Founder, CEO & CTO",
+          "role_type": "team_manager",
+          "email": "geetha@niramai.com",
+          "source": "public conference/partner contact"
+        },
+        {
+          "name": "Niramai Careers & Operations",
+          "title": "Talent & General Intake",
+          "role_type": "hr",
+          "email": "contact@niramai.com",
+          "source": "niramai.com contact page"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "full_name": "Sampurna Roy",
+  "sender_email": "connect.sampurnacs@gmail.com",
+  "phone": "+91-8355890319",
+  "location": "Thane / Mumbai, Maharashtra, India",
+  "linkedin": "https://linkedin.com/in/sampurna-roy",
+  "github": "https://github.com/Sampurna1524",
+  "resume_path": "assets/Sampurna_Roy_Resume.pdf",
+  "education": {
+    "degree": "B.Tech CSE (AIML)",
+    "institution": "Amity University Mumbai",
+    "cgpa": "8.54 (Rank: 23)",
+    "duration": "Aug 2022 – June 2026"
+  },
+  "certification": "IBM Data Science Professional Certificate (IBM Skills Network, Coursera, June 2026)",
+  "current_role": {
+    "title": "AI/ML Developer (Design Engineer)",
+    "company": "Selec Controls Pvt. Ltd.",
+    "duration": "Jul 2026 – Present",
+    "highlights": [
+      "SELTALKS: Multimodal RAG assistant (Flask, Gemini, LangChain, FAISS) diagnosing product issues from text, error codes, and hardware photos with Gemini Vision OCR over PDFs/Excel/Word docs.",
+      "Added LLM-as-a-Judge (0–100% context grounding score), ticket escalation with email alerts, admin 'Teach AI' live index updates, multi-key rotation, role-based auth, and prompt-injection guards.",
+      "GTI Debug & Service Support Copilot: Streamlit diagnostic assistant using exact matching + TF-IDF cosine search over SOPs and field logs.",
+      "Production QC Assistant: LangChain + Groq Text-to-SQL over SQLite with Excel auto-sync and bcrypt RBAC.",
+      "AI-Based PCB Wiring & Solder Inspection System: OpenCV (HSV masking, contour detection) + YOLOv8 solder ball/valley detection with Tkinter GUI, tested on 1,000 units."
+    ]
+  },
+  "internships": [
+    {
+      "title": "Python Developer Intern",
+      "company": "Roboserv4i",
+      "duration": "Feb 2026 – June 2026",
+      "highlights": [
+        "Real-time YOLO + OpenCV defect detection pipeline for DuctBot industrial inspection robot with Kivy multi-camera GUI.",
+        "Optimized Raspberry Pi inference via multi-threading; SQLite/Amazon RDS encrypted logging."
+      ]
+    },
+    {
+      "title": "Software Engineer Intern (Technology Intern)",
+      "company": "FoundIt",
+      "duration": "June 2025 – Aug 2025",
+      "highlights": [
+        "Full-stack e-commerce REST APIs (Java Spring Boot, JavaScript, MySQL) and Google Gemini recommendation chatbot."
+      ]
+    }
+  ],
+  "flagship_projects": [
+    "ScoutAI (Jul–Oct 2026): Autonomous job hunting & ATS crawling engine (Python, FastAPI, Playwright, Gemini 2.0 Flash -> Groq Llama 3.3 failover, Pydantic).",
+    "Alzheimer's Progression Prediction (Jan–May 2025): Hybrid RL + Spatio-Temporal GNN + VAE + SimCLR achieving 98.2% accuracy on ADNI MRI; IEEE Best Paper (Track 6).",
+    "Bird Sound Classification (May–Jun 2026): BirdCLEF audio classification using MFCC features and CNNs (~75% val accuracy)."
+  ],
+  "publications": [
+    "Neuro-Oncology Reimagined: Tailored Prognosis for Brain Tumors Using Adaptive Machine Learning (Taylor & Francis, June 2025)",
+    "Reinforcement Learning and Spatio-Temporal Graph Neural Networks for Alzheimer's Disease Progression (IEEE, Sept 2025 — Best Paper Track 6, IEEE ICETET-SIP-25)",
+    "NeuroFusion for Robust and Explainable Multimodal Deep Learning in Fine-Grained Staging of Alzheimer's Disease (ETASR, Feb 2026)"
+  ],
+  "awards": [
+    "Winner — Hive 3.0 iHub Pitch Challenge, IIT Mandi (2025)",
+    "Best Paper Award (Track 6) — IEEE ICETET-SIP-25 (2025)"
+  ],
+  "skills": [
+    "Python", "SQL/PLSQL", "Java", "C/C++", "Kotlin",
+    "LLMs (Gemini, Claude, GPT)", "LangChain", "RAG", "FAISS", "Text-to-SQL", "LLM-as-a-Judge",
+    "PyTorch", "TensorFlow", "Scikit-learn", "OpenCV", "YOLOv8", "GNNs", "RL",
+    "Flask", "FastAPI", "Streamlit", "Playwright", "MySQL", "SQLite", "AWS RDS", "CI/CD", "Git/GitHub"
+  ]
+}

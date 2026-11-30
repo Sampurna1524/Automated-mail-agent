@@ -1,0 +1,102 @@
+name: Tailored Job Outreach Agent
+
+on:
+  schedule:
+    # 02:47 UTC = 08:17 AM IST (Every day)
+    # Off-minute (:47) avoids top-of-hour/half-hour GitHub Actions & inbox traffic spikes.
+    - cron: "47 2 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview emails without sending via Gmail SMTP"
+        required: true
+        type: boolean
+        default: true
+      target_companies:
+        description: "Target number of companies to reach in this run"
+        required: false
+        type: string
+        default: "20"
+      use_llm_refresh:
+        description: "Also polish curated drafts with Gemini -> Groq failover"
+        required: true
+        type: boolean
+        default: false
+      company_filter:
+        description: "Optional company id or name substring (leave blank for all)"
+        required: false
+        type: string
+        default: ""
+      limit:
+        description: "Max individual emails to send (0 = no cap)"
+        required: false
+        type: string
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: outreach-mailer
+  cancel-in-progress: false
+
+jobs:
+  send-outreach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run unit & config validation tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Execute outreach agent
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS || 'connect.sampurnacs@gmail.com' }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          USE_LLM_REFRESH: ${{ (github.event_name == 'workflow_dispatch' && inputs.use_llm_refresh) || vars.USE_LLM_REFRESH || 'false' }}
+          INPUT_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+          INPUT_TARGET_COMPANIES: ${{ inputs.target_companies || '20' }}
+          INPUT_COMPANY_FILTER: ${{ inputs.company_filter || '' }}
+          INPUT_LIMIT: ${{ inputs.limit || '0' }}
+        run: |
+          set -- --target-companies "$INPUT_TARGET_COMPANIES"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "$INPUT_DRY_RUN" = "true" ]; then
+              set -- "$@" --dry-run
+            fi
+            if [ -n "$INPUT_COMPANY_FILTER" ]; then
+              set -- "$@" --company "$INPUT_COMPANY_FILTER"
+            fi
+            if [ -n "$INPUT_LIMIT" ] && [ "$INPUT_LIMIT" != "0" ]; then
+              set -- "$@" --limit "$INPUT_LIMIT"
+            fi
+          fi
+          python -m src.agent "$@"
+
+      - name: Upload dry-run preview outbox
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-outbox
+          path: data/preview_outbox/
+          if-no-files-found: ignore
+
+      - name: Commit updated state (sent_log & discovered cache)
+        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/sent_log.json data/discovered_companies.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update outreach state [skip ci]"
+            git push
+          fi

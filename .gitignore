@@ -1,0 +1,30 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local secrets & environment files (never commit credentials)
+.env
+.env.*
+*.pem
+*.key
+secrets.json
+
+# Agent temporary & dry-run outputs
+data/preview_outbox/
+*.tmp
+*.log
+
+# IDE & OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,285 @@
+"""Unit and integration tests for the daily 20-company tailored job outreach agent."""
+
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from src.agent import parse_args, resolve_draft, run_agent
+from src.discovery import classify_role_type, extract_domain, is_valid_outreach_email
+from src.llm_personalizer import build_dynamic_fallback_draft, refine_draft_with_llm
+from src.mailer import GmailMailer, build_email_message, validate_resume_pdf
+from src.models import Company, Contact, DraftEmail, load_companies, load_json
+from src.tracker import SentTracker
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+class ConfigAndDraftIntegrityTests(unittest.TestCase):
+    def test_exactly_20_curated_companies_and_valid_emails(self) -> None:
+        companies = load_companies(REPO_ROOT / "config" / "companies.json")
+        self.assertEqual(len(companies), 20)
+        total_contacts = sum(len(c.contacts) for c in companies)
+        self.assertGreaterEqual(total_contacts, 30)
+
+        seen_emails: set[str] = set()
+        for comp in companies:
+            self.assertTrue(comp.contacts, f"{comp.id} must have at least one contact")
+            for contact in comp.contacts:
+                lower = contact.email.lower()
+                self.assertNotIn(lower, seen_emails, f"Duplicate contact email: {contact.email}")
+                seen_emails.add(lower)
+
+    def test_every_company_and_contact_has_valid_resolved_draft(self) -> None:
+        profile = load_json(REPO_ROOT / "config" / "profile.json")
+        companies = load_companies(REPO_ROOT / "config" / "companies.json")
+        drafts_map = load_json(REPO_ROOT / "drafts" / "tailored_emails.json")
+
+        for comp in companies:
+            for contact in comp.contacts:
+                draft = resolve_draft(profile=profile, drafts_map=drafts_map, company=comp, contact=contact)
+                self.assertIn("Sampurna Roy", draft.body)
+                self.assertIn("resume", draft.body.lower())
+                self.assertNotIn("{", draft.subject)
+                self.assertNotIn("{", draft.body)
+
+    def test_wadhwani_hr_distinguishes_individual_vs_team_greeting(self) -> None:
+        profile = load_json(REPO_ROOT / "config" / "profile.json")
+        companies = {c.id: c for c in load_companies(REPO_ROOT / "config" / "companies.json")}
+        drafts_map = load_json(REPO_ROOT / "drafts" / "tailored_emails.json")
+        wadhwani = companies["wadhwani-ai"]
+
+        careers = next(c for c in wadhwani.contacts if c.email == "careers@wadhwaniai.org")
+        neha = next(c for c in wadhwani.contacts if c.email == "neha.vats@wadhwaniai.org")
+
+        careers_draft = resolve_draft(profile=profile, drafts_map=drafts_map, company=wadhwani, contact=careers)
+        neha_draft = resolve_draft(profile=profile, drafts_map=drafts_map, company=wadhwani, contact=neha)
+
+        self.assertTrue(careers_draft.body.startswith("Hello Wadhwani AI Careers,"))
+        self.assertTrue(neha_draft.body.startswith("Hello Neha,"))
+
+
+class DiscoveryAndDynamicDraftTests(unittest.TestCase):
+    def test_email_filtering_and_classification(self) -> None:
+        self.assertTrue(is_valid_outreach_email("careers@acme-ai.io"))
+        self.assertTrue(is_valid_outreach_email("alpan.raval@wadhwaniai.org"))
+        self.assertFalse(is_valid_outreach_email("noreply@acme-ai.io"))
+        self.assertFalse(is_valid_outreach_email("support@acme-ai.io"))
+        self.assertFalse(is_valid_outreach_email("logo@2x.png"))
+        self.assertFalse(is_valid_outreach_email("user@example.com"))
+
+        self.assertEqual(classify_role_type("careers@acme.ai")[0], "hr")
+        self.assertEqual(classify_role_type("lead@acme.ai", "Engineering Manager AI")[0], "team_manager")
+        self.assertEqual(extract_domain("https://www.qure.ai/careers"), "qure.ai")
+
+    def test_dynamic_fallback_draft_for_newly_discovered_company(self) -> None:
+        profile = load_json(REPO_ROOT / "config" / "profile.json")
+        comp = Company(
+            id="visionbot-ai",
+            company="VisionBot AI",
+            location="Pune, India",
+            work_mode="onsite_pune",
+            website="https://visionbot.ai",
+            focus_area="Real-time industrial robotics and computer vision inspection",
+            target_roles=["Computer Vision Engineer"],
+            why_sampurna_fits="YOLOv8 + OpenCV + DuctBot",
+            contacts=[
+                Contact(
+                    name="Rohan Mehta",
+                    title="Head of AI",
+                    role_type="team_manager",
+                    email="rohan@visionbot.ai",
+                    source="team page",
+                )
+            ],
+        )
+        draft = build_dynamic_fallback_draft(profile=profile, company=comp, contact=comp.contacts[0])
+        self.assertEqual(draft.source, "dynamic_template")
+        self.assertIn("YOLOv8", draft.body)
+        self.assertTrue(draft.body.startswith("Hi Rohan,"))
+        self.assertIn("VisionBot AI", draft.subject)
+
+
+class MailerAndDailyLoopTests(unittest.TestCase):
+    def test_resume_validation_and_mime_attachment(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            pdf_path = Path(tmp) / "Sampurna_Roy_Resume.pdf"
+            pdf_path.write_bytes(b"%PDF-1.4\n" + b"0" * 2048)
+
+            data = validate_resume_pdf(pdf_path)
+            msg = build_email_message(
+                sender_name="Sampurna Roy",
+                sender_email="connect.sampurnacs@gmail.com",
+                recipient_email="careers@qure.ai",
+                subject="Test Subject",
+                body="Hello Qure.ai Team, please find my resume attached.",
+                resume_bytes=data,
+                resume_filename=pdf_path.name,
+            )
+            self.assertEqual(msg["To"], "careers@qure.ai")
+            self.assertIn("connect.sampurnacs@gmail.com", msg["From"])
+            attachments = list(msg.iter_attachments())
+            self.assertEqual(len(attachments), 1)
+            self.assertEqual(attachments[0].get_filename(), "Sampurna_Roy_Resume.pdf")
+
+    def test_gmail_mailer_strips_internal_spaces_from_app_password(self) -> None:
+        mailer = GmailMailer(sender_email="connect.sampurnacs@gmail.com", app_password=" abcd efgh ijkl mnop ")
+        self.assertEqual(mailer.app_password, "abcdefghijklmnop")
+
+    def test_missing_resume_fails_in_live_mode(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            (tmp_root / "config").mkdir()
+            (tmp_root / "drafts").mkdir()
+            (tmp_root / "data").mkdir()
+
+            for rel in ("config/profile.json", "config/companies.json", "drafts/tailored_emails.json"):
+                (tmp_root / rel).write_text((REPO_ROOT / rel).read_text(encoding="utf-8"), encoding="utf-8")
+
+            args = parse_args(["--root", str(tmp_root), "--no-discover"])
+            exit_code = run_agent(args)
+            self.assertEqual(exit_code, 2)
+
+    def test_llm_failover_falls_back_to_curated_draft_without_keys(self) -> None:
+        companies = load_companies(REPO_ROOT / "config" / "companies.json")
+        comp = companies[0]
+        contact = comp.contacts[0]
+        profile = load_json(REPO_ROOT / "config" / "profile.json")
+        base = DraftEmail(subject="Base Subject", body="Base Body with resume attached.", source="curated_draft")
+
+        result = refine_draft_with_llm(
+            profile=profile,
+            company=comp,
+            contact=contact,
+            base_draft=base,
+            gemini_api_key="",
+            groq_api_key="",
+        )
+        self.assertEqual(result, base)
+
+    def test_llm_gemini_to_groq_failover(self) -> None:
+        companies = load_companies(REPO_ROOT / "config" / "companies.json")
+        comp = companies[0]
+        contact = comp.contacts[0]
+        profile = load_json(REPO_ROOT / "config" / "profile.json")
+        base = DraftEmail(subject="Base Subject", body="Base Body with resume attached.", source="curated_draft")
+
+        with (
+            patch("src.llm_personalizer._call_gemini", side_effect=RuntimeError("429 quota")),
+            patch(
+                "src.llm_personalizer._call_groq",
+                return_value={"subject": "Groq Polished Subject", "body": "Groq polished body with resume attached."},
+            ),
+        ):
+            result = refine_draft_with_llm(
+                profile=profile,
+                company=comp,
+                contact=contact,
+                base_draft=base,
+                gemini_api_key="fake-gemini",
+                groq_api_key="fake-groq",
+            )
+        self.assertEqual(result.source, "groq")
+        self.assertEqual(result.subject, "Groq Polished Subject")
+
+    def test_daily_discovery_backfills_when_curated_companies_exhausted(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            (tmp_root / "config").mkdir()
+            (tmp_root / "drafts").mkdir()
+            (tmp_root / "data").mkdir()
+            (tmp_root / "assets").mkdir()
+            (tmp_root / "assets" / "Sampurna_Roy_Resume.pdf").write_bytes(b"%PDF-1.4\n" + b"0" * 2048)
+
+            for rel in ("config/profile.json", "config/companies.json", "drafts/tailored_emails.json"):
+                (tmp_root / rel).write_text((REPO_ROOT / rel).read_text(encoding="utf-8"), encoding="utf-8")
+
+            # Mark all 20 curated companies as already sent on Day 1
+            tracker = SentTracker(tmp_root / "data" / "sent_log.json")
+            for comp in load_companies(tmp_root / "config" / "companies.json"):
+                tracker.mark_sent(
+                    company_id=comp.id,
+                    company_name=comp.company,
+                    website=comp.website,
+                    contact_name=comp.contacts[0].name,
+                    role_type=comp.contacts[0].role_type,
+                    email=comp.contacts[0].email,
+                    subject="Day 1",
+                    personalization_source="curated_draft",
+                    message_id="<id@gmail.com>",
+                )
+
+            fake_discovered = [
+                Company(
+                    id=f"new-ai-{i}",
+                    company=f"NewAI {i}",
+                    location="Remote",
+                    work_mode="remote_global",
+                    website=f"https://newai{i}.ai",
+                    focus_area="LLM evaluation and RAG pipelines",
+                    target_roles=["AI Engineer"],
+                    why_sampurna_fits="RAG + LLM-as-a-Judge",
+                    contacts=[
+                        Contact(
+                            name=f"HR {i}",
+                            title="Talent",
+                            role_type="hr",
+                            email=f"careers@newai{i}.ai",
+                            source="test",
+                        ),
+                        Contact(
+                            name=f"Alex Manager{i}",
+                            title="Engineering Manager",
+                            role_type="team_manager",
+                            email=f"alex@newai{i}.ai",
+                            source="test",
+                        ),
+                    ],
+                )
+                for i in range(1, 21)
+            ]
+
+            sent_messages: list[str] = []
+
+            class FakeMailer:
+                def __init__(self, **kwargs) -> None:
+                    pass
+
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *args) -> None:
+                    pass
+
+                def send(self, msg) -> str:
+                    sent_messages.append(msg["To"])
+                    return msg["Message-ID"]
+
+            with (
+                patch.dict("os.environ", {"GMAIL_APP_PASSWORD": "test-app-password", "GEMINI_API_KEY": "", "GROQ_API_KEY": ""}),
+                patch("src.agent.discover_new_companies", return_value=fake_discovered),
+                patch("src.agent.GmailMailer", FakeMailer),
+            ):
+                args = parse_args([
+                    "--root",
+                    str(tmp_root),
+                    "--target-companies",
+                    "20",
+                    "--delay-min",
+                    "0",
+                    "--delay-max",
+                    "0",
+                ])
+                rc = run_agent(args)
+
+            self.assertEqual(rc, 0)
+            self.assertEqual(len(sent_messages), 40)  # 20 new companies * 2 contacts each
+            refreshed_tracker = SentTracker(tmp_root / "data" / "sent_log.json")
+            self.assertEqual(refreshed_tracker.sent_companies_count(), 40)
+
+
+if __name__ == "__main__":
+    unittest.main()

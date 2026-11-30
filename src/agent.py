@@ -1,0 +1,358 @@
+"""Main CLI entrypoint for Sampurna Roy's daily 20-company job outreach agent."""
+
+from __future__ import annotations
+
+import argparse
+import os
+import random
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+from .discovery import (
+    discover_new_companies,
+    extract_domain,
+    load_discovered_cache,
+    save_discovered_cache,
+)
+from .llm_personalizer import build_dynamic_fallback_draft, refine_draft_with_llm
+from .mailer import GmailMailer, build_email_message, validate_resume_pdf
+from .models import (
+    Company,
+    Contact,
+    DraftEmail,
+    load_companies,
+    load_json,
+    render_draft_text,
+    validate_email_content,
+)
+from .tracker import SentTracker
+
+IST = timezone(timedelta(hours=5, minutes=30))
+ROLE_PRIORITY = ("hr", "hiring_manager", "team_manager")
+
+
+def resolve_draft(
+    *,
+    profile: dict[str, Any],
+    drafts_map: dict[str, Any],
+    company: Company,
+    contact: Contact,
+) -> DraftEmail:
+    """Resolve a curated draft if available, or build a dynamic domain/role-tailored draft."""
+    company_drafts = drafts_map.get(company.id)
+    if isinstance(company_drafts, dict):
+        raw_draft = company_drafts.get(contact.role_type)
+        if raw_draft is None:
+            for fallback_role in ROLE_PRIORITY:
+                if fallback_role in company_drafts:
+                    raw_draft = company_drafts[fallback_role]
+                    break
+        if raw_draft is not None:
+            subject = render_draft_text(raw_draft["subject"], contact, company)
+            body = render_draft_text(raw_draft["body"], contact, company)
+            validate_email_content(subject, body)
+            return DraftEmail(subject=subject, body=body, source="curated_draft")
+
+    return build_dynamic_fallback_draft(profile=profile, company=company, contact=contact)
+
+
+def write_preview_file(
+    preview_dir: Path,
+    *,
+    index: int,
+    company: Company,
+    contact: Contact,
+    draft: DraftEmail,
+    resume_attached: bool,
+) -> Path:
+    """Write a dry-run preview file to inspect subject, body, and metadata."""
+    preview_dir.mkdir(parents=True, exist_ok=True)
+    safe_email = contact.email.replace("@", "_at_").replace("/", "_")
+    out_path = preview_dir / f"{index:02d}_{company.id}_{contact.role_type}_{safe_email}.txt"
+    content = (
+        f"Company:   {company.company} ({company.location} | {company.work_mode})\n"
+        f"Website:   {company.website}\n"
+        f"Recipient: {contact.name} <{contact.email}> [{contact.role_type} — {contact.title}]\n"
+        f"Source:    {draft.source}\n"
+        f"Resume:    {'ATTACHED' if resume_attached else 'MISSING (dry-run preview only)'}\n"
+        f"Subject:   {draft.subject}\n"
+        f"{'-' * 72}\n"
+        f"{draft.body}\n"
+    )
+    out_path.write_text(content, encoding="utf-8")
+    return out_path
+
+
+def write_github_summary(summary_lines: list[str]) -> None:
+    """Append Markdown run summary to GITHUB_STEP_SUMMARY when running in GitHub Actions."""
+    summary_file = os.getenv("GITHUB_STEP_SUMMARY", "").strip()
+    if not summary_file:
+        return
+    Path(summary_file).write_text("\n".join(summary_lines) + "\n", encoding="utf-8")
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Daily tailored outreach agent (20+ companies/day).")
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
+    parser.add_argument("--dry-run", action="store_true", help="Render and preview emails without sending.")
+    parser.add_argument(
+        "--refresh-with-llm",
+        action="store_true",
+        help="Polish curated drafts using Gemini -> Groq failover (discovered companies always try LLM when keys exist).",
+    )
+    parser.add_argument("--target-companies", type=int, default=20, help="Minimum/target number of new companies per day.")
+    parser.add_argument("--max-contacts-per-company", type=int, default=4, help="Max contacts to email per company.")
+    parser.add_argument("--no-discover", action="store_true", help="Disable live web discovery (use config/companies.json only).")
+    parser.add_argument("--company", type=str, default="", help="Filter to a single company id or substring.")
+    parser.add_argument("--role-type", type=str, default="", help="Filter by hr, hiring_manager, or team_manager.")
+    parser.add_argument("--limit", type=int, default=0, help="Max individual emails to send in this run (0 = no cap).")
+    parser.add_argument("--delay-min", type=float, default=4.0, help="Min seconds between SMTP sends.")
+    parser.add_argument("--delay-max", type=float, default=8.0, help="Max seconds between SMTP sends.")
+    parser.add_argument("--allow-missing-resume-dry-run", action="store_true", help="Allow dry-run if PDF not placed yet.")
+    return parser.parse_args(argv)
+
+
+def _select_daily_companies(
+    *,
+    curated: list[Company],
+    tracker: SentTracker,
+    target_companies: int,
+    allow_discover: bool,
+    cache_path: Path,
+    company_filter: str,
+) -> list[Company]:
+    """Select up to `target_companies` unsent companies, discovering new ones if curated pool is short."""
+    selected: list[Company] = []
+    known_ids = tracker.sent_company_ids()
+    known_domains = tracker.sent_domains()
+    sent_emails = tracker.sent_emails()
+
+    for comp in curated:
+        if company_filter and company_filter not in comp.id.lower() and company_filter not in comp.company.lower():
+            continue
+        if tracker.is_company_sent(comp.id, comp.website):
+            continue
+        fresh_contacts = [c for c in comp.contacts if not tracker.is_sent(c.email)]
+        if not fresh_contacts:
+            continue
+        selected.append(
+            Company(
+                id=comp.id,
+                company=comp.company,
+                location=comp.location,
+                work_mode=comp.work_mode,
+                website=comp.website,
+                focus_area=comp.focus_area,
+                target_roles=comp.target_roles,
+                why_sampurna_fits=comp.why_sampurna_fits,
+                contacts=fresh_contacts,
+            )
+        )
+        known_ids.add(comp.id)
+        dom = extract_domain(comp.website)
+        if dom:
+            known_domains.add(dom)
+
+    if not company_filter and allow_discover and len(selected) < target_companies:
+        needed = target_companies - len(selected)
+        print(f"[info] Curated unsent companies: {len(selected)}/{target_companies}. Discovering {needed}+ new companies...")
+        discovered = discover_new_companies(
+            needed=needed,
+            already_known_ids=known_ids,
+            already_known_domains=known_domains,
+            already_sent_emails=sent_emails,
+            cache_path=cache_path,
+        )
+        selected.extend(discovered)
+
+    if not company_filter and target_companies > 0:
+        return selected[:target_companies]
+    return selected
+
+
+def run_agent(args: argparse.Namespace) -> int:
+    root: Path = args.root
+    profile = load_json(root / "config" / "profile.json")
+    curated_companies = load_companies(root / "config" / "companies.json")
+    drafts_map = load_json(root / "drafts" / "tailored_emails.json")
+    tracker = SentTracker(root / "data" / "sent_log.json")
+    cache_path = root / "data" / "discovered_companies.json"
+
+    sender_name = profile["full_name"]
+    sender_email = os.getenv("GMAIL_ADDRESS", profile["sender_email"]).strip() or profile["sender_email"]
+    resume_path = root / profile.get("resume_path", "assets/Sampurna_Roy_Resume.pdf")
+
+    resume_bytes: bytes | None = None
+    try:
+        resume_bytes = validate_resume_pdf(resume_path)
+    except FileNotFoundError as exc:
+        if args.dry_run and args.allow_missing_resume_dry_run:
+            print(f"[warn] {exc} Continuing in dry-run preview mode.")
+        else:
+            print(f"[error] {exc}", file=sys.stderr)
+            return 2
+
+    use_llm_for_curated = args.refresh_with_llm or os.getenv("USE_LLM_REFRESH", "").strip().lower() in {"1", "true", "yes"}
+    company_filter = args.company.strip().lower()
+    role_filter = args.role_type.strip().lower()
+
+    daily_companies = _select_daily_companies(
+        curated=curated_companies,
+        tracker=tracker,
+        target_companies=args.target_companies,
+        allow_discover=not args.no_discover,
+        cache_path=cache_path,
+        company_filter=company_filter,
+    )
+
+    queue: list[tuple[Company, Contact]] = []
+    for comp in daily_companies:
+        per_company = 0
+        for contact in comp.contacts:
+            if role_filter and contact.role_type != role_filter:
+                continue
+            if tracker.is_sent(contact.email):
+                continue
+            queue.append((comp, contact))
+            per_company += 1
+            if args.max_contacts_per_company > 0 and per_company >= args.max_contacts_per_company:
+                break
+
+    if args.limit > 0:
+        queue = queue[: args.limit]
+
+    now_ist = datetime.now(timezone.utc).astimezone(IST).strftime("%Y-%m-%d %H:%M:%S IST")
+    distinct_queued_companies = len({c.id for c, _ in queue})
+    print(
+        f"[info] Run started at {now_ist} | mode={'DRY-RUN' if args.dry_run else 'LIVE'} | "
+        f"companies={distinct_queued_companies} (target={args.target_companies}) | emails={len(queue)}"
+    )
+
+    if not queue:
+        print("[info] No unsent companies/contacts found for this run.")
+        write_github_summary([
+            "## Daily Outreach Run Summary",
+            f"- **Time (IST):** {now_ist}",
+            "- **Status:** No unsent companies/contacts queued.",
+            f"- **Cumulative Companies Contacted:** {tracker.sent_companies_count()}",
+            f"- **Cumulative Emails Sent:** {tracker.sent_count()}",
+        ])
+        return 0
+
+    sent_this_run = 0
+    failed_this_run = 0
+    companies_reached: set[str] = set()
+    preview_dir = root / "data" / "preview_outbox"
+    summary_rows: list[str] = []
+
+    def process_one(idx: int, comp: Company, contact: Contact, mailer: GmailMailer | None) -> None:
+        nonlocal sent_this_run, failed_this_run
+        base_draft = resolve_draft(profile=profile, drafts_map=drafts_map, company=comp, contact=contact)
+        should_polish = use_llm_for_curated or base_draft.source == "dynamic_template"
+        final_draft = (
+            refine_draft_with_llm(profile=profile, company=comp, contact=contact, base_draft=base_draft)
+            if should_polish
+            else base_draft
+        )
+        msg = build_email_message(
+            sender_name=sender_name,
+            sender_email=sender_email,
+            recipient_email=contact.email,
+            subject=final_draft.subject,
+            body=final_draft.body,
+            resume_bytes=resume_bytes,
+            resume_filename=resume_path.name,
+        )
+
+        if args.dry_run:
+            out_file = write_preview_file(
+                preview_dir,
+                index=idx,
+                company=comp,
+                contact=contact,
+                draft=final_draft,
+                resume_attached=resume_bytes is not None,
+            )
+            print(f"[dry-run {idx}/{len(queue)}] {comp.company} -> {contact.email} ({contact.role_type}) [{final_draft.source}] -> {out_file.name}")
+            summary_rows.append(f"| {comp.company} | {contact.email} | {contact.role_type} | {final_draft.source} | dry-run |")
+            companies_reached.add(comp.id)
+            sent_this_run += 1
+            return
+
+        assert mailer is not None
+        try:
+            msg_id = mailer.send(msg)
+            tracker.mark_sent(
+                company_id=comp.id,
+                company_name=comp.company,
+                website=comp.website,
+                contact_name=contact.name,
+                role_type=contact.role_type,
+                email=contact.email,
+                subject=final_draft.subject,
+                personalization_source=final_draft.source,
+                message_id=msg_id,
+            )
+            print(f"[sent {idx}/{len(queue)}] {comp.company} -> {contact.email} ({contact.role_type}) [{final_draft.source}]")
+            summary_rows.append(f"| {comp.company} | {contact.email} | {contact.role_type} | {final_draft.source} | sent |")
+            companies_reached.add(comp.id)
+            sent_this_run += 1
+        except Exception as exc:
+            tracker.mark_failed(
+                company_id=comp.id,
+                company_name=comp.company,
+                contact_name=contact.name,
+                role_type=contact.role_type,
+                email=contact.email,
+                error=str(exc),
+            )
+            print(f"[error {idx}/{len(queue)}] {comp.company} -> {contact.email}: {exc}", file=sys.stderr)
+            summary_rows.append(f"| {comp.company} | {contact.email} | {contact.role_type} | {final_draft.source} | failed |")
+            failed_this_run += 1
+
+        if idx < len(queue) and args.delay_max > 0:
+            delay = random.uniform(max(0.0, args.delay_min), max(args.delay_min, args.delay_max))
+            time.sleep(delay)
+
+    if args.dry_run:
+        for idx, (comp, contact) in enumerate(queue, start=1):
+            process_one(idx, comp, contact, None)
+    else:
+        app_password = os.getenv("GMAIL_APP_PASSWORD", "").strip()
+        with GmailMailer(sender_email=sender_email, app_password=app_password) as mailer:
+            for idx, (comp, contact) in enumerate(queue, start=1):
+                process_one(idx, comp, contact, mailer)
+
+        # Prune already-contacted companies from discovered cache after live send
+        if cache_path.exists():
+            remaining = [
+                c
+                for c in load_discovered_cache(cache_path)
+                if not tracker.is_company_sent(c.id, c.website)
+            ]
+            save_discovered_cache(cache_path, remaining)
+
+    write_github_summary([
+        "## Daily Outreach Run Summary",
+        f"- **Time (IST):** {now_ist}",
+        f"- **Mode:** {'Dry Run' if args.dry_run else 'Live Send'}",
+        f"- **Companies Reached This Run:** {len(companies_reached)} (Target: {args.target_companies})",
+        f"- **Emails Processed:** {sent_this_run} | **Failed:** {failed_this_run}",
+        f"- **Cumulative Companies Contacted:** {tracker.sent_companies_count()} | **Cumulative Emails:** {tracker.sent_count()}",
+        "",
+        "| Company | Recipient | Role Type | Draft Source | Status |",
+        "|---|---|---|---|---|",
+        *summary_rows,
+    ])
+    return 1 if failed_this_run > 0 else 0
+
+
+def main() -> None:
+    raise SystemExit(run_agent(parse_args()))
+
+
+if __name__ == "__main__":
+    main()

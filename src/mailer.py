@@ -1,0 +1,100 @@
+"""Gmail SMTP mailer with resume PDF validation and dry-run preview support."""
+
+from __future__ import annotations
+
+import smtplib
+import ssl
+from email.message import EmailMessage
+from email.utils import formataddr, make_msgid
+from pathlib import Path
+
+from .models import validate_email_content
+
+DEFAULT_SMTP_HOST = "smtp.gmail.com"
+DEFAULT_SMTP_PORT = 465
+
+
+def validate_resume_pdf(resume_path: Path) -> bytes:
+    """Ensure the resume PDF exists, is non-empty, and has a valid PDF header."""
+    if not resume_path.exists() or not resume_path.is_file():
+        raise FileNotFoundError(
+            f"Resume PDF not found at '{resume_path}'. Place your PDF resume there before sending."
+        )
+    data = resume_path.read_bytes()
+    if len(data) < 1024:
+        raise ValueError(f"Resume PDF '{resume_path}' looks too small ({len(data)} bytes).")
+    if not data.startswith(b"%PDF-"):
+        raise ValueError(f"File '{resume_path}' is not a valid PDF (missing %PDF- header).")
+    return data
+
+
+def build_email_message(
+    *,
+    sender_name: str,
+    sender_email: str,
+    recipient_email: str,
+    subject: str,
+    body: str,
+    resume_bytes: bytes | None,
+    resume_filename: str = "Sampurna_Roy_Resume.pdf",
+) -> EmailMessage:
+    """Construct a MIME EmailMessage with the resume PDF attached."""
+    validate_email_content(subject, body)
+    msg = EmailMessage()
+    msg["From"] = formataddr((sender_name, sender_email))
+    msg["To"] = recipient_email
+    msg["Reply-To"] = sender_email
+    msg["Subject"] = subject
+    msg["Message-ID"] = make_msgid(domain=sender_email.split("@")[-1])
+    msg.set_content(body, charset="utf-8")
+
+    if resume_bytes is not None:
+        msg.add_attachment(
+            resume_bytes,
+            maintype="application",
+            subtype="pdf",
+            filename=resume_filename,
+        )
+    return msg
+
+
+class GmailMailer:
+    """Context-managed Gmail SMTP SSL sender."""
+
+    def __init__(
+        self,
+        *,
+        sender_email: str,
+        app_password: str,
+        smtp_host: str = DEFAULT_SMTP_HOST,
+        smtp_port: int = DEFAULT_SMTP_PORT,
+    ) -> None:
+        self.sender_email = sender_email.strip()
+        # Google displays 16-char App Passwords in 4-char space-separated groups; strip all whitespace.
+        self.app_password = "".join(app_password.split())
+        self.smtp_host = smtp_host
+        self.smtp_port = smtp_port
+        self._server: smtplib.SMTP_SSL | None = None
+
+    def __enter__(self) -> "GmailMailer":
+        if not self.app_password:
+            raise ValueError("GMAIL_APP_PASSWORD is required for live SMTP sending.")
+        context = ssl.create_default_context()
+        self._server = smtplib.SMTP_SSL(self.smtp_host, self.smtp_port, context=context, timeout=30)
+        self._server.login(self.sender_email, self.app_password)
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb) -> None:
+        if self._server is not None:
+            try:
+                self._server.quit()
+            except Exception:
+                pass
+            self._server = None
+
+    def send(self, msg: EmailMessage) -> str:
+        """Send an EmailMessage over the authenticated SMTP session and return Message-ID."""
+        if self._server is None:
+            raise RuntimeError("GmailMailer must be used inside a 'with' block.")
+        self._server.send_message(msg)
+        return str(msg["Message-ID"])
