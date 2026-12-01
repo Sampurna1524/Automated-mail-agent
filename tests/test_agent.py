@@ -411,6 +411,116 @@ class MailerAndDailyLoopTests(unittest.TestCase):
             tracker = SentTracker(tmp_root / "data" / "sent_log.json")
             self.assertEqual(tracker.sent_count(), 1)
 
+    def test_whole_company_limit_and_once_per_day_email_headroom(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            (tmp_root / "config").mkdir()
+            (tmp_root / "drafts").mkdir()
+            (tmp_root / "data").mkdir()
+            (tmp_root / "assets").mkdir()
+            (tmp_root / "assets" / "Sampurna_Roy_Resume.pdf").write_bytes(b"%PDF-1.4\n" + b"0" * 2048)
+
+            for rel in ("config/profile.json", "config/companies.json", "drafts/tailored_emails.json"):
+                (tmp_root / rel).write_text((REPO_ROOT / rel).read_text(encoding="utf-8"), encoding="utf-8")
+
+            # Mark all curated companies sent so discovery supplies 6 companies with 4 contacts each
+            tracker = SentTracker(tmp_root / "data" / "sent_log.json")
+            for comp in load_companies(tmp_root / "config" / "companies.json"):
+                tracker.mark_sent(
+                    company_id=comp.id,
+                    company_name=comp.company,
+                    website=comp.website,
+                    contact_name=comp.contacts[0].name,
+                    role_type=comp.contacts[0].role_type,
+                    email=comp.contacts[0].email,
+                    subject="Old",
+                    personalization_source="curated_draft",
+                    message_id="<old@gmail.com>",
+                )
+
+            # Backdate old records so today's IST count starts at 0
+            for rec in tracker._data["records"].values():
+                rec["sent_at_ist"] = "2020-01-01T09:00:00+05:30"
+                rec["sent_at_utc"] = "2020-01-01T03:30:00+00:00"
+            tracker._save()
+
+            discovered = [
+                Company(
+                    id=f"batch-{i}",
+                    company=f"BatchAI {i}",
+                    location="Remote",
+                    work_mode="remote_global",
+                    website=f"https://batch{i}.ai",
+                    focus_area="AI Engineering",
+                    target_roles=["AI Engineer"],
+                    why_sampurna_fits="RAG + CV",
+                    contacts=[
+                        Contact(
+                            name=f"Person {j}",
+                            title="Engineer",
+                            role_type="hr" if j == 1 else "team_manager",
+                            email=f"p{j}@batch{i}.ai",
+                            source="test",
+                        )
+                        for j in range(1, 5)
+                    ],
+                )
+                for i in range(1, 7)
+            ]
+
+            sent_messages: list[str] = []
+
+            class OkMailer:
+                def __init__(self, **kwargs) -> None:
+                    pass
+
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *args) -> None:
+                    pass
+
+                def send(self, msg) -> str:
+                    sent_messages.append(msg["To"])
+                    return msg["Message-ID"]
+
+            with (
+                patch.dict("os.environ", {"GMAIL_APP_PASSWORD": "test-app-password", "GITHUB_STEP_SUMMARY": ""}),
+                patch("src.agent.discover_new_companies", return_value=discovered),
+                patch("src.agent.GmailMailer", OkMailer),
+            ):
+                args = parse_args([
+                    "--root",
+                    str(tmp_root),
+                    "--target-companies",
+                    "6",
+                    "--max-contacts-per-company",
+                    "4",
+                    "--limit",
+                    "22",
+                    "--once-per-day",
+                    "--delay-min",
+                    "0",
+                    "--delay-max",
+                    "0",
+                ])
+                rc = run_agent(args)
+
+            self.assertEqual(rc, 0)
+            # 5 whole companies * 4 contacts = 20 emails (6th company kept intact for next day)
+            self.assertEqual(len(sent_messages), 20)
+
+            # A backup scheduled run the same IST day sees 20 emails + 4 > 22 and skips cleanly
+            with (
+                patch.dict("os.environ", {"GMAIL_APP_PASSWORD": "test-app-password", "GITHUB_STEP_SUMMARY": ""}),
+                patch("src.agent.discover_new_companies") as mock_discover,
+                patch("src.agent.GmailMailer") as mock_mailer,
+            ):
+                rc2 = run_agent(args)
+            self.assertEqual(rc2, 0)
+            mock_discover.assert_not_called()
+            mock_mailer.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()

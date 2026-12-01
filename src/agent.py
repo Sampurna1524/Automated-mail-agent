@@ -216,16 +216,22 @@ def run_agent(args: argparse.Namespace) -> int:
     effective_target = args.target_companies
     if args.once_per_day and not args.dry_run and not company_filter and args.target_companies > 0:
         sent_today = tracker.companies_sent_on_ist_date(now_ist_dt.date())
+        emails_today = tracker.emails_sent_on_ist_date(now_ist_dt.date())
         remaining_today = args.target_companies - sent_today
-        if remaining_today <= 0:
+        email_headroom_exhausted = (
+            args.limit > 0
+            and sent_today > 0
+            and (emails_today + max(1, args.max_contacts_per_company) > args.limit)
+        )
+        if remaining_today <= 0 or email_headroom_exhausted:
             print(
                 f"[info] Daily target already reached for {now_ist_dt.date()} IST "
-                f"({sent_today}/{args.target_companies} companies). Skipping scheduled run."
+                f"({sent_today}/{args.target_companies} companies, {emails_today} emails). Skipping scheduled run."
             )
             write_github_summary([
                 "## Daily Outreach Run Summary",
                 f"- **Time (IST):** {now_ist}",
-                f"- **Status:** Daily target already met today ({sent_today}/{args.target_companies} companies); skipped.",
+                f"- **Status:** Daily target already met today ({sent_today}/{args.target_companies} companies, {emails_today} emails); skipped.",
                 f"- **Cumulative Companies Contacted:** {tracker.sent_companies_count()}",
                 f"- **Cumulative Emails Sent:** {tracker.sent_count()}",
             ])
@@ -243,18 +249,23 @@ def run_agent(args: argparse.Namespace) -> int:
 
     queue: list[tuple[Company, Contact]] = []
     for comp in daily_companies:
-        per_company = 0
+        comp_contacts: list[tuple[Company, Contact]] = []
         for contact in comp.contacts:
             if role_filter and contact.role_type != role_filter:
                 continue
             if tracker.is_sent(contact.email):
                 continue
-            queue.append((comp, contact))
-            per_company += 1
-            if args.max_contacts_per_company > 0 and per_company >= args.max_contacts_per_company:
+            comp_contacts.append((comp, contact))
+            if args.max_contacts_per_company > 0 and len(comp_contacts) >= args.max_contacts_per_company:
                 break
+        if not comp_contacts:
+            continue
+        # Keep whole companies together when --limit is set (unless the very first company exceeds limit)
+        if args.limit > 0 and queue and len(queue) + len(comp_contacts) > args.limit:
+            break
+        queue.extend(comp_contacts)
 
-    if args.limit > 0:
+    if args.limit > 0 and len(queue) > args.limit:
         queue = queue[: args.limit]
 
     distinct_queued_companies = len({c.id for c, _ in queue})

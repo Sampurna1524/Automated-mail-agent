@@ -20,7 +20,7 @@ on:
         description: "Target number of companies to reach in this run"
         required: false
         type: string
-        default: "20"
+        default: "6"
       use_llm_refresh:
         description: "Also polish curated drafts with Gemini -> Groq failover"
         required: true
@@ -35,12 +35,12 @@ on:
         description: "Max individual emails to send (0 = no cap)"
         required: false
         type: string
-        default: "20"
+        default: "22"
       max_contacts_per_company:
-        description: "Max contacts per company (1 keeps 20 companies/day within Gmail SMTP limits)"
+        description: "Max contacts per company (3-4 people per company across 5-6 companies/day)"
         required: false
         type: string
-        default: "1"
+        default: "4"
 
 permissions:
   contents: write
@@ -73,10 +73,10 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           USE_LLM_REFRESH: ${{ (github.event_name == 'workflow_dispatch' && inputs.use_llm_refresh) || vars.USE_LLM_REFRESH || 'false' }}
           INPUT_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
-          INPUT_TARGET_COMPANIES: ${{ inputs.target_companies || '20' }}
+          INPUT_TARGET_COMPANIES: ${{ inputs.target_companies || '6' }}
           INPUT_COMPANY_FILTER: ${{ inputs.company_filter || '' }}
-          INPUT_LIMIT: ${{ inputs.limit || '20' }}
-          INPUT_MAX_CONTACTS: ${{ inputs.max_contacts_per_company || '1' }}
+          INPUT_LIMIT: ${{ inputs.limit || '22' }}
+          INPUT_MAX_CONTACTS: ${{ inputs.max_contacts_per_company || '4' }}
         run: |
           set -- --target-companies "$INPUT_TARGET_COMPANIES" --max-contacts-per-company "$INPUT_MAX_CONTACTS" --delay-min 6 --delay-max 12
           if [ "${{ github.event_name }}" = "schedule" ]; then

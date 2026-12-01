@@ -167,6 +167,25 @@ class SentTracker:
                 companies_today.add(str(rec["company_id"]))
         return len(companies_today)
 
+    def emails_sent_on_ist_date(self, ist_date: date) -> int:
+        """Return number of individual emails sent on `ist_date` (IST)."""
+        count = 0
+        for rec in self._data["records"].values():
+            if rec.get("status") != "sent":
+                continue
+            ts_raw = rec.get("sent_at_ist") or rec.get("sent_at_utc")
+            if not ts_raw:
+                continue
+            try:
+                parsed = datetime.fromisoformat(str(ts_raw))
+            except ValueError:
+                continue
+            if parsed.tzinfo is None:
+                parsed = parsed.replace(tzinfo=timezone.utc)
+            if parsed.astimezone(IST).date() == ist_date:
+                count += 1
+        return count
+
     def _save(self) -> None:
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
         tmp_path = self.log_path.with_suffix(".json.tmp")
