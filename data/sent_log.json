@@ -1,4 +1,564 @@
 {
-  "records": {},
-  "last_updated_utc": null
+  "records": {
+    "careers@qure.ai": {
+      "company_id": "qure-ai",
+      "company_name": "Qure.ai",
+      "contact_name": "Qure.ai Careers Team",
+      "role_type": "hr",
+      "email": "careers@qure.ai",
+      "subject": "Application for AI/ML & Computer Vision Engineer — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179609493652.2421.18412859048731852373@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-01T03:15:37.328404+00:00",
+      "sent_at_ist": "2026-12-01T08:45:37.328404+05:30"
+    },
+    "hr@qure.ai": {
+      "company_id": "qure-ai",
+      "company_name": "Qure.ai",
+      "contact_name": "Qure.ai HR Team",
+      "role_type": "hr",
+      "email": "hr@qure.ai",
+      "subject": "Application for AI/ML & Computer Vision Engineer — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179609494278.2421.16877776966358520436@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-01T03:15:43.400778+00:00",
+      "sent_at_ist": "2026-12-01T08:45:43.400778+05:30"
+    },
+    "preetham.putha@qure.ai": {
+      "company_id": "qure-ai",
+      "company_name": "Qure.ai",
+      "contact_name": "Preetham Putha",
+      "role_type": "team_manager",
+      "email": "preetham.putha@qure.ai",
+      "subject": "AI/ML & Medical Imaging Engineer (IEEE Best Paper, Production CV) — Qure.ai",
+      "personalization_source": "curated_draft",
+      "message_id": "<179609495127.2421.2605089119387408532@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-01T03:15:51.968174+00:00",
+      "sent_at_ist": "2026-12-01T08:45:51.968174+05:30"
+    },
+    "prashant.warier@qure.ai": {
+      "company_id": "qure-ai",
+      "company_name": "Qure.ai",
+      "contact_name": "Prashant Warier",
+      "role_type": "hiring_manager",
+      "email": "prashant.warier@qure.ai",
+      "subject": "AI/ML & Medical Imaging Engineer (Mumbai) — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179609495677.2421.3176489296131389087@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-01T03:15:57.421474+00:00",
+      "sent_at_ist": "2026-12-01T08:45:57.421474+05:30"
+    },
+    "careers@wadhwaniai.org": {
+      "company_id": "wadhwani-ai",
+      "company_name": "Wadhwani AI",
+      "contact_name": "Wadhwani AI Careers",
+      "role_type": "hr",
+      "email": "careers@wadhwaniai.org",
+      "subject": "Application for Applied AI / Machine Learning Engineer (Mumbai) — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179609496372.2421.999216652328581764@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-01T03:16:04.516300+00:00",
+      "sent_at_ist": "2026-12-01T08:46:04.516300+05:30"
+    },
+    "neha.vats@wadhwaniai.org": {
+      "company_id": "wadhwani-ai",
+      "company_name": "Wadhwani AI",
+      "contact_name": "Neha Vats",
+      "role_type": "hr",
+      "email": "neha.vats@wadhwaniai.org",
+      "subject": "Application for Applied AI / Machine Learning Engineer (Mumbai) — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179609496991.2421.15222319142165638062@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-01T03:16:10.763708+00:00",
+      "sent_at_ist": "2026-12-01T08:46:10.763708+05:30"
+    },
+    "abhishek.kumar@wadhwaniai.org": {
+      "company_id": "wadhwani-ai",
+      "company_name": "Wadhwani AI",
+      "contact_name": "Abhishek Kumar",
+      "role_type": "hiring_manager",
+      "email": "abhishek.kumar@wadhwaniai.org",
+      "subject": "AI/ML & Full-Stack Python Engineer (Mumbai) — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179609497554.2421.9669781213523927771@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-01T03:16:16.188200+00:00",
+      "sent_at_ist": "2026-12-01T08:46:16.188200+05:30"
+    },
+    "alpan.raval@wadhwaniai.org": {
+      "company_id": "wadhwani-ai",
+      "company_name": "Wadhwani AI",
+      "contact_name": "Dr. Alpan Raval",
+      "role_type": "team_manager",
+      "email": "alpan.raval@wadhwaniai.org",
+      "subject": "Applied AI & Edge Computer Vision Engineer (IEEE Best Paper) — Wadhwani AI",
+      "personalization_source": "curated_draft",
+      "message_id": "<179609498019.2421.5096829833259682620@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-01T03:16:20.872322+00:00",
+      "sent_at_ist": "2026-12-01T08:46:20.872322+05:30"
+    },
+    "people@arya.ai": {
+      "company_id": "arya-ai",
+      "company_name": "Arya.ai",
+      "contact_name": "Arya.ai People Team",
+      "role_type": "hr",
+      "email": "people@arya.ai",
+      "subject": "Application for AI/ML Engineer / Data Scientist (Mumbai) — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179609498842.2421.902945323865179811@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-01T03:16:29.092388+00:00",
+      "sent_at_ist": "2026-12-01T08:46:29.092388+05:30"
+    },
+    "hello@arya.ai": {
+      "company_id": "arya-ai",
+      "company_name": "Arya.ai",
+      "contact_name": "Arya.ai Engineering & Leadership",
+      "role_type": "hiring_manager",
+      "email": "hello@arya.ai",
+      "subject": "Explainable AI & Production ML/LLM Engineer (Mumbai) — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179609499600.2421.11435410723457940482@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-01T03:16:36.656209+00:00",
+      "sent_at_ist": "2026-12-01T08:46:36.656209+05:30"
+    },
+    "careers@quidich.com": {
+      "company_id": "quidich-innovation-labs",
+      "company_name": "Quidich Innovation Labs",
+      "contact_name": "Quidich Careers Team",
+      "role_type": "hr",
+      "email": "careers@quidich.com",
+      "subject": "Application for Computer Vision / AI Engineer (Mumbai) — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179609500302.2421.12611508623612428888@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-01T03:16:43.617932+00:00",
+      "sent_at_ist": "2026-12-01T08:46:43.617932+05:30"
+    },
+    "rahat@quidich.com": {
+      "company_id": "quidich-innovation-labs",
+      "company_name": "Quidich Innovation Labs",
+      "contact_name": "Rahat Kulshreshtha",
+      "role_type": "hiring_manager",
+      "email": "rahat@quidich.com",
+      "subject": "Real-Time Computer Vision Engineer (YOLOv8, OpenCV, Edge CV) — Quidich",
+      "personalization_source": "curated_draft",
+      "message_id": "<179609501057.2421.4282009652194307243@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-01T03:16:51.300391+00:00",
+      "sent_at_ist": "2026-12-01T08:46:51.300391+05:30"
+    },
+    "hiring@fractal.ai": {
+      "company_id": "fractal-analytics",
+      "company_name": "Fractal Analytics",
+      "contact_name": "Fractal Hiring Team",
+      "role_type": "hr",
+      "email": "hiring@fractal.ai",
+      "subject": "Application for AI/ML Engineer / Data Scientist (Mumbai) — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179609501681.2421.15524377840736713494@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-01T03:16:57.521412+00:00",
+      "sent_at_ist": "2026-12-01T08:46:57.521412+05:30"
+    },
+    "hiringsupportindia@fractal.ai": {
+      "company_id": "fractal-analytics",
+      "company_name": "Fractal Analytics",
+      "contact_name": "Fractal India Hiring Support",
+      "role_type": "hr",
+      "email": "HiringsupportIndia@fractal.ai",
+      "subject": "Application for AI/ML Engineer / Data Scientist (Mumbai) — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179609502200.2421.7097302890782407462@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-01T03:17:02.768037+00:00",
+      "sent_at_ist": "2026-12-01T08:47:02.768037+05:30"
+    },
+    "nishakapoor@synergetics-india.com": {
+      "company_id": "synergetics-india",
+      "company_name": "Synergetics India",
+      "contact_name": "Nisha Kapoor",
+      "role_type": "hr",
+      "email": "nishakapoor@synergetics-india.com",
+      "subject": "Application for AI/ML & Python Data Engineer (Mumbai) — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179609502763.2421.7927826410038498188@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-01T03:17:08.351586+00:00",
+      "sent_at_ist": "2026-12-01T08:47:08.351586+05:30"
+    },
+    "info@synergetics-india.com": {
+      "company_id": "synergetics-india",
+      "company_name": "Synergetics India",
+      "contact_name": "Synergetics Engineering & Delivery",
+      "role_type": "hiring_manager",
+      "email": "info@synergetics-india.com",
+      "subject": "Production GenAI & Python/SQL Engineer (Mumbai) — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179609503266.2421.5270544796424321966@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-01T03:17:13.364562+00:00",
+      "sent_at_ist": "2026-12-01T08:47:13.364562+05:30"
+    },
+    "jobs@frappe.io": {
+      "company_id": "frappe",
+      "company_name": "Frappe Technologies",
+      "contact_name": "Frappe Jobs Team",
+      "role_type": "hr",
+      "email": "jobs@frappe.io",
+      "subject": "Application for Python / AI Software Engineer (Mumbai / Remote) — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179609504135.2421.8487184162152891723@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-01T03:17:22.028352+00:00",
+      "sent_at_ist": "2026-12-01T08:47:22.028352+05:30"
+    },
+    "shivam@frappe.io": {
+      "company_id": "frappe",
+      "company_name": "Frappe Technologies",
+      "contact_name": "Shivam (Frappe Engineering)",
+      "role_type": "team_manager",
+      "email": "shivam@frappe.io",
+      "subject": "Python & Applied AI Engineer (Flask/FastAPI/Text-to-SQL) — Frappe Engineering",
+      "personalization_source": "curated_draft",
+      "message_id": "<179609504701.2421.11101356778095461283@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-01T03:17:27.700954+00:00",
+      "sent_at_ist": "2026-12-01T08:47:27.700954+05:30"
+    },
+    "careers@talentica.com": {
+      "company_id": "talentica-software",
+      "company_name": "Talentica Software",
+      "contact_name": "Talentica Careers Team",
+      "role_type": "hr",
+      "email": "careers@talentica.com",
+      "subject": "Application for AI/ML & GenAI Engineer (Pune) — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179609505272.2421.12218021854719670036@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-01T03:17:33.462508+00:00",
+      "sent_at_ist": "2026-12-01T08:47:33.462508+05:30"
+    },
+    "nitins@talentica.com": {
+      "company_id": "talentica-software",
+      "company_name": "Talentica Software",
+      "contact_name": "Nitin Shimpi",
+      "role_type": "hiring_manager",
+      "email": "nitins@talentica.com",
+      "subject": "AI/ML Product Engineer (RAG, Text-to-SQL, Computer Vision) — Talentica Pune",
+      "personalization_source": "curated_draft",
+      "message_id": "<179609505896.2421.1621865157075612420@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-01T03:17:39.646539+00:00",
+      "sent_at_ist": "2026-12-01T08:47:39.646539+05:30"
+    },
+    "hr@muksrobotics.com": {
+      "company_id": "muks-robotics",
+      "company_name": "Muks Robotics",
+      "contact_name": "Muks Robotics HR Team",
+      "role_type": "hr",
+      "email": "hr@muksrobotics.com",
+      "subject": "Application for AI/ML, Computer Vision & Robotics Engineer (Pune) — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179609506621.2421.4006570255108909163@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-01T03:17:46.900449+00:00",
+      "sent_at_ist": "2026-12-01T08:47:46.900449+05:30"
+    },
+    "animesh@e42.ai": {
+      "company_id": "e42-ai",
+      "company_name": "E42.ai",
+      "contact_name": "Animesh Samuel",
+      "role_type": "hiring_manager",
+      "email": "animesh@e42.ai",
+      "subject": "Agentic AI & Enterprise NLP Engineer (Pune) — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179609507092.2421.7988420416431198365@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-01T03:17:51.540907+00:00",
+      "sent_at_ist": "2026-12-01T08:47:51.540907+05:30"
+    },
+    "interact@e42.ai": {
+      "company_id": "e42-ai",
+      "company_name": "E42.ai",
+      "contact_name": "E42.ai Team & Careers",
+      "role_type": "hr",
+      "email": "interact@e42.ai",
+      "subject": "Application for AI/ML & Agentic AI Engineer (Pune) — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179609507589.2421.10885397103237719695@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-01T03:17:56.626494+00:00",
+      "sent_at_ist": "2026-12-01T08:47:56.626494+05:30"
+    },
+    "hiring@composio.dev": {
+      "company_id": "composio",
+      "company_name": "Composio",
+      "contact_name": "Composio Hiring Team",
+      "role_type": "hr",
+      "email": "hiring@composio.dev",
+      "subject": "Application for AI / Agent Infrastructure Engineer (Remote) — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179609508097.2421.9023520379477240349@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-01T03:18:01.648337+00:00",
+      "sent_at_ist": "2026-12-01T08:48:01.648337+05:30"
+    },
+    "careers@langfuse.com": {
+      "company_id": "langfuse",
+      "company_name": "Langfuse",
+      "contact_name": "Langfuse Careers",
+      "role_type": "hr",
+      "email": "careers@langfuse.com",
+      "status": "failed",
+      "last_error": "(550, b'5.4.5 Daily user sending limit exceeded. For more information on Gmail\\n5.4.5 sending limits go to\\n5.4.5  https://support.google.com/a/answer/166852 5614622812f47-57a35055486sm25251528b6e.12 - gsmtp')",
+      "last_attempt_utc": "2026-12-01T03:18:09.615901+00:00"
+    },
+    "clemens@langfuse.com": {
+      "company_id": "langfuse",
+      "company_name": "Langfuse",
+      "contact_name": "Clemens Rawert",
+      "role_type": "team_manager",
+      "email": "clemens@langfuse.com",
+      "status": "failed",
+      "last_error": "Connection unexpectedly closed",
+      "last_attempt_utc": "2026-12-01T03:18:15.086274+00:00"
+    },
+    "careers@getmaxim.ai": {
+      "company_id": "maxim-ai",
+      "company_name": "Maxim AI",
+      "contact_name": "Maxim AI Careers",
+      "role_type": "hr",
+      "email": "careers@getmaxim.ai",
+      "status": "failed",
+      "last_error": "please run connect() first",
+      "last_attempt_utc": "2026-12-01T03:18:22.232233+00:00"
+    },
+    "vaibhavi@getmaxim.ai": {
+      "company_id": "maxim-ai",
+      "company_name": "Maxim AI",
+      "contact_name": "Vaibhavi Gangwar",
+      "role_type": "hiring_manager",
+      "email": "vaibhavi@getmaxim.ai",
+      "status": "failed",
+      "last_error": "please run connect() first",
+      "last_attempt_utc": "2026-12-01T03:18:27.857602+00:00"
+    },
+    "rohit@portkey.ai": {
+      "company_id": "portkey-ai",
+      "company_name": "Portkey.ai",
+      "contact_name": "Rohit Agarwal",
+      "role_type": "hiring_manager",
+      "email": "rohit@portkey.ai",
+      "status": "failed",
+      "last_error": "please run connect() first",
+      "last_attempt_utc": "2026-12-01T03:18:32.025179+00:00"
+    },
+    "nikunj@truefoundry.com": {
+      "company_id": "truefoundry",
+      "company_name": "TrueFoundry",
+      "contact_name": "Nikunj Bajaj",
+      "role_type": "hiring_manager",
+      "email": "nikunj@truefoundry.com",
+      "status": "failed",
+      "last_error": "please run connect() first",
+      "last_attempt_utc": "2026-12-01T03:18:36.072845+00:00"
+    },
+    "abhishek@truefoundry.com": {
+      "company_id": "truefoundry",
+      "company_name": "TrueFoundry",
+      "contact_name": "Abhishek Choudhary",
+      "role_type": "team_manager",
+      "email": "abhishek@truefoundry.com",
+      "status": "failed",
+      "last_error": "please run connect() first",
+      "last_attempt_utc": "2026-12-01T03:18:41.643754+00:00"
+    },
+    "daniel@unsloth.ai": {
+      "company_id": "unsloth-ai",
+      "company_name": "Unsloth AI",
+      "contact_name": "Daniel Han",
+      "role_type": "team_manager",
+      "email": "daniel@unsloth.ai",
+      "status": "failed",
+      "last_error": "please run connect() first",
+      "last_attempt_utc": "2026-12-01T03:18:47.490436+00:00"
+    },
+    "info@unsloth.ai": {
+      "company_id": "unsloth-ai",
+      "company_name": "Unsloth AI",
+      "contact_name": "Unsloth AI Team",
+      "role_type": "hr",
+      "email": "info@unsloth.ai",
+      "status": "failed",
+      "last_error": "please run connect() first",
+      "last_attempt_utc": "2026-12-01T03:18:53.603869+00:00"
+    },
+    "careers@posthog.com": {
+      "company_id": "posthog",
+      "company_name": "PostHog",
+      "contact_name": "PostHog Talent Team",
+      "role_type": "hr",
+      "email": "careers@posthog.com",
+      "status": "failed",
+      "last_error": "please run connect() first",
+      "last_attempt_utc": "2026-12-01T03:18:58.600851+00:00"
+    },
+    "tim@posthog.com": {
+      "company_id": "posthog",
+      "company_name": "PostHog",
+      "contact_name": "Tim Glaser",
+      "role_type": "team_manager",
+      "email": "tim@posthog.com",
+      "status": "failed",
+      "last_error": "please run connect() first",
+      "last_attempt_utc": "2026-12-01T03:19:05.471828+00:00"
+    },
+    "james@posthog.com": {
+      "company_id": "posthog",
+      "company_name": "PostHog",
+      "contact_name": "James Hawkins",
+      "role_type": "hiring_manager",
+      "email": "james@posthog.com",
+      "status": "failed",
+      "last_error": "please run connect() first",
+      "last_attempt_utc": "2026-12-01T03:19:11.057278+00:00"
+    },
+    "careers@supabase.com": {
+      "company_id": "supabase",
+      "company_name": "Supabase",
+      "contact_name": "Supabase Careers",
+      "role_type": "hr",
+      "email": "careers@supabase.com",
+      "status": "failed",
+      "last_error": "please run connect() first",
+      "last_attempt_utc": "2026-12-01T03:19:18.442632+00:00"
+    },
+    "ant@supabase.com": {
+      "company_id": "supabase",
+      "company_name": "Supabase",
+      "contact_name": "Ant Wilson",
+      "role_type": "team_manager",
+      "email": "ant@supabase.com",
+      "status": "failed",
+      "last_error": "please run connect() first",
+      "last_attempt_utc": "2026-12-01T03:19:25.250166+00:00"
+    },
+    "paul@supabase.com": {
+      "company_id": "supabase",
+      "company_name": "Supabase",
+      "contact_name": "Paul Copplestone",
+      "role_type": "hiring_manager",
+      "email": "paul@supabase.com",
+      "status": "failed",
+      "last_error": "please run connect() first",
+      "last_attempt_utc": "2026-12-01T03:19:30.019526+00:00"
+    },
+    "careers@sarvam.ai": {
+      "company_id": "sarvam-ai",
+      "company_name": "Sarvam AI",
+      "contact_name": "Sarvam AI Careers",
+      "role_type": "hr",
+      "email": "careers@sarvam.ai",
+      "status": "failed",
+      "last_error": "please run connect() first",
+      "last_attempt_utc": "2026-12-01T03:19:34.962152+00:00"
+    },
+    "contact@sarvam.ai": {
+      "company_id": "sarvam-ai",
+      "company_name": "Sarvam AI",
+      "contact_name": "Sarvam AI Team",
+      "role_type": "hiring_manager",
+      "email": "contact@sarvam.ai",
+      "status": "failed",
+      "last_error": "please run connect() first",
+      "last_attempt_utc": "2026-12-01T03:19:40.549304+00:00"
+    },
+    "geetha@niramai.com": {
+      "company_id": "niramai",
+      "company_name": "Niramai Health Analytix",
+      "contact_name": "Dr. Geetha Manjunath",
+      "role_type": "team_manager",
+      "email": "geetha@niramai.com",
+      "status": "failed",
+      "last_error": "please run connect() first",
+      "last_attempt_utc": "2026-12-01T03:19:45.937423+00:00"
+    },
+    "contact@niramai.com": {
+      "company_id": "niramai",
+      "company_name": "Niramai Health Analytix",
+      "contact_name": "Niramai Careers & Operations",
+      "role_type": "hr",
+      "email": "contact@niramai.com",
+      "status": "failed",
+      "last_error": "please run connect() first",
+      "last_attempt_utc": "2026-12-01T03:19:51.525948+00:00"
+    }
+  },
+  "last_updated_utc": "2026-12-01T03:19:51.525948+00:00",
+  "sent_companies": {
+    "qure-ai": {
+      "company_name": "Qure.ai",
+      "domain": "qure.ai",
+      "last_sent_utc": "2026-12-01T03:15:57.421474+00:00"
+    },
+    "wadhwani-ai": {
+      "company_name": "Wadhwani AI",
+      "domain": "wadhwaniai.org",
+      "last_sent_utc": "2026-12-01T03:16:20.872322+00:00"
+    },
+    "arya-ai": {
+      "company_name": "Arya.ai",
+      "domain": "arya.ai",
+      "last_sent_utc": "2026-12-01T03:16:36.656209+00:00"
+    },
+    "quidich-innovation-labs": {
+      "company_name": "Quidich Innovation Labs",
+      "domain": "quidich.com",
+      "last_sent_utc": "2026-12-01T03:16:51.300391+00:00"
+    },
+    "fractal-analytics": {
+      "company_name": "Fractal Analytics",
+      "domain": "fractal.ai",
+      "last_sent_utc": "2026-12-01T03:17:02.768037+00:00"
+    },
+    "synergetics-india": {
+      "company_name": "Synergetics India",
+      "domain": "synergetics-india.com",
+      "last_sent_utc": "2026-12-01T03:17:13.364562+00:00"
+    },
+    "frappe": {
+      "company_name": "Frappe Technologies",
+      "domain": "frappe.io",
+      "last_sent_utc": "2026-12-01T03:17:27.700954+00:00"
+    },
+    "talentica-software": {
+      "company_name": "Talentica Software",
+      "domain": "talentica.com",
+      "last_sent_utc": "2026-12-01T03:17:39.646539+00:00"
+    },
+    "muks-robotics": {
+      "company_name": "Muks Robotics",
+      "domain": "muksrobotics.com",
+      "last_sent_utc": "2026-12-01T03:17:46.900449+00:00"
+    },
+    "e42-ai": {
+      "company_name": "E42.ai",
+      "domain": "e42.ai",
+      "last_sent_utc": "2026-12-01T03:17:56.626494+00:00"
+    },
+    "composio": {
+      "company_name": "Composio",
+      "domain": "composio.dev",
+      "last_sent_utc": "2026-12-01T03:18:01.648337+00:00"
+    }
+  }
 }
