@@ -11,7 +11,7 @@ from unittest.mock import patch
 from src.agent import parse_args, resolve_draft, run_agent
 from src.discovery import classify_role_type, extract_domain, is_valid_outreach_email
 from src.llm_personalizer import build_dynamic_fallback_draft, refine_draft_with_llm
-from src.mailer import GmailMailer, build_email_message, validate_resume_pdf
+from src.mailer import DailySendLimitExceededError, GmailMailer, build_email_message, validate_resume_pdf
 from src.models import Company, Contact, DraftEmail, load_companies, load_json
 from src.tracker import SentTracker
 
@@ -288,6 +288,128 @@ class MailerAndDailyLoopTests(unittest.TestCase):
             self.assertEqual(len(sent_messages), 40)  # 20 new companies * 2 contacts each
             refreshed_tracker = SentTracker(tmp_root / "data" / "sent_log.json")
             self.assertEqual(refreshed_tracker.sent_companies_count(), 40)
+
+    def test_once_per_day_skips_when_today_target_already_sent(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            (tmp_root / "config").mkdir()
+            (tmp_root / "drafts").mkdir()
+            (tmp_root / "data").mkdir()
+            (tmp_root / "assets").mkdir()
+            (tmp_root / "assets" / "Sampurna_Roy_Resume.pdf").write_bytes(b"%PDF-1.4\n" + b"0" * 2048)
+
+            for rel in ("config/profile.json", "config/companies.json", "drafts/tailored_emails.json"):
+                (tmp_root / rel).write_text((REPO_ROOT / rel).read_text(encoding="utf-8"), encoding="utf-8")
+
+            tracker = SentTracker(tmp_root / "data" / "sent_log.json")
+            for comp in load_companies(tmp_root / "config" / "companies.json"):
+                tracker.mark_sent(
+                    company_id=comp.id,
+                    company_name=comp.company,
+                    website=comp.website,
+                    contact_name=comp.contacts[0].name,
+                    role_type=comp.contacts[0].role_type,
+                    email=comp.contacts[0].email,
+                    subject="Sent earlier today",
+                    personalization_source="curated_draft",
+                    message_id="<id@gmail.com>",
+                )
+
+            with (
+                patch.dict("os.environ", {"GMAIL_APP_PASSWORD": "test-app-password", "GITHUB_STEP_SUMMARY": ""}),
+                patch("src.agent.discover_new_companies") as mock_discover,
+                patch("src.agent.GmailMailer") as mock_mailer,
+            ):
+                args = parse_args(["--root", str(tmp_root), "--target-companies", "20", "--once-per-day"])
+                rc = run_agent(args)
+
+            self.assertEqual(rc, 0)
+            mock_discover.assert_not_called()
+            mock_mailer.assert_not_called()
+
+    def test_gmail_mailer_reconnects_on_disconnect_and_raises_on_daily_limit(self) -> None:
+        import smtplib
+        from unittest.mock import MagicMock
+
+        msg = build_email_message(
+            sender_name="Sampurna Roy",
+            sender_email="connect.sampurnacs@gmail.com",
+            recipient_email="careers@qure.ai",
+            subject="Test Subject",
+            body="Hello Qure.ai Team, please find my resume attached.",
+            resume_bytes=None,
+        )
+
+        srv1 = MagicMock()
+        srv1.send_message.side_effect = smtplib.SMTPServerDisconnected("Connection unexpectedly closed")
+        srv2 = MagicMock()
+        srv3 = MagicMock()
+        srv3.send_message.side_effect = smtplib.SMTPResponseException(
+            550, b"5.4.5 Daily user sending limit exceeded."
+        )
+
+        with patch("src.mailer.smtplib.SMTP_SSL", side_effect=[srv1, srv2, srv3]):
+            with GmailMailer(sender_email="connect.sampurnacs@gmail.com", app_password="abcdefghijklmnop") as mailer:
+                msg_id = mailer.send(msg)
+                self.assertEqual(msg_id, str(msg["Message-ID"]))
+                srv2.send_message.assert_called_once_with(msg)
+
+            with GmailMailer(sender_email="connect.sampurnacs@gmail.com", app_password="abcdefghijklmnop") as mailer:
+                with self.assertRaises(DailySendLimitExceededError):
+                    mailer.send(msg)
+
+    def test_run_agent_halts_remaining_queue_on_daily_limit(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            (tmp_root / "config").mkdir()
+            (tmp_root / "drafts").mkdir()
+            (tmp_root / "data").mkdir()
+            (tmp_root / "assets").mkdir()
+            (tmp_root / "assets" / "Sampurna_Roy_Resume.pdf").write_bytes(b"%PDF-1.4\n" + b"0" * 2048)
+
+            for rel in ("config/profile.json", "config/companies.json", "drafts/tailored_emails.json"):
+                (tmp_root / rel).write_text((REPO_ROOT / rel).read_text(encoding="utf-8"), encoding="utf-8")
+
+            attempts = 0
+
+            class QuotaMailer:
+                def __init__(self, **kwargs) -> None:
+                    pass
+
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *args) -> None:
+                    pass
+
+                def send(self, msg) -> str:
+                    nonlocal attempts
+                    attempts += 1
+                    if attempts == 2:
+                        raise DailySendLimitExceededError("550 5.4.5 Daily user sending limit exceeded")
+                    return msg["Message-ID"]
+
+            with (
+                patch.dict("os.environ", {"GMAIL_APP_PASSWORD": "test-app-password", "GITHUB_STEP_SUMMARY": ""}),
+                patch("src.agent.GmailMailer", QuotaMailer),
+            ):
+                args = parse_args([
+                    "--root",
+                    str(tmp_root),
+                    "--no-discover",
+                    "--max-contacts-per-company",
+                    "1",
+                    "--delay-min",
+                    "0",
+                    "--delay-max",
+                    "0",
+                ])
+                rc = run_agent(args)
+
+            self.assertEqual(rc, 1)
+            self.assertEqual(attempts, 2)
+            tracker = SentTracker(tmp_root / "data" / "sent_log.json")
+            self.assertEqual(tracker.sent_count(), 1)
 
 
 if __name__ == "__main__":

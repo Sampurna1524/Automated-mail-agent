@@ -18,7 +18,12 @@ from .discovery import (
     save_discovered_cache,
 )
 from .llm_personalizer import build_dynamic_fallback_draft, refine_draft_with_llm
-from .mailer import GmailMailer, build_email_message, validate_resume_pdf
+from .mailer import (
+    DailySendLimitExceededError,
+    GmailMailer,
+    build_email_message,
+    validate_resume_pdf,
+)
 from .models import (
     Company,
     Contact,
@@ -105,6 +110,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Polish curated drafts using Gemini -> Groq failover (discovered companies always try LLM when keys exist).",
     )
     parser.add_argument("--target-companies", type=int, default=20, help="Minimum/target number of new companies per day.")
+    parser.add_argument(
+        "--once-per-day",
+        action="store_true",
+        help="Cap live runs at target-companies distinct companies per IST day (prevents duplicate sends across backup cron slots).",
+    )
     parser.add_argument("--max-contacts-per-company", type=int, default=4, help="Max contacts to email per company.")
     parser.add_argument("--no-discover", action="store_true", help="Disable live web discovery (use config/companies.json only).")
     parser.add_argument("--company", type=str, default="", help="Filter to a single company id or substring.")
@@ -200,10 +210,32 @@ def run_agent(args: argparse.Namespace) -> int:
     company_filter = args.company.strip().lower()
     role_filter = args.role_type.strip().lower()
 
+    now_ist_dt = datetime.now(timezone.utc).astimezone(IST)
+    now_ist = now_ist_dt.strftime("%Y-%m-%d %H:%M:%S IST")
+
+    effective_target = args.target_companies
+    if args.once_per_day and not args.dry_run and not company_filter and args.target_companies > 0:
+        sent_today = tracker.companies_sent_on_ist_date(now_ist_dt.date())
+        remaining_today = args.target_companies - sent_today
+        if remaining_today <= 0:
+            print(
+                f"[info] Daily target already reached for {now_ist_dt.date()} IST "
+                f"({sent_today}/{args.target_companies} companies). Skipping scheduled run."
+            )
+            write_github_summary([
+                "## Daily Outreach Run Summary",
+                f"- **Time (IST):** {now_ist}",
+                f"- **Status:** Daily target already met today ({sent_today}/{args.target_companies} companies); skipped.",
+                f"- **Cumulative Companies Contacted:** {tracker.sent_companies_count()}",
+                f"- **Cumulative Emails Sent:** {tracker.sent_count()}",
+            ])
+            return 0
+        effective_target = remaining_today
+
     daily_companies = _select_daily_companies(
         curated=curated_companies,
         tracker=tracker,
-        target_companies=args.target_companies,
+        target_companies=effective_target,
         allow_discover=not args.no_discover,
         cache_path=cache_path,
         company_filter=company_filter,
@@ -225,11 +257,10 @@ def run_agent(args: argparse.Namespace) -> int:
     if args.limit > 0:
         queue = queue[: args.limit]
 
-    now_ist = datetime.now(timezone.utc).astimezone(IST).strftime("%Y-%m-%d %H:%M:%S IST")
     distinct_queued_companies = len({c.id for c, _ in queue})
     print(
         f"[info] Run started at {now_ist} | mode={'DRY-RUN' if args.dry_run else 'LIVE'} | "
-        f"companies={distinct_queued_companies} (target={args.target_companies}) | emails={len(queue)}"
+        f"companies={distinct_queued_companies} (target={effective_target}) | emails={len(queue)}"
     )
 
     if not queue:
@@ -245,12 +276,13 @@ def run_agent(args: argparse.Namespace) -> int:
 
     sent_this_run = 0
     failed_this_run = 0
+    daily_limit_hit = False
     companies_reached: set[str] = set()
     preview_dir = root / "data" / "preview_outbox"
     summary_rows: list[str] = []
 
-    def process_one(idx: int, comp: Company, contact: Contact, mailer: GmailMailer | None) -> None:
-        nonlocal sent_this_run, failed_this_run
+    def process_one(idx: int, comp: Company, contact: Contact, mailer: GmailMailer | None) -> bool:
+        nonlocal sent_this_run, failed_this_run, daily_limit_hit
         base_draft = resolve_draft(profile=profile, drafts_map=drafts_map, company=comp, contact=contact)
         should_polish = use_llm_for_curated or base_draft.source == "dynamic_template"
         final_draft = (
@@ -281,7 +313,7 @@ def run_agent(args: argparse.Namespace) -> int:
             summary_rows.append(f"| {comp.company} | {contact.email} | {contact.role_type} | {final_draft.source} | dry-run |")
             companies_reached.add(comp.id)
             sent_this_run += 1
-            return
+            return True
 
         assert mailer is not None
         try:
@@ -301,6 +333,24 @@ def run_agent(args: argparse.Namespace) -> int:
             summary_rows.append(f"| {comp.company} | {contact.email} | {contact.role_type} | {final_draft.source} | sent |")
             companies_reached.add(comp.id)
             sent_this_run += 1
+        except DailySendLimitExceededError as exc:
+            tracker.mark_failed(
+                company_id=comp.id,
+                company_name=comp.company,
+                contact_name=contact.name,
+                role_type=contact.role_type,
+                email=contact.email,
+                error=str(exc),
+            )
+            print(
+                f"[warn {idx}/{len(queue)}] Gmail daily sending limit reached at {comp.company} -> {contact.email}; "
+                "halting remaining sends for this run so unsent companies stay queued.",
+                file=sys.stderr,
+            )
+            summary_rows.append(f"| {comp.company} | {contact.email} | {contact.role_type} | {final_draft.source} | quota-limit |")
+            failed_this_run += 1
+            daily_limit_hit = True
+            return False
         except Exception as exc:
             tracker.mark_failed(
                 company_id=comp.id,
@@ -317,6 +367,7 @@ def run_agent(args: argparse.Namespace) -> int:
         if idx < len(queue) and args.delay_max > 0:
             delay = random.uniform(max(0.0, args.delay_min), max(args.delay_min, args.delay_max))
             time.sleep(delay)
+        return True
 
     if args.dry_run:
         for idx, (comp, contact) in enumerate(queue, start=1):
@@ -325,7 +376,8 @@ def run_agent(args: argparse.Namespace) -> int:
         app_password = os.getenv("GMAIL_APP_PASSWORD", "").strip()
         with GmailMailer(sender_email=sender_email, app_password=app_password) as mailer:
             for idx, (comp, contact) in enumerate(queue, start=1):
-                process_one(idx, comp, contact, mailer)
+                if not process_one(idx, comp, contact, mailer):
+                    break
 
         # Prune already-contacted companies from discovered cache after live send
         if cache_path.exists():
@@ -336,13 +388,18 @@ def run_agent(args: argparse.Namespace) -> int:
             ]
             save_discovered_cache(cache_path, remaining)
 
-    write_github_summary([
+    summary_header = [
         "## Daily Outreach Run Summary",
         f"- **Time (IST):** {now_ist}",
         f"- **Mode:** {'Dry Run' if args.dry_run else 'Live Send'}",
-        f"- **Companies Reached This Run:** {len(companies_reached)} (Target: {args.target_companies})",
+        f"- **Companies Reached This Run:** {len(companies_reached)} (Target: {effective_target})",
         f"- **Emails Processed:** {sent_this_run} | **Failed:** {failed_this_run}",
         f"- **Cumulative Companies Contacted:** {tracker.sent_companies_count()} | **Cumulative Emails:** {tracker.sent_count()}",
+    ]
+    if daily_limit_hit:
+        summary_header.append("- **Note:** Stopped early after Gmail SMTP returned 550 5.4.5 daily sending limit exceeded.")
+    write_github_summary([
+        *summary_header,
         "",
         "| Company | Recipient | Role Type | Draft Source | Status |",
         "|---|---|---|---|---|",

@@ -14,6 +14,18 @@ DEFAULT_SMTP_HOST = "smtp.gmail.com"
 DEFAULT_SMTP_PORT = 465
 
 
+class DailySendLimitExceededError(RuntimeError):
+    """Raised when Gmail SMTP rejects a message with 550 5.4.5 daily sending quota exceeded."""
+
+
+def _is_daily_limit_error(exc: BaseException) -> bool:
+    code = getattr(exc, "smtp_code", None)
+    text = str(exc).lower()
+    if code == 550 and ("5.4.5" in text or "daily" in text or "sending limit" in text):
+        return True
+    return "5.4.5" in text and "limit" in text
+
+
 def validate_resume_pdf(resume_path: Path) -> bytes:
     """Ensure the resume PDF exists, is non-empty, and has a valid PDF header."""
     if not resume_path.exists() or not resume_path.is_file():
@@ -76,15 +88,17 @@ class GmailMailer:
         self.smtp_port = smtp_port
         self._server: smtplib.SMTP_SSL | None = None
 
-    def __enter__(self) -> "GmailMailer":
+    def _connect(self) -> smtplib.SMTP_SSL:
         if not self.app_password:
             raise ValueError("GMAIL_APP_PASSWORD is required for live SMTP sending.")
+        self._close()
         context = ssl.create_default_context()
-        self._server = smtplib.SMTP_SSL(self.smtp_host, self.smtp_port, context=context, timeout=30)
-        self._server.login(self.sender_email, self.app_password)
-        return self
+        server = smtplib.SMTP_SSL(self.smtp_host, self.smtp_port, context=context, timeout=30)
+        server.login(self.sender_email, self.app_password)
+        self._server = server
+        return server
 
-    def __exit__(self, exc_type, exc_val, exc_tb) -> None:
+    def _close(self) -> None:
         if self._server is not None:
             try:
                 self._server.quit()
@@ -92,9 +106,30 @@ class GmailMailer:
                 pass
             self._server = None
 
+    def __enter__(self) -> "GmailMailer":
+        self._connect()
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb) -> None:
+        self._close()
+
     def send(self, msg: EmailMessage) -> str:
         """Send an EmailMessage over the authenticated SMTP session and return Message-ID."""
         if self._server is None:
             raise RuntimeError("GmailMailer must be used inside a 'with' block.")
-        self._server.send_message(msg)
+        try:
+            self._server.send_message(msg)
+        except smtplib.SMTPServerDisconnected:
+            # Reconnect once if Gmail closed an idle/long-lived SSL session mid-batch.
+            self._connect()
+            try:
+                self._server.send_message(msg)
+            except smtplib.SMTPResponseException as exc:
+                if _is_daily_limit_error(exc):
+                    raise DailySendLimitExceededError(str(exc)) from exc
+                raise
+        except smtplib.SMTPResponseException as exc:
+            if _is_daily_limit_error(exc):
+                raise DailySendLimitExceededError(str(exc)) from exc
+            raise
         return str(msg["Message-ID"])

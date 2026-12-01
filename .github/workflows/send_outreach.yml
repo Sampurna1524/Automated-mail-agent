@@ -2,9 +2,13 @@ name: Tailored Job Outreach Agent
 
 on:
   schedule:
-    # 02:47 UTC = 08:17 AM IST (Every day)
-    # Off-minute (:47) avoids top-of-hour/half-hour GitHub Actions & inbox traffic spikes.
+    # Primary: 02:47 UTC = 08:17 AM IST (Every day)
+    # Off-minute (:47/:17) avoids top-of-hour/half-hour GitHub Actions & inbox traffic spikes.
     - cron: "47 2 * * *"
+    # Backup morning windows in case GitHub Actions drops or delays a cron slot;
+    # --once-per-day guarantees at most target_companies are contacted per IST day.
+    - cron: "17 3 * * *"
+    - cron: "47 3 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -31,7 +35,12 @@ on:
         description: "Max individual emails to send (0 = no cap)"
         required: false
         type: string
-        default: "0"
+        default: "20"
+      max_contacts_per_company:
+        description: "Max contacts per company (1 keeps 20 companies/day within Gmail SMTP limits)"
+        required: false
+        type: string
+        default: "1"
 
 permissions:
   contents: write
@@ -66,18 +75,22 @@ jobs:
           INPUT_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
           INPUT_TARGET_COMPANIES: ${{ inputs.target_companies || '20' }}
           INPUT_COMPANY_FILTER: ${{ inputs.company_filter || '' }}
-          INPUT_LIMIT: ${{ inputs.limit || '0' }}
+          INPUT_LIMIT: ${{ inputs.limit || '20' }}
+          INPUT_MAX_CONTACTS: ${{ inputs.max_contacts_per_company || '1' }}
         run: |
-          set -- --target-companies "$INPUT_TARGET_COMPANIES"
+          set -- --target-companies "$INPUT_TARGET_COMPANIES" --max-contacts-per-company "$INPUT_MAX_CONTACTS" --delay-min 6 --delay-max 12
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            set -- "$@" --once-per-day
+          fi
+          if [ -n "$INPUT_LIMIT" ] && [ "$INPUT_LIMIT" != "0" ]; then
+            set -- "$@" --limit "$INPUT_LIMIT"
+          fi
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             if [ "$INPUT_DRY_RUN" = "true" ]; then
               set -- "$@" --dry-run
             fi
             if [ -n "$INPUT_COMPANY_FILTER" ]; then
               set -- "$@" --company "$INPUT_COMPANY_FILTER"
-            fi
-            if [ -n "$INPUT_LIMIT" ] && [ "$INPUT_LIMIT" != "0" ]; then
-              set -- "$@" --limit "$INPUT_LIMIT"
             fi
           fi
           python -m src.agent "$@"

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -147,6 +147,25 @@ class SentTracker:
     def sent_companies_count(self) -> int:
         """Return total number of distinct companies contacted."""
         return len(self._data["sent_companies"])
+
+    def companies_sent_on_ist_date(self, ist_date: date) -> int:
+        """Return number of distinct companies with at least one sent email on `ist_date` (IST)."""
+        companies_today: set[str] = set()
+        for rec in self._data["records"].values():
+            if rec.get("status") != "sent" or not rec.get("company_id"):
+                continue
+            ts_raw = rec.get("sent_at_ist") or rec.get("sent_at_utc")
+            if not ts_raw:
+                continue
+            try:
+                parsed = datetime.fromisoformat(str(ts_raw))
+            except ValueError:
+                continue
+            if parsed.tzinfo is None:
+                parsed = parsed.replace(tzinfo=timezone.utc)
+            if parsed.astimezone(IST).date() == ist_date:
+                companies_today.add(str(rec["company_id"]))
+        return len(companies_today)
 
     def _save(self) -> None:
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
