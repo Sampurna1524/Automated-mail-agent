@@ -509,6 +509,18 @@ class MailerAndDailyLoopTests(unittest.TestCase):
             self.assertEqual(rc, 0)
             # 5 whole companies * 4 contacts = 20 emails (6th company kept intact for next day)
             self.assertEqual(len(sent_messages), 20)
+            # Round-robin order: 1st contact of each company first, then 2nd, etc.
+            self.assertEqual(
+                sent_messages[:6],
+                [
+                    "p1@batch1.ai",
+                    "p1@batch2.ai",
+                    "p1@batch3.ai",
+                    "p1@batch4.ai",
+                    "p1@batch5.ai",
+                    "p2@batch1.ai",
+                ],
+            )
 
             # A backup scheduled run the same IST day sees 20 emails + 4 > 22 and skips cleanly
             with (

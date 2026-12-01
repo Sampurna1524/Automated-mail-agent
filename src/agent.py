@@ -247,7 +247,8 @@ def run_agent(args: argparse.Namespace) -> int:
         company_filter=company_filter,
     )
 
-    queue: list[tuple[Company, Contact]] = []
+    company_batches: list[list[tuple[Company, Contact]]] = []
+    total_queued = 0
     for comp in daily_companies:
         comp_contacts: list[tuple[Company, Contact]] = []
         for contact in comp.contacts:
@@ -261,9 +262,18 @@ def run_agent(args: argparse.Namespace) -> int:
         if not comp_contacts:
             continue
         # Keep whole companies together when --limit is set (unless the very first company exceeds limit)
-        if args.limit > 0 and queue and len(queue) + len(comp_contacts) > args.limit:
+        if args.limit > 0 and company_batches and total_queued + len(comp_contacts) > args.limit:
             break
-        queue.extend(comp_contacts)
+        company_batches.append(comp_contacts)
+        total_queued += len(comp_contacts)
+
+    # Interleave round-robin across companies so contacts at the same domain aren't emailed back-to-back.
+    queue: list[tuple[Company, Contact]] = []
+    max_rounds = max((len(b) for b in company_batches), default=0)
+    for round_idx in range(max_rounds):
+        for batch in company_batches:
+            if round_idx < len(batch):
+                queue.append(batch[round_idx])
 
     if args.limit > 0 and len(queue) > args.limit:
         queue = queue[: args.limit]

@@ -78,7 +78,7 @@ jobs:
           INPUT_LIMIT: ${{ inputs.limit || '22' }}
           INPUT_MAX_CONTACTS: ${{ inputs.max_contacts_per_company || '4' }}
         run: |
-          set -- --target-companies "$INPUT_TARGET_COMPANIES" --max-contacts-per-company "$INPUT_MAX_CONTACTS" --delay-min 6 --delay-max 12
+          set -- --target-companies "$INPUT_TARGET_COMPANIES" --max-contacts-per-company "$INPUT_MAX_CONTACTS" --delay-min 30 --delay-max 60
           if [ "${{ github.event_name }}" = "schedule" ]; then
             set -- "$@" --once-per-day
           fi
