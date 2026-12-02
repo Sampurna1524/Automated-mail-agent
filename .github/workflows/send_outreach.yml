@@ -1,14 +1,8 @@
 name: Tailored Job Outreach Agent
 
 on:
-  schedule:
-    # Primary: 02:47 UTC = 08:17 AM IST (Every day)
-    # Off-minute (:47/:17) avoids top-of-hour/half-hour GitHub Actions & inbox traffic spikes.
-    - cron: "47 2 * * *"
-    # Backup morning windows in case GitHub Actions drops or delays a cron slot;
-    # --once-per-day guarantees at most target_companies are contacted per IST day.
-    - cron: "17 3 * * *"
-    - cron: "47 3 * * *"
+  # Triggered manually from GitHub Actions UI or automatically at exact 08:17 AM IST
+  # via external cron (e.g. cron-job.org) calling workflow_dispatch.
   workflow_dispatch:
     inputs:
       dry_run:
@@ -41,6 +35,11 @@ on:
         required: false
         type: string
         default: "4"
+      once_per_day:
+        description: "Skip if today's IST company/email target was already sent"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -71,32 +70,31 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          USE_LLM_REFRESH: ${{ (github.event_name == 'workflow_dispatch' && inputs.use_llm_refresh) || vars.USE_LLM_REFRESH || 'false' }}
-          INPUT_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+          USE_LLM_REFRESH: ${{ inputs.use_llm_refresh == true || inputs.use_llm_refresh == 'true' || vars.USE_LLM_REFRESH == 'true' }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run == true || inputs.dry_run == 'true' }}
           INPUT_TARGET_COMPANIES: ${{ inputs.target_companies || '6' }}
           INPUT_COMPANY_FILTER: ${{ inputs.company_filter || '' }}
           INPUT_LIMIT: ${{ inputs.limit || '22' }}
           INPUT_MAX_CONTACTS: ${{ inputs.max_contacts_per_company || '4' }}
+          INPUT_ONCE_PER_DAY: ${{ inputs.once_per_day == true || inputs.once_per_day == 'true' }}
         run: |
           set -- --target-companies "$INPUT_TARGET_COMPANIES" --max-contacts-per-company "$INPUT_MAX_CONTACTS" --delay-min 30 --delay-max 60
-          if [ "${{ github.event_name }}" = "schedule" ]; then
+          if [ "$INPUT_ONCE_PER_DAY" = "true" ]; then
             set -- "$@" --once-per-day
           fi
           if [ -n "$INPUT_LIMIT" ] && [ "$INPUT_LIMIT" != "0" ]; then
             set -- "$@" --limit "$INPUT_LIMIT"
           fi
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            if [ "$INPUT_DRY_RUN" = "true" ]; then
-              set -- "$@" --dry-run
-            fi
-            if [ -n "$INPUT_COMPANY_FILTER" ]; then
-              set -- "$@" --company "$INPUT_COMPANY_FILTER"
-            fi
+          if [ "$INPUT_DRY_RUN" = "true" ]; then
+            set -- "$@" --dry-run
+          fi
+          if [ -n "$INPUT_COMPANY_FILTER" ]; then
+            set -- "$@" --company "$INPUT_COMPANY_FILTER"
           fi
           python -m src.agent "$@"
 
       - name: Upload dry-run preview outbox
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        if: ${{ inputs.dry_run == true || inputs.dry_run == 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: preview-outbox
@@ -104,7 +102,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Commit updated state (sent_log & discovered cache)
-        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        if: ${{ always() && !(inputs.dry_run == true || inputs.dry_run == 'true') }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
