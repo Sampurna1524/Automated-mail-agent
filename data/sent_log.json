@@ -318,9 +318,12 @@
       "contact_name": "Langfuse Careers",
       "role_type": "hr",
       "email": "careers@langfuse.com",
-      "status": "failed",
-      "last_error": "(550, b'5.4.5 Daily user sending limit exceeded. For more information on Gmail\\n5.4.5 sending limits go to\\n5.4.5  https://support.google.com/a/answer/166852 af79cd13be357-949bb3f2de5sm2883964485a.29 - gsmtp')",
-      "last_attempt_utc": "2026-12-01T19:57:04.149013+00:00"
+      "subject": "Application for AI / Forward Deployed / Product Engineer (Remote) — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179618852636.2198.2080835158158239250@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-02T05:15:27.420890+00:00",
+      "sent_at_ist": "2026-12-02T10:45:27.420890+05:30"
     },
     "clemens@langfuse.com": {
       "company_id": "langfuse",
@@ -328,9 +331,12 @@
       "contact_name": "Clemens Rawert",
       "role_type": "team_manager",
       "email": "clemens@langfuse.com",
-      "status": "failed",
-      "last_error": "Connection unexpectedly closed",
-      "last_attempt_utc": "2026-12-01T03:18:15.086274+00:00"
+      "subject": "Production LLM-as-a-Judge & RAG Evaluation Engineer — Langfuse",
+      "personalization_source": "curated_draft",
+      "message_id": "<179618860530.2198.11939209318966567957@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-02T05:16:46.133822+00:00",
+      "sent_at_ist": "2026-12-02T10:46:46.133822+05:30"
     },
     "careers@getmaxim.ai": {
       "company_id": "maxim-ai",
@@ -338,9 +344,12 @@
       "contact_name": "Maxim AI Careers",
       "role_type": "hr",
       "email": "careers@getmaxim.ai",
-      "status": "failed",
-      "last_error": "please run connect() first",
-      "last_attempt_utc": "2026-12-01T03:18:22.232233+00:00"
+      "subject": "Application for AI/ML & LLM Evaluation Engineer (Remote) — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179618855800.2198.6337847077537440890@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-02T05:15:58.903132+00:00",
+      "sent_at_ist": "2026-12-02T10:45:58.903132+05:30"
     },
     "vaibhavi@getmaxim.ai": {
       "company_id": "maxim-ai",
@@ -348,9 +357,12 @@
       "contact_name": "Vaibhavi Gangwar",
       "role_type": "hiring_manager",
       "email": "vaibhavi@getmaxim.ai",
-      "status": "failed",
-      "last_error": "please run connect() first",
-      "last_attempt_utc": "2026-12-01T03:18:27.857602+00:00"
+      "subject": "Production LLM Evaluation & Agent Reliability Engineer — Maxim AI",
+      "personalization_source": "curated_draft",
+      "message_id": "<179618863900.2198.11755456656651348986@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-02T05:17:19.909273+00:00",
+      "sent_at_ist": "2026-12-02T10:47:19.909273+05:30"
     },
     "rohit@portkey.ai": {
       "company_id": "portkey-ai",
@@ -503,7 +515,7 @@
       "last_attempt_utc": "2026-12-01T03:19:51.525948+00:00"
     }
   },
-  "last_updated_utc": "2026-12-01T19:57:04.149013+00:00",
+  "last_updated_utc": "2026-12-02T05:17:19.909273+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -559,6 +571,16 @@
       "company_name": "Composio",
       "domain": "composio.dev",
       "last_sent_utc": "2026-12-01T03:18:01.648337+00:00"
+    },
+    "langfuse": {
+      "company_name": "Langfuse",
+      "domain": "langfuse.com",
+      "last_sent_utc": "2026-12-02T05:16:46.133822+00:00"
+    },
+    "maxim-ai": {
+      "company_name": "Maxim AI",
+      "domain": "getmaxim.ai",
+      "last_sent_utc": "2026-12-02T05:17:19.909273+00:00"
     }
   }
 }
