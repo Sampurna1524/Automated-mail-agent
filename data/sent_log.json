@@ -370,9 +370,12 @@
       "contact_name": "Rohit Agarwal",
       "role_type": "hiring_manager",
       "email": "rohit@portkey.ai",
-      "status": "failed",
-      "last_error": "please run connect() first",
-      "last_attempt_utc": "2026-12-01T03:18:32.025179+00:00"
+      "subject": "AI Gateway & Multi-LLM Failover Engineer — Interest in Portkey.ai",
+      "personalization_source": "curated_draft",
+      "message_id": "<179618887561.2213.6844743623975087619@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-02T05:21:16.306428+00:00",
+      "sent_at_ist": "2026-12-02T10:51:16.306428+05:30"
     },
     "nikunj@truefoundry.com": {
       "company_id": "truefoundry",
@@ -380,9 +383,12 @@
       "contact_name": "Nikunj Bajaj",
       "role_type": "hiring_manager",
       "email": "nikunj@truefoundry.com",
-      "status": "failed",
-      "last_error": "please run connect() first",
-      "last_attempt_utc": "2026-12-01T03:18:36.072845+00:00"
+      "subject": "Applied AI & LLMOps/Python Engineer (Remote) — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179618893115.2213.8647685196344954453@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-02T05:22:11.869343+00:00",
+      "sent_at_ist": "2026-12-02T10:52:11.869343+05:30"
     },
     "abhishek@truefoundry.com": {
       "company_id": "truefoundry",
@@ -390,9 +396,12 @@
       "contact_name": "Abhishek Choudhary",
       "role_type": "team_manager",
       "email": "abhishek@truefoundry.com",
-      "status": "failed",
-      "last_error": "please run connect() first",
-      "last_attempt_utc": "2026-12-01T03:18:41.643754+00:00"
+      "subject": "Production RAG, Multi-Key Failover & Edge ML Engineer — TrueFoundry",
+      "personalization_source": "curated_draft",
+      "message_id": "<179618897145.2213.2854998942944901881@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-02T05:22:52.218756+00:00",
+      "sent_at_ist": "2026-12-02T10:52:52.218756+05:30"
     },
     "daniel@unsloth.ai": {
       "company_id": "unsloth-ai",
@@ -515,7 +524,7 @@
       "last_attempt_utc": "2026-12-01T03:19:51.525948+00:00"
     }
   },
-  "last_updated_utc": "2026-12-02T05:17:19.909273+00:00",
+  "last_updated_utc": "2026-12-02T05:22:52.218756+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -581,6 +590,16 @@
       "company_name": "Maxim AI",
       "domain": "getmaxim.ai",
       "last_sent_utc": "2026-12-02T05:17:19.909273+00:00"
+    },
+    "portkey-ai": {
+      "company_name": "Portkey.ai",
+      "domain": "portkey.ai",
+      "last_sent_utc": "2026-12-02T05:21:16.306428+00:00"
+    },
+    "truefoundry": {
+      "company_name": "TrueFoundry",
+      "domain": "truefoundry.com",
+      "last_sent_utc": "2026-12-02T05:22:52.218756+00:00"
     }
   }
 }
