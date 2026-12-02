@@ -45,6 +45,13 @@ def build_dynamic_fallback_draft(
             "and built analytics + Gemini insights during my SWE internship at FoundIt."
         )
         angle = "AI/ML & Data Engineering"
+    elif any(k in focus_lower for k in ("software", "java", "spring", "full stack", "full-stack", "backend", "it services", "enterprise", "cloud", "consulting", "api")):
+        highlight = (
+            "At Selec Controls Pvt. Ltd., I build production Python web and AI applications (Flask, FastAPI, Streamlit, SQLite/SQL, RBAC) including an enterprise RAG assistant "
+            "and a Text-to-SQL analytics platform. Previously, as a Software Engineer Intern at FoundIt, I built full-stack REST APIs with Java Spring Boot, JavaScript, and MySQL "
+            "alongside a Gemini chatbot, and at Roboserv4i I engineered Python/SQLite/AWS RDS data pipelines."
+        )
+        angle = "Software & AI/ML Engineering"
     else:
         highlight = (
             "At Selec Controls Pvt. Ltd., I shipped SELTALKS—a production multimodal RAG assistant (Flask, Gemini, LangChain, FAISS) with an LLM-as-a-Judge grounding scorer (0–100%), "

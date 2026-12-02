@@ -9,7 +9,13 @@ from pathlib import Path
 from unittest.mock import patch
 
 from src.agent import parse_args, resolve_draft, run_agent
-from src.discovery import classify_role_type, extract_domain, is_valid_outreach_email
+from src.discovery import (
+    _infer_location_label,
+    _infer_work_mode,
+    classify_role_type,
+    extract_domain,
+    is_valid_outreach_email,
+)
 from src.llm_personalizer import build_dynamic_fallback_draft, refine_draft_with_llm
 from src.mailer import DailySendLimitExceededError, GmailMailer, build_email_message, validate_resume_pdf
 from src.models import Company, Contact, DraftEmail, load_companies, load_json
@@ -74,6 +80,34 @@ class DiscoveryAndDynamicDraftTests(unittest.TestCase):
         self.assertEqual(classify_role_type("careers@acme.ai")[0], "hr")
         self.assertEqual(classify_role_type("lead@acme.ai", "Engineering Manager AI")[0], "team_manager")
         self.assertEqual(extract_domain("https://www.qure.ai/careers"), "qure.ai")
+        self.assertEqual(_infer_work_mode("Noida, Uttar Pradesh, India"), "onsite_noida")
+        self.assertEqual(_infer_location_label("Hiring in Noida / Delhi NCR"), "Noida / Delhi NCR")
+
+    def test_dynamic_fallback_draft_for_it_mnc_in_noida(self) -> None:
+        profile = load_json(REPO_ROOT / "config" / "profile.json")
+        comp = Company(
+            id="noida-it-corp",
+            company="Noida Enterprise IT Corp",
+            location="Noida, India",
+            work_mode="onsite_noida",
+            website="https://noidait.example.com",
+            focus_area="Enterprise IT services, cloud backend, Java Spring Boot & Python APIs",
+            target_roles=["Software Engineer", "Python / Java Developer"],
+            why_sampurna_fits="Flask/FastAPI + Java Spring Boot + AWS RDS",
+            contacts=[
+                Contact(
+                    name="Priya Sharma",
+                    title="Talent Acquisition",
+                    role_type="hr",
+                    email="priya@noidait.example.com",
+                    source="careers page",
+                )
+            ],
+        )
+        draft = build_dynamic_fallback_draft(profile=profile, company=comp, contact=comp.contacts[0])
+        self.assertEqual(draft.source, "dynamic_template")
+        self.assertIn("Java Spring Boot", draft.body)
+        self.assertIn("Software & AI/ML Engineering", draft.subject)
 
     def test_dynamic_fallback_draft_for_newly_discovered_company(self) -> None:
         profile = load_json(REPO_ROOT / "config" / "profile.json")

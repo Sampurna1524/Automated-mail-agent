@@ -100,6 +100,19 @@ AI_RELEVANCE_KEYWORDS = (
     "agent",
     "python",
     "analytics",
+    "software engineer",
+    "full stack",
+    "full-stack",
+    "backend",
+    "java",
+    "spring boot",
+    "fastapi",
+    "flask",
+    "sql",
+    "cloud",
+    "data engineer",
+    "it services",
+    "enterprise software",
 )
 
 LOCATION_MATCH_KEYWORDS = (
@@ -110,6 +123,9 @@ LOCATION_MATCH_KEYWORDS = (
     "india",
     "mumbai",
     "pune",
+    "noida",
+    "delhi ncr",
+    "ncr",
     "thane",
     "maharashtra",
     "apac",
@@ -201,6 +217,34 @@ def is_valid_outreach_email(email: str) -> bool:
     if local in BLOCKED_LOCAL_PARTS or any(local.startswith(f"{b}+") or local.startswith(f"{b}.") for b in ("noreply", "no-reply")):
         return False
     return True
+
+
+def _infer_work_mode(location_text: str, default: str = "remote_global") -> str:
+    """Infer standardized work_mode from free-form location or posting text."""
+    lower = location_text.lower()
+    if "mumbai" in lower or "thane" in lower:
+        return "onsite_mumbai"
+    if "pune" in lower:
+        return "onsite_pune"
+    if "noida" in lower or "delhi ncr" in lower:
+        return "onsite_noida"
+    return default
+
+
+def _infer_location_label(location_text: str, default: str = "Remote (Global / India)") -> str:
+    """Return a clean human-readable location summary when detected in text."""
+    lower = location_text.lower()
+    matched = [
+        label
+        for token, label in (
+            ("mumbai", "Mumbai"),
+            ("pune", "Pune"),
+            ("noida", "Noida"),
+            ("delhi ncr", "Delhi NCR"),
+        )
+        if token in lower
+    ]
+    return " / ".join(matched) if matched else default
 
 
 def classify_role_type(email: str, context_hint: str = "") -> tuple[str, str]:
@@ -350,10 +394,10 @@ def discover_from_hackernews(limit_threads: int = 3, max_companies: int = 25) ->
 
             first_chunk = text.split("|")[0].strip()
             company_name = first_chunk[:60] if 2 <= len(first_chunk) <= 60 else domain.split(".")[0].title()
-            work_mode = "onsite_mumbai" if "mumbai" in lower else ("onsite_pune" if "pune" in lower else "remote_global")
+            work_mode = _infer_work_mode(lower, default="remote_global")
 
             contacts: list[Contact] = []
-            for email_addr in emails[:3]:
+            for email_addr in emails[:4]:
                 role_type, title = classify_role_type(email_addr, text[:350])
                 contacts.append(
                     Contact(
@@ -369,12 +413,12 @@ def discover_from_hackernews(limit_threads: int = 3, max_companies: int = 25) ->
                 Company(
                     id=slugify(company_name),
                     company=company_name,
-                    location="Mumbai/Pune" if "mumbai" in lower or "pune" in lower else "Remote (Global / India)",
+                    location=_infer_location_label(lower, default="Remote (Global / India)"),
                     work_mode=work_mode,
                     website=website,
                     focus_area=text[:240],
-                    target_roles=["AI/ML Engineer", "Python Engineer", "Data Scientist"],
-                    why_sampurna_fits="Posted active AI/ML/Python engineering hiring with direct contact on Hacker News.",
+                    target_roles=["AI/ML Engineer", "Software Engineer", "Python Engineer", "Data Scientist"],
+                    why_sampurna_fits="Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
                     contacts=contacts,
                 )
             )
@@ -404,9 +448,24 @@ def discover_from_yc_oss(max_companies: int = 20) -> list[Company]:
             ]
         ).lower()
         loc = str(row.get("all_locations", "")).lower()
-        if not any(k in blob for k in ("ai", "machine learning", "llm", "computer vision", "data", "robotics", "nlp")):
+        if not any(
+            k in blob
+            for k in (
+                "ai",
+                "machine learning",
+                "llm",
+                "computer vision",
+                "data",
+                "robotics",
+                "nlp",
+                "software",
+                "python",
+                "backend",
+                "enterprise",
+            )
+        ):
             continue
-        if not any(k in loc for k in ("remote", "india", "mumbai", "pune", "worldwide")) and not row.get("isHiring"):
+        if not any(k in loc for k in ("remote", "india", "mumbai", "pune", "noida", "delhi", "worldwide")) and not row.get("isHiring"):
             continue
         if row.get("website"):
             candidates.append(row)
@@ -419,10 +478,9 @@ def discover_from_yc_oss(max_companies: int = 20) -> list[Company]:
         if not contacts:
             continue
         name = str(row.get("name", "")).strip() or extract_domain(website)
-        one_liner = str(row.get("one_liner", "")).strip() or summary or "AI & software startup"
+        one_liner = str(row.get("one_liner", "")).strip() or summary or "AI & software company"
         all_loc = str(row.get("all_locations", "")).strip() or "Remote"
-        lower_loc = all_loc.lower()
-        work_mode = "onsite_mumbai" if "mumbai" in lower_loc else ("onsite_pune" if "pune" in lower_loc else "remote_global")
+        work_mode = _infer_work_mode(all_loc, default="remote_global")
 
         discovered.append(
             Company(
@@ -450,8 +508,10 @@ def discover_from_github(max_companies: int = 15) -> list[Company]:
         headers["Authorization"] = f"Bearer {token}"
 
     queries = [
-        "location:Mumbai ai OR machine-learning OR llm",
-        "location:Pune ai OR machine-learning OR robotics",
+        "location:Mumbai ai OR machine-learning OR llm OR python",
+        "location:Pune ai OR machine-learning OR robotics OR python",
+        "location:Noida ai OR ml OR python OR software OR data",
+        "location:India ai OR machine-learning OR software OR data",
         "type:org ai OR llm OR rag OR computer-vision",
     ]
     discovered: list[Company] = []
@@ -508,8 +568,7 @@ def discover_from_github(max_companies: int = 15) -> list[Company]:
             if not contacts:
                 continue
 
-            lower_loc = loc.lower()
-            work_mode = "onsite_mumbai" if "mumbai" in lower_loc else ("onsite_pune" if "pune" in lower_loc else "remote_india")
+            work_mode = _infer_work_mode(loc, default="remote_india")
             discovered.append(
                 Company(
                     id=slugify(name),
@@ -517,10 +576,10 @@ def discover_from_github(max_companies: int = 15) -> list[Company]:
                     location=loc,
                     work_mode=work_mode,
                     website=blog or f"https://github.com/{login}",
-                    focus_area=(summary or f"AI/ML engineering organization ({login})")[:240],
-                    target_roles=["AI/ML Engineer", "Python Engineer"],
-                    why_sampurna_fits="Active AI/ML engineering team on GitHub aligned with Sampurna's Python, RAG, and Computer Vision stack.",
-                    contacts=contacts[:3],
+                    focus_area=(summary or f"AI/ML & software engineering organization ({login})")[:240],
+                    target_roles=["AI/ML Engineer", "Software Engineer", "Python Engineer"],
+                    why_sampurna_fits="Active engineering team on GitHub aligned with Sampurna's Python, Java, RAG, and Computer Vision stack.",
+                    contacts=contacts[:4],
                 )
             )
             if len(discovered) >= max_companies:
@@ -540,17 +599,18 @@ def discover_with_gemini_search(
         return []
 
     prompt = (
-        f"Find {min(needed + 5, 25)} real AI, Machine Learning, Data Science, Computer Vision, or Python tech startups/companies "
-        "that are EITHER in Mumbai/Pune (onsite/hybrid) OR Remote (Global / India), and are NOT in this excluded domain list: "
+        f"Find {min(needed + 5, 25)} real AI/ML startups, MNCs (multinational tech companies), and IT services / product companies "
+        "hiring in AI, Machine Learning, Data Science, Computer Vision, Software Engineering, Python, Java/Full-Stack, or Cloud/Data "
+        "that are EITHER in Mumbai, Pune, or Noida / Delhi NCR (onsite/hybrid) OR Remote (Global / India), and are NOT in this excluded domain list: "
         f"{sorted(exclude_domains)[:120]}.\n"
         "For EACH company, use Google Search to find 3 to 4 real, publicly published email addresses from safe webpages "
         "(company career/team/contact pages, GitHub, YC/HN posts, conference pages, or public LinkedIn snippets) across:\n"
-        "- HR / Careers (`hr`)\n"
-        "- Hiring Manager / Founder (`hiring_manager`)\n"
-        "- Relevant AI/ML/Engineering Team Managers (`team_manager`)\n"
+        "- HR / Talent Acquisition / Campus & Early-Career Recruiting (`hr`)\n"
+        "- Hiring Manager / Engineering Director / Founder (`hiring_manager`)\n"
+        "- Relevant AI/ML/Data/Software Engineering Team Managers (`team_manager`)\n"
         "STRICT RULES:\n"
         "1. NEVER guess or invent an email address. Only return emails you actually observed in search results.\n"
-        "2. Return ONLY a JSON object: {\"companies\": [{\"company\": str, \"location\": str, \"work_mode\": \"onsite_mumbai\"|\"onsite_pune\"|\"remote_india\"|\"remote_global\", \"website\": str, \"focus_area\": str, \"contacts\": [{\"name\": str, \"title\": str, \"role_type\": \"hr\"|\"hiring_manager\"|\"team_manager\", \"email\": str, \"source\": str}]}]}.\n"
+        "2. Return ONLY a JSON object: {\"companies\": [{\"company\": str, \"location\": str, \"work_mode\": \"onsite_mumbai\"|\"onsite_pune\"|\"onsite_noida\"|\"remote_india\"|\"remote_global\", \"website\": str, \"focus_area\": str, \"contacts\": [{\"name\": str, \"title\": str, \"role_type\": \"hr\"|\"hiring_manager\"|\"team_manager\", \"email\": str, \"source\": str}]}]}.\n"
     )
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={gemini_api_key}"
     payload = {
