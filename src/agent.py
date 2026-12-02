@@ -111,6 +111,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument("--target-companies", type=int, default=20, help="Minimum/target number of new companies per day.")
     parser.add_argument(
+        "--batch-companies",
+        type=int,
+        default=0,
+        help="Max distinct companies to email in this single run (0 = full remaining target_companies).",
+    )
+    parser.add_argument(
         "--once-per-day",
         action="store_true",
         help="Cap live runs at target-companies distinct companies per IST day (prevents duplicate sends across backup cron slots).",
@@ -214,10 +220,13 @@ def run_agent(args: argparse.Namespace) -> int:
     now_ist = now_ist_dt.strftime("%Y-%m-%d %H:%M:%S IST")
 
     effective_target = args.target_companies
+    effective_email_limit = args.limit
+    sent_today = 0
     if args.once_per_day and not args.dry_run and not company_filter and args.target_companies > 0:
         sent_today = tracker.companies_sent_on_ist_date(now_ist_dt.date())
         emails_today = tracker.emails_sent_on_ist_date(now_ist_dt.date())
         remaining_today = args.target_companies - sent_today
+        remaining_emails = (args.limit - emails_today) if args.limit > 0 else 0
         email_headroom_exhausted = (
             args.limit > 0
             and sent_today > 0
@@ -237,6 +246,11 @@ def run_agent(args: argparse.Namespace) -> int:
             ])
             return 0
         effective_target = remaining_today
+        if args.limit > 0 and sent_today > 0:
+            effective_email_limit = max(0, remaining_emails)
+
+    if not company_filter and args.batch_companies > 0:
+        effective_target = min(effective_target, args.batch_companies) if effective_target > 0 else args.batch_companies
 
     daily_companies = _select_daily_companies(
         curated=curated_companies,
@@ -261,8 +275,12 @@ def run_agent(args: argparse.Namespace) -> int:
                 break
         if not comp_contacts:
             continue
-        # Keep whole companies together when --limit is set (unless the very first company exceeds limit)
-        if args.limit > 0 and company_batches and total_queued + len(comp_contacts) > args.limit:
+        # Keep whole companies together when an email cap applies (never split a company across days/waves)
+        if (
+            effective_email_limit > 0
+            and (company_batches or (args.once_per_day and sent_today > 0))
+            and total_queued + len(comp_contacts) > effective_email_limit
+        ):
             break
         company_batches.append(comp_contacts)
         total_queued += len(comp_contacts)
@@ -275,8 +293,8 @@ def run_agent(args: argparse.Namespace) -> int:
             if round_idx < len(batch):
                 queue.append(batch[round_idx])
 
-    if args.limit > 0 and len(queue) > args.limit:
-        queue = queue[: args.limit]
+    if effective_email_limit > 0 and len(queue) > effective_email_limit:
+        queue = queue[:effective_email_limit]
 
     distinct_queued_companies = len({c.id for c, _ in queue})
     print(

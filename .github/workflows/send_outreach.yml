@@ -1,8 +1,8 @@
 name: Tailored Job Outreach Agent
 
 on:
-  # Triggered manually from GitHub Actions UI or automatically at exact 08:17 AM IST
-  # via external cron (e.g. cron-job.org) calling workflow_dispatch.
+  # Triggered manually from GitHub Actions UI or automatically across multiple 9-11 AM IST
+  # micro-batch waves via external cron (e.g. cron-job.org) calling workflow_dispatch.
   workflow_dispatch:
     inputs:
       dry_run:
@@ -11,10 +11,15 @@ on:
         type: boolean
         default: true
       target_companies:
-        description: "Target number of companies to reach in this run"
+        description: "Daily target number of companies (5-6 companies/day)"
         required: false
         type: string
         default: "6"
+      batch_companies:
+        description: "Companies to send in this wave (0 = all remaining today, e.g. 2 per wave)"
+        required: false
+        type: string
+        default: "0"
       use_llm_refresh:
         description: "Also polish curated drafts with Gemini -> Groq failover"
         required: true
@@ -73,12 +78,13 @@ jobs:
           USE_LLM_REFRESH: ${{ inputs.use_llm_refresh == true || inputs.use_llm_refresh == 'true' || vars.USE_LLM_REFRESH == 'true' }}
           INPUT_DRY_RUN: ${{ inputs.dry_run == true || inputs.dry_run == 'true' }}
           INPUT_TARGET_COMPANIES: ${{ inputs.target_companies || '6' }}
+          INPUT_BATCH_COMPANIES: ${{ inputs.batch_companies || '0' }}
           INPUT_COMPANY_FILTER: ${{ inputs.company_filter || '' }}
           INPUT_LIMIT: ${{ inputs.limit || '22' }}
           INPUT_MAX_CONTACTS: ${{ inputs.max_contacts_per_company || '4' }}
           INPUT_ONCE_PER_DAY: ${{ inputs.once_per_day == true || inputs.once_per_day == 'true' }}
         run: |
-          set -- --target-companies "$INPUT_TARGET_COMPANIES" --max-contacts-per-company "$INPUT_MAX_CONTACTS" --delay-min 30 --delay-max 60
+          set -- --target-companies "$INPUT_TARGET_COMPANIES" --batch-companies "$INPUT_BATCH_COMPANIES" --max-contacts-per-company "$INPUT_MAX_CONTACTS" --delay-min 30 --delay-max 60
           if [ "$INPUT_ONCE_PER_DAY" = "true" ]; then
             set -- "$@" --once-per-day
           fi

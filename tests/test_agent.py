@@ -533,6 +533,110 @@ class MailerAndDailyLoopTests(unittest.TestCase):
             mock_discover.assert_not_called()
             mock_mailer.assert_not_called()
 
+    def test_multi_wave_morning_batches_respect_daily_cap(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            (tmp_root / "config").mkdir()
+            (tmp_root / "drafts").mkdir()
+            (tmp_root / "data").mkdir()
+            (tmp_root / "assets").mkdir()
+            (tmp_root / "assets" / "Sampurna_Roy_Resume.pdf").write_bytes(b"%PDF-1.4\n" + b"0" * 2048)
+
+            for rel in ("config/profile.json", "config/companies.json", "drafts/tailored_emails.json"):
+                (tmp_root / rel).write_text((REPO_ROOT / rel).read_text(encoding="utf-8"), encoding="utf-8")
+
+            tracker = SentTracker(tmp_root / "data" / "sent_log.json")
+            for comp in load_companies(tmp_root / "config" / "companies.json"):
+                tracker.mark_sent(
+                    company_id=comp.id,
+                    company_name=comp.company,
+                    website=comp.website,
+                    contact_name=comp.contacts[0].name,
+                    role_type=comp.contacts[0].role_type,
+                    email=comp.contacts[0].email,
+                    subject="Old",
+                    personalization_source="curated_draft",
+                    message_id="<old@gmail.com>",
+                )
+            for rec in tracker._data["records"].values():
+                rec["sent_at_ist"] = "2020-01-01T09:00:00+05:30"
+                rec["sent_at_utc"] = "2020-01-01T03:30:00+00:00"
+            tracker._save()
+
+            pool = [
+                Company(
+                    id=f"wave-{i}",
+                    company=f"WaveAI {i}",
+                    location="Remote",
+                    work_mode="remote_global",
+                    website=f"https://wave{i}.ai",
+                    focus_area="AI Engineering",
+                    target_roles=["AI Engineer"],
+                    why_sampurna_fits="RAG + CV",
+                    contacts=[
+                        Contact(
+                            name=f"Person {j}",
+                            title="Engineer",
+                            role_type="hr" if j == 1 else "team_manager",
+                            email=f"p{j}@wave{i}.ai",
+                            source="test",
+                        )
+                        for j in range(1, 5)
+                    ],
+                )
+                for i in range(1, 8)
+            ]
+
+            wave_counts: list[int] = []
+
+            class WaveMailer:
+                def __init__(self, **kwargs) -> None:
+                    self.count = 0
+
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *args) -> None:
+                    wave_counts.append(self.count)
+
+                def send(self, msg) -> str:
+                    self.count += 1
+                    return msg["Message-ID"]
+
+            def fake_discover(*, needed, already_known_ids, **kwargs):
+                return [c for c in pool if c.id not in already_known_ids][:needed]
+
+            args = parse_args([
+                "--root",
+                str(tmp_root),
+                "--target-companies",
+                "6",
+                "--batch-companies",
+                "2",
+                "--max-contacts-per-company",
+                "4",
+                "--limit",
+                "22",
+                "--once-per-day",
+                "--delay-min",
+                "0",
+                "--delay-max",
+                "0",
+            ])
+
+            with (
+                patch.dict("os.environ", {"GMAIL_APP_PASSWORD": "test-app-password", "GITHUB_STEP_SUMMARY": ""}),
+                patch("src.agent.discover_new_companies", side_effect=fake_discover),
+                patch("src.agent.GmailMailer", WaveMailer),
+            ):
+                for _ in range(4):
+                    self.assertEqual(run_agent(args), 0)
+
+            # Wave 1: 2 companies (8), Wave 2: 2 companies (8), Wave 3: 1 company (4 -> total 20), Wave 4: skipped
+            self.assertEqual(wave_counts, [8, 8, 4])
+            refreshed = SentTracker(tmp_root / "data" / "sent_log.json")
+            self.assertEqual(refreshed.sent_companies_count(), 25)
+
 
 if __name__ == "__main__":
     unittest.main()
