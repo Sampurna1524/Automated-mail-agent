@@ -750,6 +750,54 @@ class MailerAndDailyLoopTests(unittest.TestCase):
                 with self.assertRaises(DailySendLimitExceededError):
                     mailer.send(msg)
 
+    def test_test_recipient_sends_one_email_without_updating_sent_log(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            (tmp_root / "config").mkdir()
+            (tmp_root / "drafts").mkdir()
+            (tmp_root / "data").mkdir()
+            (tmp_root / "assets").mkdir()
+            (tmp_root / "assets" / "Sampurna_Roy_Resume.pdf").write_bytes(b"%PDF-1.4\n" + b"0" * 2048)
+
+            for rel in ("config/profile.json", "config/companies.json", "drafts/tailored_emails.json"):
+                (tmp_root / rel).write_text((REPO_ROOT / rel).read_text(encoding="utf-8"), encoding="utf-8")
+
+            sent_to: list[str] = []
+
+            class CaptureMailer:
+                def __init__(self, **kwargs) -> None:
+                    pass
+
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *args) -> None:
+                    pass
+
+                def send(self, msg) -> str:
+                    sent_to.append(msg["To"])
+                    return msg["Message-ID"]
+
+            with (
+                patch.dict("os.environ", {"GMAIL_APP_PASSWORD": "test-app-password", "GITHUB_STEP_SUMMARY": ""}),
+                patch("src.agent.GmailMailer", CaptureMailer),
+            ):
+                args = parse_args([
+                    "--root",
+                    str(tmp_root),
+                    "--test-recipient",
+                    "sampurna.roycs@gmail.com",
+                    "--delay-min",
+                    "0",
+                    "--delay-max",
+                    "0",
+                ])
+                rc = run_agent(args)
+
+            self.assertEqual(rc, 0)
+            self.assertEqual(sent_to, ["sampurna.roycs@gmail.com"])
+            self.assertEqual(SentTracker(tmp_root / "data" / "sent_log.json").sent_count(), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

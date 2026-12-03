@@ -207,6 +207,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Strip https:// schemes in body/signature to avoid link-based spam filters.",
     )
+    parser.add_argument(
+        "--test-recipient",
+        type=str,
+        default="",
+        help="Send a single test email to this address using a sample draft without updating sent_log.",
+    )
     parser.add_argument("--allow-missing-resume-dry-run", action="store_true", help="Allow dry-run if PDF not placed yet.")
     return parser.parse_args(argv)
 
@@ -303,6 +309,7 @@ def run_agent(args: argparse.Namespace) -> int:
     use_llm_for_curated = args.refresh_with_llm or os.getenv("USE_LLM_REFRESH", "").strip().lower() in {"1", "true", "yes"}
     company_filter = args.company.strip().lower()
     role_filter = args.role_type.strip().lower()
+    test_recipient = args.test_recipient.strip()
 
     now_ist_dt = datetime.now(timezone.utc).astimezone(IST)
     now_ist = now_ist_dt.strftime("%Y-%m-%d %H:%M:%S IST")
@@ -310,79 +317,104 @@ def run_agent(args: argparse.Namespace) -> int:
     effective_target = args.target_companies
     effective_email_limit = args.limit
     sent_today = 0
-    if args.once_per_day and not args.dry_run and not company_filter and args.target_companies > 0:
-        sent_today = tracker.companies_sent_on_ist_date(now_ist_dt.date())
-        emails_today = tracker.emails_sent_on_ist_date(now_ist_dt.date())
-        remaining_today = args.target_companies - sent_today
-        remaining_emails = (args.limit - emails_today) if args.limit > 0 else 0
-        email_headroom_exhausted = (
-            args.limit > 0
-            and sent_today > 0
-            and (emails_today + max(1, args.max_contacts_per_company) > args.limit)
+
+    if test_recipient:
+        sample_comp = next(
+            (
+                c
+                for c in curated_companies
+                if not company_filter or company_filter in c.id.lower() or company_filter in c.company.lower()
+            ),
+            curated_companies[0],
         )
-        if remaining_today <= 0 or email_headroom_exhausted:
-            print(
-                f"[info] Daily target already reached for {now_ist_dt.date()} IST "
-                f"({sent_today}/{args.target_companies} companies, {emails_today} emails). Skipping scheduled run."
+        base_contact = sample_comp.contacts[0]
+        queue = [
+            (
+                sample_comp,
+                Contact(
+                    name=base_contact.name,
+                    title=base_contact.title,
+                    role_type=base_contact.role_type,
+                    email=test_recipient,
+                    source="manual test",
+                ),
             )
-            write_github_summary([
-                "## Daily Outreach Run Summary",
-                f"- **Time (IST):** {now_ist}",
-                f"- **Status:** Daily target already met today ({sent_today}/{args.target_companies} companies, {emails_today} emails); skipped.",
-                f"- **Cumulative Companies Contacted:** {tracker.sent_companies_count()}",
-                f"- **Cumulative Emails Sent:** {tracker.sent_count()}",
-            ])
-            return 0
-        effective_target = remaining_today
-        if args.limit > 0 and sent_today > 0:
-            effective_email_limit = max(0, remaining_emails)
+        ]
+        effective_target = 1
+    else:
+        if args.once_per_day and not args.dry_run and not company_filter and args.target_companies > 0:
+            sent_today = tracker.companies_sent_on_ist_date(now_ist_dt.date())
+            emails_today = tracker.emails_sent_on_ist_date(now_ist_dt.date())
+            remaining_today = args.target_companies - sent_today
+            remaining_emails = (args.limit - emails_today) if args.limit > 0 else 0
+            email_headroom_exhausted = (
+                args.limit > 0
+                and sent_today > 0
+                and (emails_today + max(1, args.max_contacts_per_company) > args.limit)
+            )
+            if remaining_today <= 0 or email_headroom_exhausted:
+                print(
+                    f"[info] Daily target already reached for {now_ist_dt.date()} IST "
+                    f"({sent_today}/{args.target_companies} companies, {emails_today} emails). Skipping scheduled run."
+                )
+                write_github_summary([
+                    "## Daily Outreach Run Summary",
+                    f"- **Time (IST):** {now_ist}",
+                    f"- **Status:** Daily target already met today ({sent_today}/{args.target_companies} companies, {emails_today} emails); skipped.",
+                    f"- **Cumulative Companies Contacted:** {tracker.sent_companies_count()}",
+                    f"- **Cumulative Emails Sent:** {tracker.sent_count()}",
+                ])
+                return 0
+            effective_target = remaining_today
+            if args.limit > 0 and sent_today > 0:
+                effective_email_limit = max(0, remaining_emails)
 
-    if not company_filter and args.batch_companies > 0:
-        effective_target = min(effective_target, args.batch_companies) if effective_target > 0 else args.batch_companies
+        if not company_filter and args.batch_companies > 0:
+            effective_target = min(effective_target, args.batch_companies) if effective_target > 0 else args.batch_companies
 
-    daily_companies = _select_daily_companies(
-        curated=curated_companies,
-        tracker=tracker,
-        target_companies=effective_target,
-        allow_discover=not args.no_discover,
-        cache_path=cache_path,
-        company_filter=company_filter,
-    )
+        daily_companies = _select_daily_companies(
+            curated=curated_companies,
+            tracker=tracker,
+            target_companies=effective_target,
+            allow_discover=not args.no_discover,
+            cache_path=cache_path,
+            company_filter=company_filter,
+        )
 
-    company_batches: list[list[tuple[Company, Contact]]] = []
-    total_queued = 0
-    for comp in daily_companies:
-        comp_contacts: list[tuple[Company, Contact]] = []
-        for contact in comp.contacts:
-            if role_filter and contact.role_type != role_filter:
+        company_batches: list[list[tuple[Company, Contact]]] = []
+        total_queued = 0
+        for comp in daily_companies:
+            comp_contacts: list[tuple[Company, Contact]] = []
+            for contact in comp.contacts:
+                if role_filter and contact.role_type != role_filter:
+                    continue
+                if tracker.is_sent(contact.email):
+                    continue
+                comp_contacts.append((comp, contact))
+                if args.max_contacts_per_company > 0 and len(comp_contacts) >= args.max_contacts_per_company:
+                    break
+            if not comp_contacts:
                 continue
-            if tracker.is_sent(contact.email):
-                continue
-            comp_contacts.append((comp, contact))
-            if args.max_contacts_per_company > 0 and len(comp_contacts) >= args.max_contacts_per_company:
+            # Keep whole companies together when an email cap applies (never split a company across days/waves)
+            if (
+                effective_email_limit > 0
+                and (company_batches or (args.once_per_day and sent_today > 0))
+                and total_queued + len(comp_contacts) > effective_email_limit
+            ):
                 break
-        if not comp_contacts:
-            continue
-        # Keep whole companies together when an email cap applies (never split a company across days/waves)
-        if (
-            effective_email_limit > 0
-            and (company_batches or (args.once_per_day and sent_today > 0))
-            and total_queued + len(comp_contacts) > effective_email_limit
-        ):
-            break
-        company_batches.append(comp_contacts)
-        total_queued += len(comp_contacts)
+            company_batches.append(comp_contacts)
+            total_queued += len(comp_contacts)
 
-    # Interleave round-robin across companies so contacts at the same domain aren't emailed back-to-back.
-    queue: list[tuple[Company, Contact]] = []
-    max_rounds = max((len(b) for b in company_batches), default=0)
-    for round_idx in range(max_rounds):
-        for batch in company_batches:
-            if round_idx < len(batch):
-                queue.append(batch[round_idx])
+        # Interleave round-robin across companies so contacts at the same domain aren't emailed back-to-back.
+        queue: list[tuple[Company, Contact]] = []
+        max_rounds = max((len(b) for b in company_batches), default=0)
+        for round_idx in range(max_rounds):
+            for batch in company_batches:
+                if round_idx < len(batch):
+                    queue.append(batch[round_idx])
 
-    if effective_email_limit > 0 and len(queue) > effective_email_limit:
-        queue = queue[:effective_email_limit]
+        if effective_email_limit > 0 and len(queue) > effective_email_limit:
+            queue = queue[:effective_email_limit]
 
     distinct_queued_companies = len({c.id for c, _ in queue})
     print(
@@ -452,17 +484,18 @@ def run_agent(args: argparse.Namespace) -> int:
         assert mailer is not None
         try:
             msg_id = mailer.send(msg)
-            tracker.mark_sent(
-                company_id=comp.id,
-                company_name=comp.company,
-                website=comp.website,
-                contact_name=contact.name,
-                role_type=contact.role_type,
-                email=contact.email,
-                subject=final_draft.subject,
-                personalization_source=final_draft.source,
-                message_id=msg_id,
-            )
+            if not test_recipient:
+                tracker.mark_sent(
+                    company_id=comp.id,
+                    company_name=comp.company,
+                    website=comp.website,
+                    contact_name=contact.name,
+                    role_type=contact.role_type,
+                    email=contact.email,
+                    subject=final_draft.subject,
+                    personalization_source=final_draft.source,
+                    message_id=msg_id,
+                )
             print(f"[sent {idx}/{len(queue)}] {comp.company} -> {contact.email} ({contact.role_type}) [{final_draft.source}]")
             summary_rows.append(f"| {comp.company} | {contact.email} | {contact.role_type} | {final_draft.source} | sent |")
             companies_reached.add(comp.id)

@@ -55,6 +55,11 @@ on:
         required: false
         type: boolean
         default: false
+      test_recipient:
+        description: "Optional email address to send a single test email without updating sent_log"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -110,6 +115,7 @@ jobs:
           INPUT_ONCE_PER_DAY: ${{ inputs.once_per_day == true || inputs.once_per_day == 'true' }}
           INPUT_ATTACH_RESUME: ${{ inputs.attach_resume != false && inputs.attach_resume != 'false' }}
           INPUT_PLAIN_LINKS: ${{ inputs.plain_links == true || inputs.plain_links == 'true' || vars.PLAIN_LINKS == 'true' }}
+          INPUT_TEST_RECIPIENT: ${{ inputs.test_recipient || '' }}
         run: |
           set -- --target-companies "$INPUT_TARGET_COMPANIES" --batch-companies "$INPUT_BATCH_COMPANIES" --max-contacts-per-company "$INPUT_MAX_CONTACTS" --delay-min 30 --delay-max 60
           if [ "$INPUT_ONCE_PER_DAY" = "true" ]; then
@@ -129,6 +135,9 @@ jobs:
           fi
           if [ -n "$INPUT_COMPANY_FILTER" ]; then
             set -- "$@" --company "$INPUT_COMPANY_FILTER"
+          fi
+          if [ -n "$INPUT_TEST_RECIPIENT" ]; then
+            set -- "$@" --test-recipient "$INPUT_TEST_RECIPIENT"
           fi
           python -m src.agent "$@"
 
