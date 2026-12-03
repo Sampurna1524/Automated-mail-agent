@@ -1,3 +1,340 @@
 {
-  "companies": []
+  "companies": [
+    {
+      "id": "marker-learning",
+      "company": "Marker Learning",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://www.markerlearning.com",
+      "focus_area": "Marker Learning | Senior Full-Stack Engineer (Frontend-Leaning) | Full-time | Remote, US only | $180k–$220k | https://www.markerlearning.com We’re building the Marker Method, a digital assessment platform that helps clinicians understand ho",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "Marker Learning Hiring Team",
+          "title": "Talent Acquisition / HR",
+          "role_type": "hr",
+          "email": "careers@markerlearning.com",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    },
+    {
+      "id": "huq",
+      "company": "Huq",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://huq.io/",
+      "focus_area": "https://huq.io/ Senior Full Stack engineer, with geospatial experience. £80k No visa sponsorship, 2 days a week in London office. - Build and ship features in our Next.js / React / TypeScript platform — interactive maps, dashboards and data",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "Huq Team Lead",
+          "title": "Hiring / Engineering Contact",
+          "role_type": "hiring_manager",
+          "email": "josh.holloway@huq.io",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    },
+    {
+      "id": "immersive-gamebox",
+      "company": "Immersive Gamebox",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://www.immersivegamebox.com",
+      "focus_area": "Immersive Gamebox | Full Stack Developer – Growth | Contract, 3+ days/week | London (Southwark), in person preferred | REMOTE (UK) considered | https://www.immersivegamebox.com Immersive Gamebox is a location-based entertainment company (35",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "Immersive Gamebox Team Lead",
+          "title": "Hiring / Engineering Contact",
+          "role_type": "hiring_manager",
+          "email": "kit.angelscott@immersivegamebox.com",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    },
+    {
+      "id": "proofline",
+      "company": "Proofline",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://proofline.sh/careers/founding-staff-principal-engine...",
+      "focus_area": "Proofline | Founding Staff / Principal Engineer | REMOTE worldwide | Full-time | €150K-€200K + Equity I’m Mohsen, the founder of Proofline. We build a production agent that reviews pull requests against the infrastructure they’ll deploy int",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "Proofline Hiring Team",
+          "title": "Talent Acquisition / HR",
+          "role_type": "hr",
+          "email": "careers@proofline.sh",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    },
+    {
+      "id": "full-stack-engineer",
+      "company": "Full Stack Engineer",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://gmail.com",
+      "focus_area": "Full Stack Engineer | Ajax | NYC Onsite | $210K–$270K + Equity I'm recruiting for Ajax, a startup building AI-powered software that automates time tracking and billing workflows for law firms. Looking for a hands-on, product-minded Full Sta",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "Full Stack Engineer Team Lead",
+          "title": "Hiring / Engineering Contact",
+          "role_type": "hiring_manager",
+          "email": "mernaahmedemara13@gmail.com",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    },
+    {
+      "id": "trivium-china",
+      "company": "Trivium China",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://triviumchina.com",
+      "focus_area": "Trivium China | Senior Full Stack Developer – Data Systems and Services | REMOTE (US) | Full-time Trivium China is a consultancy that specializes in monitoring Chinese government policy. We are a small, fast-moving, highly specialized firm ",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "Trivium China Team Lead",
+          "title": "Hiring / Engineering Contact",
+          "role_type": "hiring_manager",
+          "email": "ks@triviumchina.com",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    },
+    {
+      "id": "software-engineer-platform",
+      "company": "Software Engineer, Platform",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://heysupport.net",
+      "focus_area": "Software Engineer, Platform | We're Hiring (100% US Remote) We’re hiring a Software Engineer, Platform via HeySupport for a fast-growing US AI startup. This is a direct-hire W-2 role on the client’s payroll, offering $120,000-$230,000 base ",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "Software Engineer, Platform Hiring Team",
+          "title": "Talent Acquisition / HR",
+          "role_type": "hr",
+          "email": "hr@heysupport.net",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    },
+    {
+      "id": "tuneping",
+      "company": "Tuneping",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://tuneping.com",
+      "focus_area": "Tuneping | Growth hackers / affiliates (commission only) | REMOTE, worldwide | Part-time | https://tuneping.com Tuneping keeps a live index of what tens of thousands of internet radio stations are playing, read from the title line each stat",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "Tuneping Team Lead",
+          "title": "Hiring Manager / Leadership",
+          "role_type": "hiring_manager",
+          "email": "hello@tuneping.com",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    },
+    {
+      "id": "virtusan",
+      "company": "Virtusan",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://virtusan.com",
+      "focus_area": "Virtusan | Senior AI Engineer | REMOTE (EU) | Full-time Virtusan is a device-agnostic health coaching platform for sleep, stress and recovery. Users connect any wearable, and our coach app builds personal programs from a library of science-",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "Virtusan Team Lead",
+          "title": "Hiring / Engineering Contact",
+          "role_type": "hiring_manager",
+          "email": "basak@virtusan.com",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    },
+    {
+      "id": "desana",
+      "company": "Desana",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://desana.notion.site/Intermediate-Software-Developer-B...",
+      "focus_area": "Desana | Intermediate Software Developer, Business Ops Automation | REMOTE (Canada: ON, QC, Atlantic provinces) | Full-time | CAD $100k-$125k | https://desana.notion.site/Intermediate-Software-Developer-B... Desana is the infrastructure fle",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "Desana Hiring Team",
+          "title": "Talent Acquisition / HR",
+          "role_type": "hr",
+          "email": "careers@desana.io",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    },
+    {
+      "id": "small-company",
+      "company": "Small company",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://waldrews.anonaddy.com",
+      "focus_area": "Small company | Seattle, LA | REMOTE (US) | $100-120k; will consider half-time We work on health applications; AI tooling for health insurance companies pays the bills, actually improving patient outcomes is the ambition. C#/.Net experience",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "Small company Team Lead",
+          "title": "Hiring / Engineering Contact",
+          "role_type": "hiring_manager",
+          "email": "dec2026-csharp@waldrews.anonaddy.com",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    },
+    {
+      "id": "covenant-biosciences",
+      "company": "Covenant Biosciences",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://thecovenant.bio",
+      "focus_area": "Covenant Biosciences | Founding ML & computational leads | US, REMOTE or hybrid | Full-time | https://thecovenant.bio We build specialised, physics-grounded AI models for drug discovery that run inside partners' own environments. AtlasOne L",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "Covenant Biosciences Team Lead",
+          "title": "Engineering / AI Team Manager",
+          "role_type": "team_manager",
+          "email": "ryanvmathew@thecovenant.bio",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    },
+    {
+      "id": "microcom",
+      "company": "Microcom",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://microcom.ca",
+      "focus_area": "Microcom | Generative AI Engineer – LLM, RAG, Python | REMOTE (India) | Full-time | ₹12–22 LPA MICROCOM Group (Montreal, founded 1992; IT infrastructure, cybersecurity, business applications) is building an AI-driven management system for S",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "Microcom Hiring Team",
+          "title": "Talent Acquisition / HR",
+          "role_type": "hr",
+          "email": "careers@microcom.ca",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    },
+    {
+      "id": "sluicebox",
+      "company": "Sluicebox",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://sluicebox.ai",
+      "focus_area": "Sluicebox | Senior AI Product Engineer | REMOTE (US) | Full-time | https://sluicebox.ai Sluicebox builds AI systems that help manufacturers measure and cut the carbon footprint of complex products, starting with electronics. Customers use u",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "Sluicebox Hiring Team",
+          "title": "Talent Acquisition / HR",
+          "role_type": "hr",
+          "email": "talent@sluicebox.ai",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    }
+  ]
 }

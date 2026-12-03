@@ -539,9 +539,12 @@
       "contact_name": "Dr. Geetha Manjunath",
       "role_type": "team_manager",
       "email": "geetha@niramai.com",
-      "status": "failed",
-      "last_error": "please run connect() first",
-      "last_attempt_utc": "2026-12-01T03:19:45.937423+00:00"
+      "subject": "Medical Imaging & Explainable AI Engineer (IEEE Best Paper) — Niramai",
+      "personalization_source": "curated_draft",
+      "message_id": "<179627107805.2195.773500378479503952@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-03T04:11:18.911761+00:00",
+      "sent_at_ist": "2026-12-03T09:41:18.911761+05:30"
     },
     "contact@niramai.com": {
       "company_id": "niramai",
@@ -549,12 +552,28 @@
       "contact_name": "Niramai Careers & Operations",
       "role_type": "hr",
       "email": "contact@niramai.com",
-      "status": "failed",
-      "last_error": "please run connect() first",
-      "last_attempt_utc": "2026-12-01T03:19:51.525948+00:00"
+      "subject": "Application for AI/ML & Computer Vision Engineer (Medical AI) — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179627119345.2195.13176138441870502885@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-03T04:13:14.103919+00:00",
+      "sent_at_ist": "2026-12-03T09:43:14.103919+05:30"
+    },
+    "jobs@springshare.com": {
+      "company_id": "springshare",
+      "company_name": "Springshare",
+      "contact_name": "Springshare Hiring Team",
+      "role_type": "hr",
+      "email": "jobs@springshare.com",
+      "subject": "Application for AI/ML & Data Engineering Engineer — Sampurna Roy (Springshare)",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179627113550.2195.902382011381311383@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-03T04:12:16.342865+00:00",
+      "sent_at_ist": "2026-12-03T09:42:16.342865+05:30"
     }
   },
-  "last_updated_utc": "2026-12-03T03:40:51.355542+00:00",
+  "last_updated_utc": "2026-12-03T04:13:14.103919+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -650,6 +669,16 @@
       "company_name": "Sarvam AI",
       "domain": "sarvam.ai",
       "last_sent_utc": "2026-12-03T03:39:55.381917+00:00"
+    },
+    "niramai": {
+      "company_name": "Niramai Health Analytix",
+      "domain": "niramai.com",
+      "last_sent_utc": "2026-12-03T04:13:14.103919+00:00"
+    },
+    "springshare": {
+      "company_name": "Springshare",
+      "domain": "springshare.com",
+      "last_sent_utc": "2026-12-03T04:12:16.342865+00:00"
     }
   }
 }
