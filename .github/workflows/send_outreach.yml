@@ -89,6 +89,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS || 'connect.sampurnacs@gmail.com' }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          APPS_SCRIPT_URL: ${{ secrets.APPS_SCRIPT_URL || '' }}
+          APPS_SCRIPT_TOKEN: ${{ secrets.APPS_SCRIPT_TOKEN || '' }}
           SMTP_HOST: ${{ secrets.SMTP_HOST || vars.SMTP_HOST || '' }}
           SMTP_PORT: ${{ secrets.SMTP_PORT || vars.SMTP_PORT || '' }}
           SMTP_USERNAME: ${{ secrets.SMTP_USERNAME || '' }}

@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+import base64
+import json
 import smtplib
 import ssl
+import urllib.error
+import urllib.request
 from email.message import EmailMessage
 from email.utils import formataddr, make_msgid
 from pathlib import Path
@@ -142,4 +146,81 @@ class GmailMailer:
             if _is_daily_limit_error(exc):
                 raise DailySendLimitExceededError(str(exc)) from exc
             raise
+        return str(msg["Message-ID"])
+
+
+class AppsScriptMailer:
+    """Context-managed sender via a deployed Google Apps Script Web App (GmailApp.sendEmail)."""
+
+    def __init__(
+        self,
+        *,
+        webhook_url: str,
+        webhook_token: str,
+        sender_name: str = "",
+        sender_email: str = "",
+        timeout: int = 30,
+    ) -> None:
+        self.webhook_url = webhook_url.strip()
+        self.webhook_token = webhook_token.strip()
+        self.sender_name = sender_name.strip()
+        self.sender_email = sender_email.strip()
+        self.timeout = timeout
+
+    def __enter__(self) -> "AppsScriptMailer":
+        if not self.webhook_url:
+            raise ValueError("APPS_SCRIPT_URL is required for Google Apps Script sending.")
+        if not self.webhook_token:
+            raise ValueError("APPS_SCRIPT_TOKEN is required for Google Apps Script sending.")
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb) -> None:
+        pass
+
+    def send(self, msg: EmailMessage) -> str:
+        """POST email payload to the Google Apps Script Web App and return Message-ID."""
+        plain_part = msg.get_body(preferencelist=("plain",))
+        body_text = plain_part.get_content() if plain_part is not None else str(msg.get_payload())
+
+        payload: dict[str, str] = {
+            "token": self.webhook_token,
+            "to": str(msg["To"]),
+            "subject": str(msg["Subject"]),
+            "body": body_text,
+            "reply_to": str(msg["Reply-To"] or self.sender_email),
+            "sender_name": self.sender_name,
+        }
+
+        for part in msg.iter_attachments():
+            raw = part.get_payload(decode=True)
+            if raw:
+                payload["pdf_base64"] = base64.b64encode(raw).decode("ascii")
+                payload["pdf_filename"] = part.get_filename() or "Sampurna_Roy_Resume.pdf"
+                break
+
+        req = urllib.request.Request(
+            self.webhook_url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                raw_resp = resp.read().decode("utf-8", errors="replace").strip()
+        except urllib.error.HTTPError as exc:
+            err_body = exc.read().decode("utf-8", errors="replace")[:300]
+            raise RuntimeError(f"Apps Script HTTP {exc.code}: {err_body}") from exc
+
+        try:
+            parsed = json.loads(raw_resp)
+        except json.JSONDecodeError as exc:
+            raise RuntimeError(f"Unexpected non-JSON response from Apps Script: {raw_resp[:200]}") from exc
+
+        if not parsed.get("ok"):
+            err = str(parsed.get("error", "Unknown Apps Script error"))
+            lower_err = err.lower()
+            if "too many times" in lower_err or "limit" in lower_err or "quota" in lower_err:
+                raise DailySendLimitExceededError(err)
+            raise RuntimeError(f"Apps Script send error: {err}")
+
         return str(msg["Message-ID"])

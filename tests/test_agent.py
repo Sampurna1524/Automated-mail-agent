@@ -17,7 +17,7 @@ from src.discovery import (
     is_valid_outreach_email,
 )
 from src.llm_personalizer import build_dynamic_fallback_draft, refine_draft_with_llm
-from src.mailer import DailySendLimitExceededError, GmailMailer, build_email_message, validate_resume_pdf
+from src.mailer import AppsScriptMailer, DailySendLimitExceededError, GmailMailer, build_email_message, validate_resume_pdf
 from src.models import Company, Contact, DraftEmail, load_companies, load_json
 from src.tracker import SentTracker
 
@@ -708,6 +708,47 @@ class MailerAndDailyLoopTests(unittest.TestCase):
                 mock_smtp.assert_called_once_with("smtp.custom.example.com", 587, timeout=30)
                 srv.starttls.assert_called_once()
                 srv.login.assert_called_once_with("smtp-user", "my secret pass")
+
+    def test_apps_script_mailer_sends_payload_and_maps_quota_error(self) -> None:
+        import io
+        from unittest.mock import MagicMock
+
+        msg = build_email_message(
+            sender_name="Sampurna Roy",
+            sender_email="connect.sampurnacs@gmail.com",
+            recipient_email="careers@qure.ai",
+            subject="Application for AI/ML Engineer",
+            body="Hello Qure.ai team, here is my resume.",
+            resume_bytes=b"%PDF-1.4\n" + b"0" * 2048,
+            resume_filename="Sampurna_Roy_Resume.pdf",
+        )
+
+        ok_resp = MagicMock()
+        ok_resp.__enter__.return_value = io.BytesIO(b'{"ok": true}')
+        quota_resp = MagicMock()
+        quota_resp.__enter__.return_value = io.BytesIO(b'{"ok": false, "error": "Service invoked too many times for one day: email."}')
+
+        captured_requests = []
+
+        def fake_urlopen(req, timeout=30):
+            captured_requests.append(json.loads(req.data.decode("utf-8")))
+            return ok_resp if len(captured_requests) == 1 else quota_resp
+
+        with patch("src.mailer.urllib.request.urlopen", side_effect=fake_urlopen):
+            with AppsScriptMailer(
+                webhook_url="https://script.google.com/macros/s/test/exec",
+                webhook_token="secret-token",
+                sender_name="Sampurna Roy",
+                sender_email="connect.sampurnacs@gmail.com",
+            ) as mailer:
+                msg_id = mailer.send(msg)
+                self.assertEqual(msg_id, str(msg["Message-ID"]))
+                self.assertEqual(captured_requests[0]["token"], "secret-token")
+                self.assertEqual(captured_requests[0]["to"], "careers@qure.ai")
+                self.assertIn("pdf_base64", captured_requests[0])
+
+                with self.assertRaises(DailySendLimitExceededError):
+                    mailer.send(msg)
 
 
 if __name__ == "__main__":

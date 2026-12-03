@@ -20,6 +20,7 @@ from .discovery import (
 )
 from .llm_personalizer import build_dynamic_fallback_draft, refine_draft_with_llm
 from .mailer import (
+    AppsScriptMailer,
     DailySendLimitExceededError,
     GmailMailer,
     build_email_message,
@@ -407,7 +408,7 @@ def run_agent(args: argparse.Namespace) -> int:
     preview_dir = root / "data" / "preview_outbox"
     summary_rows: list[str] = []
 
-    def process_one(idx: int, comp: Company, contact: Contact, mailer: GmailMailer | None) -> bool:
+    def process_one(idx: int, comp: Company, contact: Contact, mailer: GmailMailer | AppsScriptMailer | None) -> bool:
         nonlocal sent_this_run, failed_this_run, daily_limit_hit
         base_draft = resolve_draft(profile=profile, drafts_map=drafts_map, company=comp, contact=contact)
         should_polish = use_llm_for_curated or base_draft.source == "dynamic_template"
@@ -506,21 +507,33 @@ def run_agent(args: argparse.Namespace) -> int:
         for idx, (comp, contact) in enumerate(queue, start=1):
             process_one(idx, comp, contact, None)
     else:
-        smtp_password = (
-            os.getenv("SMTP_PASSWORD", "").strip()
-            or os.getenv("GMAIL_APP_PASSWORD", "").strip()
-        )
-        smtp_host = os.getenv("SMTP_HOST", "").strip() or "smtp.gmail.com"
-        smtp_port_raw = os.getenv("SMTP_PORT", "").strip()
-        smtp_port = int(smtp_port_raw) if smtp_port_raw else 465
-        smtp_username = os.getenv("SMTP_USERNAME", "").strip() or sender_email
-        with GmailMailer(
-            sender_email=sender_email,
-            app_password=smtp_password,
-            smtp_host=smtp_host,
-            smtp_port=smtp_port,
-            smtp_username=smtp_username,
-        ) as mailer:
+        apps_script_url = os.getenv("APPS_SCRIPT_URL", "").strip()
+        apps_script_token = os.getenv("APPS_SCRIPT_TOKEN", "").strip()
+        if apps_script_url:
+            mailer_cm: Any = AppsScriptMailer(
+                webhook_url=apps_script_url,
+                webhook_token=apps_script_token,
+                sender_name=sender_name,
+                sender_email=sender_email,
+            )
+        else:
+            smtp_password = (
+                os.getenv("SMTP_PASSWORD", "").strip()
+                or os.getenv("GMAIL_APP_PASSWORD", "").strip()
+            )
+            smtp_host = os.getenv("SMTP_HOST", "").strip() or "smtp.gmail.com"
+            smtp_port_raw = os.getenv("SMTP_PORT", "").strip()
+            smtp_port = int(smtp_port_raw) if smtp_port_raw else 465
+            smtp_username = os.getenv("SMTP_USERNAME", "").strip() or sender_email
+            mailer_cm = GmailMailer(
+                sender_email=sender_email,
+                app_password=smtp_password,
+                smtp_host=smtp_host,
+                smtp_port=smtp_port,
+                smtp_username=smtp_username,
+            )
+
+        with mailer_cm as mailer:
             for idx, (comp, contact) in enumerate(queue, start=1):
                 if not process_one(idx, comp, contact, mailer):
                     break
