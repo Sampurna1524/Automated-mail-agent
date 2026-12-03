@@ -46,10 +46,10 @@ on:
         type: boolean
         default: false
       attach_resume:
-        description: "Attach resume PDF (keep unchecked on free Gmail to avoid spam blocking)"
+        description: "Attach Sampurna_Roy_Resume.pdf (enabled for Google Apps Script / custom SMTP)"
         required: false
         type: boolean
-        default: false
+        default: true
       plain_links:
         description: "Strip https:// from links in cold emails (leave unchecked for clickable Resume/Portfolio links)"
         required: false
@@ -108,7 +108,7 @@ jobs:
           INPUT_LIMIT: ${{ inputs.limit || '22' }}
           INPUT_MAX_CONTACTS: ${{ inputs.max_contacts_per_company || '4' }}
           INPUT_ONCE_PER_DAY: ${{ inputs.once_per_day == true || inputs.once_per_day == 'true' }}
-          INPUT_ATTACH_RESUME: ${{ inputs.attach_resume == true || inputs.attach_resume == 'true' || vars.ATTACH_RESUME == 'true' }}
+          INPUT_ATTACH_RESUME: ${{ inputs.attach_resume != false && inputs.attach_resume != 'false' }}
           INPUT_PLAIN_LINKS: ${{ inputs.plain_links == true || inputs.plain_links == 'true' || vars.PLAIN_LINKS == 'true' }}
         run: |
           set -- --target-companies "$INPUT_TARGET_COMPANIES" --batch-companies "$INPUT_BATCH_COMPANIES" --max-contacts-per-company "$INPUT_MAX_CONTACTS" --delay-min 30 --delay-max 60
