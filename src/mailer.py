@@ -80,21 +80,31 @@ class GmailMailer:
         app_password: str,
         smtp_host: str = DEFAULT_SMTP_HOST,
         smtp_port: int = DEFAULT_SMTP_PORT,
+        smtp_username: str = "",
     ) -> None:
         self.sender_email = sender_email.strip()
-        # Google displays 16-char App Passwords in 4-char space-separated groups; strip all whitespace.
-        self.app_password = "".join(app_password.split())
-        self.smtp_host = smtp_host
+        self.smtp_username = smtp_username.strip() or self.sender_email
+        # Google displays 16-char App Passwords in 4-char space-separated groups; strip all whitespace
+        # for Gmail while preserving arbitrary passwords for other SMTP providers.
+        cleaned_pw = app_password.strip()
+        self.app_password = "".join(cleaned_pw.split()) if "gmail.com" in smtp_host.lower() else cleaned_pw
+        self.smtp_host = smtp_host.strip() or DEFAULT_SMTP_HOST
         self.smtp_port = smtp_port
-        self._server: smtplib.SMTP_SSL | None = None
+        self._server: smtplib.SMTP | None = None
 
-    def _connect(self) -> smtplib.SMTP_SSL:
+    def _connect(self) -> smtplib.SMTP:
         if not self.app_password:
-            raise ValueError("GMAIL_APP_PASSWORD is required for live SMTP sending.")
+            raise ValueError("GMAIL_APP_PASSWORD (or SMTP_PASSWORD) is required for live SMTP sending.")
         self._close()
         context = ssl.create_default_context()
-        server = smtplib.SMTP_SSL(self.smtp_host, self.smtp_port, context=context, timeout=30)
-        server.login(self.sender_email, self.app_password)
+        if self.smtp_port == 465:
+            server: smtplib.SMTP = smtplib.SMTP_SSL(self.smtp_host, self.smtp_port, context=context, timeout=30)
+        else:
+            server = smtplib.SMTP(self.smtp_host, self.smtp_port, timeout=30)
+            server.ehlo()
+            server.starttls(context=context)
+            server.ehlo()
+        server.login(self.smtp_username, self.app_password)
         self._server = server
         return server
 

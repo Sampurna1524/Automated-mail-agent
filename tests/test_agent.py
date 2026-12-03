@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from src.agent import parse_args, resolve_draft, run_agent
+from src.agent import adapt_draft_for_deliverability, parse_args, resolve_draft, run_agent
 from src.discovery import (
     _infer_location_label,
     _infer_work_mode,
@@ -670,6 +670,35 @@ class MailerAndDailyLoopTests(unittest.TestCase):
             self.assertEqual(wave_counts, [8, 8, 4])
             refreshed = SentTracker(tmp_root / "data" / "sent_log.json")
             self.assertEqual(refreshed.sent_companies_count(), 25)
+
+    def test_deliverability_mode_strips_pdf_attachment_and_https_links(self) -> None:
+        profile = load_json(REPO_ROOT / "config" / "profile.json")
+        companies = load_companies(REPO_ROOT / "config" / "companies.json")
+        drafts_map = load_json(REPO_ROOT / "drafts" / "tailored_emails.json")
+
+        base = resolve_draft(profile=profile, drafts_map=drafts_map, company=companies[0], contact=companies[0].contacts[0])
+        adapted = adapt_draft_for_deliverability(base, attach_resume=False, plain_links=True)
+        self.assertNotIn("attached", adapted.body.lower())
+        self.assertNotIn("https://", adapted.body)
+        self.assertIn("resume", adapted.body.lower())
+        self.assertIn("linkedin.com/in/sampurna-roy", adapted.body)
+
+    def test_smtp_starttls_on_port_587(self) -> None:
+        from unittest.mock import MagicMock
+
+        srv = MagicMock()
+        with patch("src.mailer.smtplib.SMTP", return_value=srv) as mock_smtp:
+            with GmailMailer(
+                sender_email="sampurna@custom.example.com",
+                app_password="my secret pass",
+                smtp_host="smtp.custom.example.com",
+                smtp_port=587,
+                smtp_username="smtp-user",
+            ) as mailer:
+                self.assertEqual(mailer.app_password, "my secret pass")
+                mock_smtp.assert_called_once_with("smtp.custom.example.com", 587, timeout=30)
+                srv.starttls.assert_called_once()
+                srv.login.assert_called_once_with("smtp-user", "my secret pass")
 
 
 if __name__ == "__main__":

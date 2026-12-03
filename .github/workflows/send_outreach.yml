@@ -45,6 +45,16 @@ on:
         required: false
         type: boolean
         default: false
+      attach_resume:
+        description: "Attach resume PDF (keep unchecked on free Gmail to avoid spam blocking)"
+        required: false
+        type: boolean
+        default: false
+      plain_links:
+        description: "Strip https:// from links in cold emails to reduce Gmail spam triggers"
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -79,6 +89,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS || 'connect.sampurnacs@gmail.com' }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST || vars.SMTP_HOST || '' }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT || vars.SMTP_PORT || '' }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME || '' }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD || '' }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM || '' }}
+          RESUME_URL: ${{ secrets.RESUME_URL || vars.RESUME_URL || '' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           USE_LLM_REFRESH: ${{ inputs.use_llm_refresh == true || inputs.use_llm_refresh == 'true' || vars.USE_LLM_REFRESH == 'true' }}
@@ -89,10 +105,18 @@ jobs:
           INPUT_LIMIT: ${{ inputs.limit || '22' }}
           INPUT_MAX_CONTACTS: ${{ inputs.max_contacts_per_company || '4' }}
           INPUT_ONCE_PER_DAY: ${{ inputs.once_per_day == true || inputs.once_per_day == 'true' }}
+          INPUT_ATTACH_RESUME: ${{ inputs.attach_resume == true || inputs.attach_resume == 'true' || vars.ATTACH_RESUME == 'true' }}
+          INPUT_PLAIN_LINKS: ${{ inputs.plain_links != false && inputs.plain_links != 'false' }}
         run: |
           set -- --target-companies "$INPUT_TARGET_COMPANIES" --batch-companies "$INPUT_BATCH_COMPANIES" --max-contacts-per-company "$INPUT_MAX_CONTACTS" --delay-min 30 --delay-max 60
           if [ "$INPUT_ONCE_PER_DAY" = "true" ]; then
             set -- "$@" --once-per-day
+          fi
+          if [ "$INPUT_ATTACH_RESUME" != "true" ]; then
+            set -- "$@" --no-attach-resume
+          fi
+          if [ "$INPUT_PLAIN_LINKS" = "true" ]; then
+            set -- "$@" --plain-links
           fi
           if [ -n "$INPUT_LIMIT" ] && [ "$INPUT_LIMIT" != "0" ]; then
             set -- "$@" --limit "$INPUT_LIMIT"

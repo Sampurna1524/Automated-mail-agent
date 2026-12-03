@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import os
 import random
+import re
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -62,6 +63,51 @@ def resolve_draft(
             return DraftEmail(subject=subject, body=body, source="curated_draft")
 
     return build_dynamic_fallback_draft(profile=profile, company=company, contact=contact)
+
+
+def adapt_draft_for_deliverability(
+    draft: DraftEmail,
+    *,
+    attach_resume: bool,
+    resume_url: str = "",
+    plain_links: bool = False,
+) -> DraftEmail:
+    """Optionally swap PDF-attachment wording for text/link and strip https:// spam triggers."""
+    body = draft.body
+    if not attach_resume:
+        clean_url = resume_url.strip()
+        replacement_sentence = (
+            f"You can view my resume at {clean_url}."
+            if clean_url
+            else "I would be glad to share my resume upon reply."
+        )
+        and_replacement = (
+            f"and you can view my resume at {clean_url}."
+            if clean_url
+            else "and would be glad to share my resume upon reply."
+        )
+        body = re.sub(
+            r"and have attached my resume for your (?:review|consideration)\.",
+            and_replacement,
+            body,
+            flags=re.IGNORECASE,
+        )
+        body = re.sub(
+            r"Please find my resume attached(?:\s+for your (?:review|consideration))?\.",
+            replacement_sentence,
+            body,
+            flags=re.IGNORECASE,
+        )
+        if "attached" in body.lower():
+            body = re.sub(r"\battached\b", "available on request", body, flags=re.IGNORECASE)
+
+    if plain_links:
+        body = body.replace("https://", "").replace("http://", "")
+
+    if body == draft.body:
+        return draft
+    validate_email_content(draft.subject, body)
+    return DraftEmail(subject=draft.subject, body=body, source=draft.source)
 
 
 def write_preview_file(
@@ -128,6 +174,22 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--limit", type=int, default=0, help="Max individual emails to send in this run (0 = no cap).")
     parser.add_argument("--delay-min", type=float, default=4.0, help="Min seconds between SMTP sends.")
     parser.add_argument("--delay-max", type=float, default=8.0, help="Max seconds between SMTP sends.")
+    parser.add_argument(
+        "--no-attach-resume",
+        action="store_true",
+        help="Send text-only cold emails without PDF attachment to avoid Gmail spam blocking.",
+    )
+    parser.add_argument(
+        "--resume-url",
+        type=str,
+        default="",
+        help="Optional resume URL included when --no-attach-resume is enabled.",
+    )
+    parser.add_argument(
+        "--plain-links",
+        action="store_true",
+        help="Strip https:// schemes in body/signature to avoid link-based spam filters.",
+    )
     parser.add_argument("--allow-missing-resume-dry-run", action="store_true", help="Allow dry-run if PDF not placed yet.")
     return parser.parse_args(argv)
 
@@ -199,18 +261,26 @@ def run_agent(args: argparse.Namespace) -> int:
     cache_path = root / "data" / "discovered_companies.json"
 
     sender_name = profile["full_name"]
-    sender_email = os.getenv("GMAIL_ADDRESS", profile["sender_email"]).strip() or profile["sender_email"]
+    sender_email = (
+        os.getenv("SMTP_FROM", "").strip()
+        or os.getenv("GMAIL_ADDRESS", "").strip()
+        or profile["sender_email"]
+    )
     resume_path = root / profile.get("resume_path", "assets/Sampurna_Roy_Resume.pdf")
+    attach_resume = not args.no_attach_resume
+    resume_url = args.resume_url.strip() or os.getenv("RESUME_URL", "").strip()
+    plain_links = args.plain_links
 
     resume_bytes: bytes | None = None
-    try:
-        resume_bytes = validate_resume_pdf(resume_path)
-    except FileNotFoundError as exc:
-        if args.dry_run and args.allow_missing_resume_dry_run:
-            print(f"[warn] {exc} Continuing in dry-run preview mode.")
-        else:
-            print(f"[error] {exc}", file=sys.stderr)
-            return 2
+    if attach_resume:
+        try:
+            resume_bytes = validate_resume_pdf(resume_path)
+        except FileNotFoundError as exc:
+            if args.dry_run and args.allow_missing_resume_dry_run:
+                print(f"[warn] {exc} Continuing in dry-run preview mode.")
+            else:
+                print(f"[error] {exc}", file=sys.stderr)
+                return 2
 
     use_llm_for_curated = args.refresh_with_llm or os.getenv("USE_LLM_REFRESH", "").strip().lower() in {"1", "true", "yes"}
     company_filter = args.company.strip().lower()
@@ -324,10 +394,16 @@ def run_agent(args: argparse.Namespace) -> int:
         nonlocal sent_this_run, failed_this_run, daily_limit_hit
         base_draft = resolve_draft(profile=profile, drafts_map=drafts_map, company=comp, contact=contact)
         should_polish = use_llm_for_curated or base_draft.source == "dynamic_template"
-        final_draft = (
+        polished_draft = (
             refine_draft_with_llm(profile=profile, company=comp, contact=contact, base_draft=base_draft)
             if should_polish
             else base_draft
+        )
+        final_draft = adapt_draft_for_deliverability(
+            polished_draft,
+            attach_resume=attach_resume,
+            resume_url=resume_url,
+            plain_links=plain_links,
         )
         msg = build_email_message(
             sender_name=sender_name,
@@ -412,8 +488,21 @@ def run_agent(args: argparse.Namespace) -> int:
         for idx, (comp, contact) in enumerate(queue, start=1):
             process_one(idx, comp, contact, None)
     else:
-        app_password = os.getenv("GMAIL_APP_PASSWORD", "").strip()
-        with GmailMailer(sender_email=sender_email, app_password=app_password) as mailer:
+        smtp_password = (
+            os.getenv("SMTP_PASSWORD", "").strip()
+            or os.getenv("GMAIL_APP_PASSWORD", "").strip()
+        )
+        smtp_host = os.getenv("SMTP_HOST", "").strip() or "smtp.gmail.com"
+        smtp_port_raw = os.getenv("SMTP_PORT", "").strip()
+        smtp_port = int(smtp_port_raw) if smtp_port_raw else 465
+        smtp_username = os.getenv("SMTP_USERNAME", "").strip() or sender_email
+        with GmailMailer(
+            sender_email=sender_email,
+            app_password=smtp_password,
+            smtp_host=smtp_host,
+            smtp_port=smtp_port,
+            smtp_username=smtp_username,
+        ) as mailer:
             for idx, (comp, contact) in enumerate(queue, start=1):
                 if not process_one(idx, comp, contact, mailer):
                     break

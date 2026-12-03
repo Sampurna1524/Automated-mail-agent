@@ -380,6 +380,10 @@ def discover_from_hackernews(limit_threads: int = 3, max_companies: int = 25) ->
                 continue
             if not any(loc in lower for loc in LOCATION_MATCH_KEYWORDS):
                 continue
+            if any(ex in lower for ex in ("us only", "us-only", "usa only", "uk only", "eu only")) and not any(
+                ok in lower for ok in ("india", "mumbai", "pune", "noida", "worldwide", "anywhere")
+            ):
+                continue
 
             emails = [e for e in RAW_EMAIL_RE.findall(text) if is_valid_outreach_email(e)]
             if not emails:
