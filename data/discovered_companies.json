@@ -1,54 +1,6 @@
 {
   "companies": [
     {
-      "id": "marker-learning",
-      "company": "Marker Learning",
-      "location": "Remote (Global / India)",
-      "work_mode": "remote_global",
-      "website": "https://www.markerlearning.com",
-      "focus_area": "Marker Learning | Senior Full-Stack Engineer (Frontend-Leaning) | Full-time | Remote, US only | $180k–$220k | https://www.markerlearning.com We’re building the Marker Method, a digital assessment platform that helps clinicians understand ho",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer",
-        "Data Scientist"
-      ],
-      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
-      "contacts": [
-        {
-          "name": "Marker Learning Hiring Team",
-          "title": "Talent Acquisition / HR",
-          "role_type": "hr",
-          "email": "careers@markerlearning.com",
-          "source": "HN Who is Hiring (story 50716606)"
-        }
-      ]
-    },
-    {
-      "id": "huq",
-      "company": "Huq",
-      "location": "Remote (Global / India)",
-      "work_mode": "remote_global",
-      "website": "https://huq.io/",
-      "focus_area": "https://huq.io/ Senior Full Stack engineer, with geospatial experience. £80k No visa sponsorship, 2 days a week in London office. - Build and ship features in our Next.js / React / TypeScript platform — interactive maps, dashboards and data",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer",
-        "Data Scientist"
-      ],
-      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
-      "contacts": [
-        {
-          "name": "Huq Team Lead",
-          "title": "Hiring / Engineering Contact",
-          "role_type": "hiring_manager",
-          "email": "josh.holloway@huq.io",
-          "source": "HN Who is Hiring (story 50716606)"
-        }
-      ]
-    },
-    {
       "id": "immersive-gamebox",
       "company": "Immersive Gamebox",
       "location": "Remote (Global / India)",

@@ -571,9 +571,35 @@
       "status": "sent",
       "sent_at_utc": "2026-12-03T04:12:16.342865+00:00",
       "sent_at_ist": "2026-12-03T09:42:16.342865+05:30"
+    },
+    "careers@markerlearning.com": {
+      "company_id": "marker-learning",
+      "company_name": "Marker Learning",
+      "contact_name": "Marker Learning Hiring Team",
+      "role_type": "hr",
+      "email": "careers@markerlearning.com",
+      "subject": "Application for AI/ML & Data Engineering Engineer — Sampurna Roy (Marker Learning)",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179627323629.2192.15197347370085857568@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-03T04:47:16.838664+00:00",
+      "sent_at_ist": "2026-12-03T10:17:16.838664+05:30"
+    },
+    "josh.holloway@huq.io": {
+      "company_id": "huq",
+      "company_name": "Huq",
+      "contact_name": "Huq Team Lead",
+      "role_type": "hiring_manager",
+      "email": "josh.holloway@huq.io",
+      "subject": "Production AI/ML & Data Engineering Engineer — Huq",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179627328384.2192.4253234171291619222@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-03T04:48:04.422391+00:00",
+      "sent_at_ist": "2026-12-03T10:18:04.422391+05:30"
     }
   },
-  "last_updated_utc": "2026-12-03T04:13:14.103919+00:00",
+  "last_updated_utc": "2026-12-03T04:48:04.422391+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -679,6 +705,16 @@
       "company_name": "Springshare",
       "domain": "springshare.com",
       "last_sent_utc": "2026-12-03T04:12:16.342865+00:00"
+    },
+    "marker-learning": {
+      "company_name": "Marker Learning",
+      "domain": "markerlearning.com",
+      "last_sent_utc": "2026-12-03T04:47:16.838664+00:00"
+    },
+    "huq": {
+      "company_name": "Huq",
+      "domain": "huq.io",
+      "last_sent_utc": "2026-12-03T04:48:04.422391+00:00"
     }
   }
 }
