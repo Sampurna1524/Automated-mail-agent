@@ -474,9 +474,12 @@
       "contact_name": "Supabase Careers",
       "role_type": "hr",
       "email": "careers@supabase.com",
-      "status": "failed",
-      "last_error": "please run connect() first",
-      "last_attempt_utc": "2026-12-01T03:19:18.442632+00:00"
+      "subject": "Application for AI / Python / Full-Stack Engineer (Remote) — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179626903623.2427.17343162130576627912@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-03T03:37:17.138605+00:00",
+      "sent_at_ist": "2026-12-03T09:07:17.138605+05:30"
     },
     "ant@supabase.com": {
       "company_id": "supabase",
@@ -484,9 +487,12 @@
       "contact_name": "Ant Wilson",
       "role_type": "team_manager",
       "email": "ant@supabase.com",
-      "status": "failed",
-      "last_error": "please run connect() first",
-      "last_attempt_utc": "2026-12-01T03:19:25.250166+00:00"
+      "subject": "Vector Search, Text-to-SQL & Full-Stack AI Engineer — Supabase",
+      "personalization_source": "curated_draft",
+      "message_id": "<179626914393.2427.5698490214921782776@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-03T03:39:04.361187+00:00",
+      "sent_at_ist": "2026-12-03T09:09:04.361187+05:30"
     },
     "paul@supabase.com": {
       "company_id": "supabase",
@@ -494,9 +500,12 @@
       "contact_name": "Paul Copplestone",
       "role_type": "hiring_manager",
       "email": "paul@supabase.com",
-      "status": "failed",
-      "last_error": "please run connect() first",
-      "last_attempt_utc": "2026-12-01T03:19:30.019526+00:00"
+      "subject": "AI & Database-Oriented Python Engineer (Remote) — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179626925078.2427.13066014624264327427@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-03T03:40:51.355542+00:00",
+      "sent_at_ist": "2026-12-03T09:10:51.355542+05:30"
     },
     "careers@sarvam.ai": {
       "company_id": "sarvam-ai",
@@ -504,9 +513,12 @@
       "contact_name": "Sarvam AI Careers",
       "role_type": "hr",
       "email": "careers@sarvam.ai",
-      "status": "failed",
-      "last_error": "please run connect() first",
-      "last_attempt_utc": "2026-12-01T03:19:34.962152+00:00"
+      "subject": "Application for AI/ML & Applied GenAI Engineer — Sampurna Roy",
+      "personalization_source": "curated_draft",
+      "message_id": "<179626909708.2427.16086898710068316652@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-03T03:38:17.588200+00:00",
+      "sent_at_ist": "2026-12-03T09:08:17.588200+05:30"
     },
     "contact@sarvam.ai": {
       "company_id": "sarvam-ai",
@@ -514,9 +526,12 @@
       "contact_name": "Sarvam AI Team",
       "role_type": "hiring_manager",
       "email": "contact@sarvam.ai",
-      "status": "failed",
-      "last_error": "please run connect() first",
-      "last_attempt_utc": "2026-12-01T03:19:40.549304+00:00"
+      "subject": "Multimodal RAG, Speech ML & Production LLM Engineer — Sarvam AI",
+      "personalization_source": "curated_draft",
+      "message_id": "<179626919495.2427.16200897714247741452@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-03T03:39:55.381917+00:00",
+      "sent_at_ist": "2026-12-03T09:09:55.381917+05:30"
     },
     "geetha@niramai.com": {
       "company_id": "niramai",
@@ -539,7 +554,7 @@
       "last_attempt_utc": "2026-12-01T03:19:51.525948+00:00"
     }
   },
-  "last_updated_utc": "2026-12-02T05:33:35.384193+00:00",
+  "last_updated_utc": "2026-12-03T03:40:51.355542+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -625,6 +640,16 @@
       "company_name": "PostHog",
       "domain": "posthog.com",
       "last_sent_utc": "2026-12-02T05:33:35.384193+00:00"
+    },
+    "supabase": {
+      "company_name": "Supabase",
+      "domain": "supabase.com",
+      "last_sent_utc": "2026-12-03T03:40:51.355542+00:00"
+    },
+    "sarvam-ai": {
+      "company_name": "Sarvam AI",
+      "domain": "sarvam.ai",
+      "last_sent_utc": "2026-12-03T03:39:55.381917+00:00"
     }
   }
 }
