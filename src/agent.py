@@ -70,22 +70,36 @@ def adapt_draft_for_deliverability(
     *,
     attach_resume: bool,
     resume_url: str = "",
+    portfolio_url: str = "",
     plain_links: bool = False,
 ) -> DraftEmail:
-    """Optionally swap PDF-attachment wording for text/link and strip https:// spam triggers."""
+    """Optionally swap PDF-attachment wording for resume/portfolio links and format links."""
     body = draft.body
+    clean_resume = resume_url.strip()
+    clean_portfolio = portfolio_url.strip()
+
     if not attach_resume:
-        clean_url = resume_url.strip()
-        replacement_sentence = (
-            f"You can view my resume at {clean_url}."
-            if clean_url
-            else "I would be glad to share my resume upon reply."
-        )
-        and_replacement = (
-            f"and you can view my resume at {clean_url}."
-            if clean_url
-            else "and would be glad to share my resume upon reply."
-        )
+        if clean_resume and clean_portfolio and clean_portfolio not in body:
+            replacement_sentence = (
+                f"You can view my resume at {clean_resume} and my project portfolio at {clean_portfolio}."
+            )
+            and_replacement = (
+                f"and you can view my resume at {clean_resume} and my project portfolio at {clean_portfolio}."
+            )
+        elif clean_resume:
+            replacement_sentence = f"You can view my resume at {clean_resume}."
+            and_replacement = f"and you can view my resume at {clean_resume}."
+        elif clean_portfolio and clean_portfolio not in body:
+            replacement_sentence = (
+                f"I would be glad to share my resume upon reply, and you can view my portfolio at {clean_portfolio}."
+            )
+            and_replacement = (
+                f"and would be glad to share my resume upon reply (portfolio: {clean_portfolio})."
+            )
+        else:
+            replacement_sentence = "I would be glad to share my resume upon reply."
+            and_replacement = "and would be glad to share my resume upon reply."
+
         body = re.sub(
             r"and have attached my resume for your (?:review|consideration)\.",
             and_replacement,
@@ -100,6 +114,8 @@ def adapt_draft_for_deliverability(
         )
         if "attached" in body.lower():
             body = re.sub(r"\battached\b", "available on request", body, flags=re.IGNORECASE)
+    elif clean_portfolio and clean_portfolio not in body and "LinkedIn:" in body:
+        body = body.replace("LinkedIn:", f"Portfolio: {clean_portfolio} | LinkedIn:", 1)
 
     if plain_links:
         body = body.replace("https://", "").replace("http://", "")
@@ -268,7 +284,8 @@ def run_agent(args: argparse.Namespace) -> int:
     )
     resume_path = root / profile.get("resume_path", "assets/Sampurna_Roy_Resume.pdf")
     attach_resume = not args.no_attach_resume
-    resume_url = args.resume_url.strip() or os.getenv("RESUME_URL", "").strip()
+    resume_url = args.resume_url.strip() or os.getenv("RESUME_URL", "").strip() or str(profile.get("resume_url", "")).strip()
+    portfolio_url = os.getenv("PORTFOLIO_URL", "").strip() or str(profile.get("portfolio", "")).strip()
     plain_links = args.plain_links
 
     resume_bytes: bytes | None = None
@@ -403,6 +420,7 @@ def run_agent(args: argparse.Namespace) -> int:
             polished_draft,
             attach_resume=attach_resume,
             resume_url=resume_url,
+            portfolio_url=portfolio_url,
             plain_links=plain_links,
         )
         msg = build_email_message(

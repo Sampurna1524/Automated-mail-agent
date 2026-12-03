@@ -677,11 +677,20 @@ class MailerAndDailyLoopTests(unittest.TestCase):
         drafts_map = load_json(REPO_ROOT / "drafts" / "tailored_emails.json")
 
         base = resolve_draft(profile=profile, drafts_map=drafts_map, company=companies[0], contact=companies[0].contacts[0])
-        adapted = adapt_draft_for_deliverability(base, attach_resume=False, plain_links=True)
+        adapted = adapt_draft_for_deliverability(
+            base,
+            attach_resume=False,
+            resume_url=profile["resume_url"],
+            portfolio_url=profile["portfolio"],
+            plain_links=False,
+        )
         self.assertNotIn("attached", adapted.body.lower())
-        self.assertNotIn("https://", adapted.body)
-        self.assertIn("resume", adapted.body.lower())
-        self.assertIn("linkedin.com/in/sampurna-roy", adapted.body)
+        self.assertIn("https://drive.google.com/file/d/1OiIcKqej3hxaERpwRUcziHVpH8lGp_1K/view", adapted.body)
+        self.assertIn("https://sampurna1524.github.io/", adapted.body)
+
+        adapted_plain = adapt_draft_for_deliverability(base, attach_resume=False, plain_links=True)
+        self.assertNotIn("https://", adapted_plain.body)
+        self.assertIn("linkedin.com/in/sampurna-roy", adapted_plain.body)
 
     def test_smtp_starttls_on_port_587(self) -> None:
         from unittest.mock import MagicMock
