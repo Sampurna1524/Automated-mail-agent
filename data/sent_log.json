@@ -675,9 +675,35 @@
       "status": "sent",
       "sent_at_utc": "2026-12-04T04:12:16.018223+00:00",
       "sent_at_ist": "2026-12-04T09:42:16.018223+05:30"
+    },
+    "basak@virtusan.com": {
+      "company_id": "virtusan",
+      "company_name": "Virtusan",
+      "contact_name": "Virtusan Team Lead",
+      "role_type": "hiring_manager",
+      "email": "basak@virtusan.com",
+      "subject": "Production AI/ML & Data Engineering Engineer — Virtusan",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179635963631.2208.3642099303617341244@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-04T04:47:16.668181+00:00",
+      "sent_at_ist": "2026-12-04T10:17:16.668181+05:30"
+    },
+    "careers@desana.io": {
+      "company_id": "desana",
+      "company_name": "Desana",
+      "contact_name": "Desana Hiring Team",
+      "role_type": "hr",
+      "email": "careers@desana.io",
+      "subject": "Application for AI/ML & Data Engineering Engineer — Sampurna Roy (Desana)",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179635967796.2208.11468995925540326390@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-04T04:47:58.651221+00:00",
+      "sent_at_ist": "2026-12-04T10:17:58.651221+05:30"
     }
   },
-  "last_updated_utc": "2026-12-04T04:12:16.018223+00:00",
+  "last_updated_utc": "2026-12-04T04:47:58.651221+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -823,6 +849,16 @@
       "company_name": "Tuneping",
       "domain": "tuneping.com",
       "last_sent_utc": "2026-12-04T04:12:16.018223+00:00"
+    },
+    "virtusan": {
+      "company_name": "Virtusan",
+      "domain": "virtusan.com",
+      "last_sent_utc": "2026-12-04T04:47:16.668181+00:00"
+    },
+    "desana": {
+      "company_name": "Desana",
+      "domain": "desana.notion.site",
+      "last_sent_utc": "2026-12-04T04:47:58.651221+00:00"
     }
   }
 }

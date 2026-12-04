@@ -1,54 +1,6 @@
 {
   "companies": [
     {
-      "id": "virtusan",
-      "company": "Virtusan",
-      "location": "Remote (Global / India)",
-      "work_mode": "remote_global",
-      "website": "https://virtusan.com",
-      "focus_area": "Virtusan | Senior AI Engineer | REMOTE (EU) | Full-time Virtusan is a device-agnostic health coaching platform for sleep, stress and recovery. Users connect any wearable, and our coach app builds personal programs from a library of science-",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer",
-        "Data Scientist"
-      ],
-      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
-      "contacts": [
-        {
-          "name": "Virtusan Team Lead",
-          "title": "Hiring / Engineering Contact",
-          "role_type": "hiring_manager",
-          "email": "basak@virtusan.com",
-          "source": "HN Who is Hiring (story 50716606)"
-        }
-      ]
-    },
-    {
-      "id": "desana",
-      "company": "Desana",
-      "location": "Remote (Global / India)",
-      "work_mode": "remote_global",
-      "website": "https://desana.notion.site/Intermediate-Software-Developer-B...",
-      "focus_area": "Desana | Intermediate Software Developer, Business Ops Automation | REMOTE (Canada: ON, QC, Atlantic provinces) | Full-time | CAD $100k-$125k | https://desana.notion.site/Intermediate-Software-Developer-B... Desana is the infrastructure fle",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer",
-        "Data Scientist"
-      ],
-      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
-      "contacts": [
-        {
-          "name": "Desana Hiring Team",
-          "title": "Talent Acquisition / HR",
-          "role_type": "hr",
-          "email": "careers@desana.io",
-          "source": "HN Who is Hiring (story 50716606)"
-        }
-      ]
-    },
-    {
       "id": "small-company",
       "company": "Small company",
       "location": "Remote (Global / India)",
