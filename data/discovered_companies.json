@@ -1,54 +1,6 @@
 {
   "companies": [
     {
-      "id": "full-stack-engineer",
-      "company": "Full Stack Engineer",
-      "location": "Remote (Global / India)",
-      "work_mode": "remote_global",
-      "website": "https://gmail.com",
-      "focus_area": "Full Stack Engineer | Ajax | NYC Onsite | $210K–$270K + Equity I'm recruiting for Ajax, a startup building AI-powered software that automates time tracking and billing workflows for law firms. Looking for a hands-on, product-minded Full Sta",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer",
-        "Data Scientist"
-      ],
-      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
-      "contacts": [
-        {
-          "name": "Full Stack Engineer Team Lead",
-          "title": "Hiring / Engineering Contact",
-          "role_type": "hiring_manager",
-          "email": "mernaahmedemara13@gmail.com",
-          "source": "HN Who is Hiring (story 50716606)"
-        }
-      ]
-    },
-    {
-      "id": "trivium-china",
-      "company": "Trivium China",
-      "location": "Remote (Global / India)",
-      "work_mode": "remote_global",
-      "website": "https://triviumchina.com",
-      "focus_area": "Trivium China | Senior Full Stack Developer – Data Systems and Services | REMOTE (US) | Full-time Trivium China is a consultancy that specializes in monitoring Chinese government policy. We are a small, fast-moving, highly specialized firm ",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer",
-        "Data Scientist"
-      ],
-      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
-      "contacts": [
-        {
-          "name": "Trivium China Team Lead",
-          "title": "Hiring / Engineering Contact",
-          "role_type": "hiring_manager",
-          "email": "ks@triviumchina.com",
-          "source": "HN Who is Hiring (story 50716606)"
-        }
-      ]
-    },
-    {
       "id": "software-engineer-platform",
       "company": "Software Engineer, Platform",
       "location": "Remote (Global / India)",
