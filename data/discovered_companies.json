@@ -1,54 +1,6 @@
 {
   "companies": [
     {
-      "id": "software-engineer-platform",
-      "company": "Software Engineer, Platform",
-      "location": "Remote (Global / India)",
-      "work_mode": "remote_global",
-      "website": "https://heysupport.net",
-      "focus_area": "Software Engineer, Platform | We're Hiring (100% US Remote) We’re hiring a Software Engineer, Platform via HeySupport for a fast-growing US AI startup. This is a direct-hire W-2 role on the client’s payroll, offering $120,000-$230,000 base ",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer",
-        "Data Scientist"
-      ],
-      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
-      "contacts": [
-        {
-          "name": "Software Engineer, Platform Hiring Team",
-          "title": "Talent Acquisition / HR",
-          "role_type": "hr",
-          "email": "hr@heysupport.net",
-          "source": "HN Who is Hiring (story 50716606)"
-        }
-      ]
-    },
-    {
-      "id": "tuneping",
-      "company": "Tuneping",
-      "location": "Remote (Global / India)",
-      "work_mode": "remote_global",
-      "website": "https://tuneping.com",
-      "focus_area": "Tuneping | Growth hackers / affiliates (commission only) | REMOTE, worldwide | Part-time | https://tuneping.com Tuneping keeps a live index of what tens of thousands of internet radio stations are playing, read from the title line each stat",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer",
-        "Data Scientist"
-      ],
-      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
-      "contacts": [
-        {
-          "name": "Tuneping Team Lead",
-          "title": "Hiring Manager / Leadership",
-          "role_type": "hiring_manager",
-          "email": "hello@tuneping.com",
-          "source": "HN Who is Hiring (story 50716606)"
-        }
-      ]
-    },
-    {
       "id": "virtusan",
       "company": "Virtusan",
       "location": "Remote (Global / India)",

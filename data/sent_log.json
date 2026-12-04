@@ -649,9 +649,35 @@
       "status": "sent",
       "sent_at_utc": "2026-12-04T03:38:07.661859+00:00",
       "sent_at_ist": "2026-12-04T09:08:07.661859+05:30"
+    },
+    "hr@heysupport.net": {
+      "company_id": "software-engineer-platform",
+      "company_name": "Software Engineer, Platform",
+      "contact_name": "Software Engineer, Platform Hiring Team",
+      "role_type": "hr",
+      "email": "hr@heysupport.net",
+      "subject": "Application for AI/ML & Data Engineering Engineer — Sampurna Roy (Software Engineer, Platform)",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179635747611.2211.9467039063623005951@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-04T04:11:16.405406+00:00",
+      "sent_at_ist": "2026-12-04T09:41:16.405406+05:30"
+    },
+    "hello@tuneping.com": {
+      "company_id": "tuneping",
+      "company_name": "Tuneping",
+      "contact_name": "Tuneping Team Lead",
+      "role_type": "hiring_manager",
+      "email": "hello@tuneping.com",
+      "subject": "Production AI/ML & Data Engineering Engineer — Tuneping",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179635753577.2211.13921014314129299222@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-04T04:12:16.018223+00:00",
+      "sent_at_ist": "2026-12-04T09:42:16.018223+05:30"
     }
   },
-  "last_updated_utc": "2026-12-04T03:38:07.661859+00:00",
+  "last_updated_utc": "2026-12-04T04:12:16.018223+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -787,6 +813,16 @@
       "company_name": "Trivium China",
       "domain": "triviumchina.com",
       "last_sent_utc": "2026-12-04T03:38:07.661859+00:00"
+    },
+    "software-engineer-platform": {
+      "company_name": "Software Engineer, Platform",
+      "domain": "heysupport.net",
+      "last_sent_utc": "2026-12-04T04:11:16.405406+00:00"
+    },
+    "tuneping": {
+      "company_name": "Tuneping",
+      "domain": "tuneping.com",
+      "last_sent_utc": "2026-12-04T04:12:16.018223+00:00"
     }
   }
 }
