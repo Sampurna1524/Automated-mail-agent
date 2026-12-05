@@ -701,9 +701,35 @@
       "status": "sent",
       "sent_at_utc": "2026-12-04T04:47:58.651221+00:00",
       "sent_at_ist": "2026-12-04T10:17:58.651221+05:30"
+    },
+    "dec2026-csharp@waldrews.anonaddy.com": {
+      "company_id": "small-company",
+      "company_name": "Small company",
+      "contact_name": "Small company Team Lead",
+      "role_type": "hiring_manager",
+      "email": "dec2026-csharp@waldrews.anonaddy.com",
+      "subject": "Production AI/ML & Data Engineering Engineer — Small company",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179644183529.2423.11806683508187779903@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-05T03:37:15.711628+00:00",
+      "sent_at_ist": "2026-12-05T09:07:15.711628+05:30"
+    },
+    "ryanvmathew@thecovenant.bio": {
+      "company_id": "covenant-biosciences",
+      "company_name": "Covenant Biosciences",
+      "contact_name": "Covenant Biosciences Team Lead",
+      "role_type": "team_manager",
+      "email": "ryanvmathew@thecovenant.bio",
+      "subject": "AI/ML & Data Engineering Engineer (Production RAG, CV & IEEE Best Paper) — Covenant Biosciences",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179644188465.2423.13394615585635469411@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-05T03:38:05.030763+00:00",
+      "sent_at_ist": "2026-12-05T09:08:05.030763+05:30"
     }
   },
-  "last_updated_utc": "2026-12-04T04:47:58.651221+00:00",
+  "last_updated_utc": "2026-12-05T03:38:05.030763+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -859,6 +885,16 @@
       "company_name": "Desana",
       "domain": "desana.notion.site",
       "last_sent_utc": "2026-12-04T04:47:58.651221+00:00"
+    },
+    "small-company": {
+      "company_name": "Small company",
+      "domain": "waldrews.anonaddy.com",
+      "last_sent_utc": "2026-12-05T03:37:15.711628+00:00"
+    },
+    "covenant-biosciences": {
+      "company_name": "Covenant Biosciences",
+      "domain": "thecovenant.bio",
+      "last_sent_utc": "2026-12-05T03:38:05.030763+00:00"
     }
   }
 }

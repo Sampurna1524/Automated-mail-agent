@@ -1,54 +1,6 @@
 {
   "companies": [
     {
-      "id": "small-company",
-      "company": "Small company",
-      "location": "Remote (Global / India)",
-      "work_mode": "remote_global",
-      "website": "https://waldrews.anonaddy.com",
-      "focus_area": "Small company | Seattle, LA | REMOTE (US) | $100-120k; will consider half-time We work on health applications; AI tooling for health insurance companies pays the bills, actually improving patient outcomes is the ambition. C#/.Net experience",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer",
-        "Data Scientist"
-      ],
-      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
-      "contacts": [
-        {
-          "name": "Small company Team Lead",
-          "title": "Hiring / Engineering Contact",
-          "role_type": "hiring_manager",
-          "email": "dec2026-csharp@waldrews.anonaddy.com",
-          "source": "HN Who is Hiring (story 50716606)"
-        }
-      ]
-    },
-    {
-      "id": "covenant-biosciences",
-      "company": "Covenant Biosciences",
-      "location": "Remote (Global / India)",
-      "work_mode": "remote_global",
-      "website": "https://thecovenant.bio",
-      "focus_area": "Covenant Biosciences | Founding ML & computational leads | US, REMOTE or hybrid | Full-time | https://thecovenant.bio We build specialised, physics-grounded AI models for drug discovery that run inside partners' own environments. AtlasOne L",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer",
-        "Data Scientist"
-      ],
-      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
-      "contacts": [
-        {
-          "name": "Covenant Biosciences Team Lead",
-          "title": "Engineering / AI Team Manager",
-          "role_type": "team_manager",
-          "email": "ryanvmathew@thecovenant.bio",
-          "source": "HN Who is Hiring (story 50716606)"
-        }
-      ]
-    },
-    {
       "id": "microcom",
       "company": "Microcom",
       "location": "Remote (Global / India)",
