@@ -1,3 +1,220 @@
 {
-  "companies": []
+  "companies": [
+    {
+      "id": "govstar",
+      "company": "GovStar",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://govstar.us",
+      "focus_area": "GovStar | https://govstar.us | Remote (U.S. Eastern/Central Time) | Data Engineer + Database Management Administrator | U.S. Citizens GovStar is hiring data professionals supporting mission-critical systems for U.S. national security custom",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "GovStar Team Lead",
+          "title": "Hiring / Engineering Contact",
+          "role_type": "hiring_manager",
+          "email": "karla.mejia@govstar.us",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    },
+    {
+      "id": "mokarran-industries",
+      "company": "Mokarran Industries",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://mokarranindustries.com",
+      "focus_area": "Mokarran Industries | Part-time Python developer (numerical and reinforcement-learning code) | REMOTE (US) | Starts around mid-2027 if our research proposal is funded Mokarran Industries is a small defense research and development company i",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "Mokarran Industries Team Lead",
+          "title": "Hiring / Engineering Contact",
+          "role_type": "hiring_manager",
+          "email": "mason@mokarranindustries.com",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    },
+    {
+      "id": "uw-medicine-it-services",
+      "company": "UW Medicine IT Services",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://uw.wd5.myworkdayjobs.com/uwhires/job/seattle-wa/netw...",
+      "focus_area": "UW Medicine IT Services | Network Engineer 3 | Seattle, WA | REMOTE - USA (100%) | Full-time role with benefits | $145,008–$172,452/year UW Medicine IT Services supports the networks behind Harborview Medical Center, UW Medical Center, and ",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "UW Medicine IT Services Team Lead",
+          "title": "Engineering / AI Team Manager",
+          "role_type": "team_manager",
+          "email": "mnewton2@uw.edu",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    },
+    {
+      "id": "topcalls-https-www-topcalls-ai",
+      "company": "Topcalls ( https://www.topcalls.ai )",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://www.topcalls.ai",
+      "focus_area": "Topcalls ( https://www.topcalls.ai ) | Independent Sales Rep, AI Voice Calling Software (Commission Only) | REMOTE | Contract (1099) Commission only. You are an independent contractor (1099 for US reps). No base, no draw, no fees to you. 10",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "Topcalls ( https://www.topcalls.ai ) Team Lead",
+          "title": "Engineering / AI Team Manager",
+          "role_type": "team_manager",
+          "email": "hello@topcalls.ai",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    },
+    {
+      "id": "zoo",
+      "company": "Zoo",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://zoo.dev/",
+      "focus_area": "Zoo -- https://zoo.dev/ -- Los Angeles (hybrid) or US remote, all roles Zoo is an early-stage startup building AI-native CAD software for hardware engineers. Zoo Design Studio runs on our own geometry engine and brings traditional CAD tools",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "Zoo Team Lead",
+          "title": "Hiring Manager / Leadership",
+          "role_type": "hiring_manager",
+          "email": "zach@zoo.dev",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    },
+    {
+      "id": "chainsecurity",
+      "company": "ChainSecurity",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://chainsecurity.com/",
+      "focus_area": "ChainSecurity | Blockchain Security Engineer | Full-time | INTERNS , HYBRID/REMOTE, Zurich, Switzerland | VISA possible (for an employment) | https://chainsecurity.com/ ChainSecurity is a young and innovative cybersecurity company that oper",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "ChainSecurity Hiring Team",
+          "title": "Talent Acquisition / HR",
+          "role_type": "hr",
+          "email": "jobs@chainsecurity.com",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    },
+    {
+      "id": "taskade-https-www-taskade-com",
+      "company": "Taskade ( https://www.taskade.com )",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://www.taskade.com",
+      "focus_area": "Taskade ( https://www.taskade.com ) | AI Forward Deployed Engineer, Full Stack Engineer, Front-end Engineer, Product Designer, Product Growth, Community / Social Media, Copywriter, Content Manager | San Francisco / Singapore / REMOTE | Full",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "Taskade ( https://www.taskade.com ) Hiring Team",
+          "title": "Talent Acquisition / HR",
+          "role_type": "hr",
+          "email": "jobs@taskade.com",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    },
+    {
+      "id": "evenstamp-https-evenstamp-com",
+      "company": "Evenstamp ( https://evenstamp.com )",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://evenstamp.com",
+      "focus_area": "Evenstamp ( https://evenstamp.com ) | [Systems / Security Engineer] | REMOTE | Full-time We build device identity and anti-fraud software for catching multi-accounting and anti-detect browsers. If you want to see what a session looks like t",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "Evenstamp ( https://evenstamp.com ) Hiring Team",
+          "title": "Talent Acquisition / HR",
+          "role_type": "hr",
+          "email": "jobs@evenstamp.com",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    },
+    {
+      "id": "literal-labs",
+      "company": "Literal Labs",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://www.literal-labs.ai/benchmarks/whittle-9b-ternary-ll...",
+      "focus_area": "Literal Labs | Full Stack, FDE, ML Eng, ML Researcher, DevOps | Junior - Principal | REMOTE(UK / EU) Build AI that runs on the hardware people already own today. We make AI models small and fast enough to run on a phone, a laptop or a micro",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "Literal Labs Team Lead",
+          "title": "Hiring / Engineering Contact",
+          "role_type": "hiring_manager",
+          "email": "leon@literal-labs.ai",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    }
+  ]
 }

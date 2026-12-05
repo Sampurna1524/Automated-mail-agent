@@ -753,9 +753,35 @@
       "status": "sent",
       "sent_at_utc": "2026-12-05T04:12:07.285444+00:00",
       "sent_at_ist": "2026-12-05T09:42:07.285444+05:30"
+    },
+    "aadit.noronha@docs-docs.com": {
+      "company_id": "docsdocs-technologies",
+      "company_name": "DocsDocs Technologies",
+      "contact_name": "DocsDocs Technologies Hiring Team",
+      "role_type": "hr",
+      "email": "aadit.noronha@docs-docs.com",
+      "subject": "Application for AI/ML & Data Engineering Engineer — Sampurna Roy (DocsDocs Technologies)",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179644603661.2210.763175775236289211@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-05T04:47:17.007211+00:00",
+      "sent_at_ist": "2026-12-05T10:17:17.007211+05:30"
+    },
+    "rcarpenter@intrinio.com": {
+      "company_id": "intrinio",
+      "company_name": "Intrinio",
+      "contact_name": "Intrinio Team Lead",
+      "role_type": "hiring_manager",
+      "email": "rcarpenter@Intrinio.com",
+      "subject": "Production AI/ML & Data Engineering Engineer — Intrinio",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179644607634.2210.13815285377801332077@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-05T04:47:56.740024+00:00",
+      "sent_at_ist": "2026-12-05T10:17:56.740024+05:30"
     }
   },
-  "last_updated_utc": "2026-12-05T04:12:07.285444+00:00",
+  "last_updated_utc": "2026-12-05T04:47:56.740024+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -931,6 +957,16 @@
       "company_name": "Sluicebox",
       "domain": "sluicebox.ai",
       "last_sent_utc": "2026-12-05T04:12:07.285444+00:00"
+    },
+    "docsdocs-technologies": {
+      "company_name": "DocsDocs Technologies",
+      "domain": "docs-docs.com",
+      "last_sent_utc": "2026-12-05T04:47:17.007211+00:00"
+    },
+    "intrinio": {
+      "company_name": "Intrinio",
+      "domain": "intrinio.com",
+      "last_sent_utc": "2026-12-05T04:47:56.740024+00:00"
     }
   }
 }
