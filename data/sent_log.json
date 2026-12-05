@@ -727,9 +727,35 @@
       "status": "sent",
       "sent_at_utc": "2026-12-05T03:38:05.030763+00:00",
       "sent_at_ist": "2026-12-05T09:08:05.030763+05:30"
+    },
+    "careers@microcom.ca": {
+      "company_id": "microcom",
+      "company_name": "Microcom",
+      "contact_name": "Microcom Hiring Team",
+      "role_type": "hr",
+      "email": "careers@microcom.ca",
+      "subject": "Application for AI/ML & Data Engineering Engineer — Sampurna Roy (Microcom)",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179644387590.2519.17283136645035563947@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-05T04:11:16.175196+00:00",
+      "sent_at_ist": "2026-12-05T09:41:16.175196+05:30"
+    },
+    "talent@sluicebox.ai": {
+      "company_id": "sluicebox",
+      "company_name": "Sluicebox",
+      "contact_name": "Sluicebox Hiring Team",
+      "role_type": "hr",
+      "email": "talent@sluicebox.ai",
+      "subject": "Application for AI/ML & Data Engineering Engineer — Sampurna Roy (Sluicebox)",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179644392704.2519.11820699954356322876@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-05T04:12:07.285444+00:00",
+      "sent_at_ist": "2026-12-05T09:42:07.285444+05:30"
     }
   },
-  "last_updated_utc": "2026-12-05T03:38:05.030763+00:00",
+  "last_updated_utc": "2026-12-05T04:12:07.285444+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -895,6 +921,16 @@
       "company_name": "Covenant Biosciences",
       "domain": "thecovenant.bio",
       "last_sent_utc": "2026-12-05T03:38:05.030763+00:00"
+    },
+    "microcom": {
+      "company_name": "Microcom",
+      "domain": "microcom.ca",
+      "last_sent_utc": "2026-12-05T04:11:16.175196+00:00"
+    },
+    "sluicebox": {
+      "company_name": "Sluicebox",
+      "domain": "sluicebox.ai",
+      "last_sent_utc": "2026-12-05T04:12:07.285444+00:00"
     }
   }
 }
