@@ -831,9 +831,35 @@
       "status": "sent",
       "sent_at_utc": "2026-12-06T04:12:05.953962+00:00",
       "sent_at_ist": "2026-12-06T09:42:05.953962+05:30"
+    },
+    "zach@zoo.dev": {
+      "company_id": "zoo",
+      "company_name": "Zoo",
+      "contact_name": "Zoo Team Lead",
+      "role_type": "hiring_manager",
+      "email": "zach@zoo.dev",
+      "subject": "Production AI/ML & Data Engineering Engineer — Zoo",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179653243603.2209.4635505760429315393@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-06T04:47:16.615530+00:00",
+      "sent_at_ist": "2026-12-06T10:17:16.615530+05:30"
+    },
+    "jobs@chainsecurity.com": {
+      "company_id": "chainsecurity",
+      "company_name": "ChainSecurity",
+      "contact_name": "ChainSecurity Hiring Team",
+      "role_type": "hr",
+      "email": "jobs@chainsecurity.com",
+      "subject": "Application for AI/ML & Data Engineering Engineer — Sampurna Roy (ChainSecurity)",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179653247898.2209.7960958037818466296@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-06T04:47:59.563736+00:00",
+      "sent_at_ist": "2026-12-06T10:17:59.563736+05:30"
     }
   },
-  "last_updated_utc": "2026-12-06T04:12:05.953962+00:00",
+  "last_updated_utc": "2026-12-06T04:47:59.563736+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -1039,6 +1065,16 @@
       "company_name": "Topcalls ( https://www.topcalls.ai )",
       "domain": "topcalls.ai",
       "last_sent_utc": "2026-12-06T04:12:05.953962+00:00"
+    },
+    "zoo": {
+      "company_name": "Zoo",
+      "domain": "zoo.dev",
+      "last_sent_utc": "2026-12-06T04:47:16.615530+00:00"
+    },
+    "chainsecurity": {
+      "company_name": "ChainSecurity",
+      "domain": "chainsecurity.com",
+      "last_sent_utc": "2026-12-06T04:47:59.563736+00:00"
     }
   }
 }

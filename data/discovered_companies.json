@@ -1,54 +1,6 @@
 {
   "companies": [
     {
-      "id": "zoo",
-      "company": "Zoo",
-      "location": "Remote (Global / India)",
-      "work_mode": "remote_global",
-      "website": "https://zoo.dev/",
-      "focus_area": "Zoo -- https://zoo.dev/ -- Los Angeles (hybrid) or US remote, all roles Zoo is an early-stage startup building AI-native CAD software for hardware engineers. Zoo Design Studio runs on our own geometry engine and brings traditional CAD tools",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer",
-        "Data Scientist"
-      ],
-      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
-      "contacts": [
-        {
-          "name": "Zoo Team Lead",
-          "title": "Hiring Manager / Leadership",
-          "role_type": "hiring_manager",
-          "email": "zach@zoo.dev",
-          "source": "HN Who is Hiring (story 50716606)"
-        }
-      ]
-    },
-    {
-      "id": "chainsecurity",
-      "company": "ChainSecurity",
-      "location": "Remote (Global / India)",
-      "work_mode": "remote_global",
-      "website": "https://chainsecurity.com/",
-      "focus_area": "ChainSecurity | Blockchain Security Engineer | Full-time | INTERNS , HYBRID/REMOTE, Zurich, Switzerland | VISA possible (for an employment) | https://chainsecurity.com/ ChainSecurity is a young and innovative cybersecurity company that oper",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer",
-        "Data Scientist"
-      ],
-      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
-      "contacts": [
-        {
-          "name": "ChainSecurity Hiring Team",
-          "title": "Talent Acquisition / HR",
-          "role_type": "hr",
-          "email": "jobs@chainsecurity.com",
-          "source": "HN Who is Hiring (story 50716606)"
-        }
-      ]
-    },
-    {
       "id": "taskade-https-www-taskade-com",
       "company": "Taskade ( https://www.taskade.com )",
       "location": "Remote (Global / India)",
