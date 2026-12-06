@@ -1,54 +1,6 @@
 {
   "companies": [
     {
-      "id": "govstar",
-      "company": "GovStar",
-      "location": "Remote (Global / India)",
-      "work_mode": "remote_global",
-      "website": "https://govstar.us",
-      "focus_area": "GovStar | https://govstar.us | Remote (U.S. Eastern/Central Time) | Data Engineer + Database Management Administrator | U.S. Citizens GovStar is hiring data professionals supporting mission-critical systems for U.S. national security custom",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer",
-        "Data Scientist"
-      ],
-      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
-      "contacts": [
-        {
-          "name": "GovStar Team Lead",
-          "title": "Hiring / Engineering Contact",
-          "role_type": "hiring_manager",
-          "email": "karla.mejia@govstar.us",
-          "source": "HN Who is Hiring (story 50716606)"
-        }
-      ]
-    },
-    {
-      "id": "mokarran-industries",
-      "company": "Mokarran Industries",
-      "location": "Remote (Global / India)",
-      "work_mode": "remote_global",
-      "website": "https://mokarranindustries.com",
-      "focus_area": "Mokarran Industries | Part-time Python developer (numerical and reinforcement-learning code) | REMOTE (US) | Starts around mid-2027 if our research proposal is funded Mokarran Industries is a small defense research and development company i",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer",
-        "Data Scientist"
-      ],
-      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
-      "contacts": [
-        {
-          "name": "Mokarran Industries Team Lead",
-          "title": "Hiring / Engineering Contact",
-          "role_type": "hiring_manager",
-          "email": "mason@mokarranindustries.com",
-          "source": "HN Who is Hiring (story 50716606)"
-        }
-      ]
-    },
-    {
       "id": "uw-medicine-it-services",
       "company": "UW Medicine IT Services",
       "location": "Remote (Global / India)",

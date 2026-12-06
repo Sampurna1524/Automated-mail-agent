@@ -779,9 +779,35 @@
       "status": "sent",
       "sent_at_utc": "2026-12-05T04:47:56.740024+00:00",
       "sent_at_ist": "2026-12-05T10:17:56.740024+05:30"
+    },
+    "karla.mejia@govstar.us": {
+      "company_id": "govstar",
+      "company_name": "GovStar",
+      "contact_name": "GovStar Team Lead",
+      "role_type": "hiring_manager",
+      "email": "karla.mejia@govstar.us",
+      "subject": "Production AI/ML & Data Engineering Engineer — GovStar",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179652823436.2200.6460526264526858614@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-06T03:37:14.631552+00:00",
+      "sent_at_ist": "2026-12-06T09:07:14.631552+05:30"
+    },
+    "mason@mokarranindustries.com": {
+      "company_id": "mokarran-industries",
+      "company_name": "Mokarran Industries",
+      "contact_name": "Mokarran Industries Team Lead",
+      "role_type": "hiring_manager",
+      "email": "mason@mokarranindustries.com",
+      "subject": "Production AI/ML & Data Engineering Engineer — Mokarran Industries",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179652828399.2200.14872391679686120949@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-06T03:38:04.227295+00:00",
+      "sent_at_ist": "2026-12-06T09:08:04.227295+05:30"
     }
   },
-  "last_updated_utc": "2026-12-05T04:47:56.740024+00:00",
+  "last_updated_utc": "2026-12-06T03:38:04.227295+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -967,6 +993,16 @@
       "company_name": "Intrinio",
       "domain": "intrinio.com",
       "last_sent_utc": "2026-12-05T04:47:56.740024+00:00"
+    },
+    "govstar": {
+      "company_name": "GovStar",
+      "domain": "govstar.us",
+      "last_sent_utc": "2026-12-06T03:37:14.631552+00:00"
+    },
+    "mokarran-industries": {
+      "company_name": "Mokarran Industries",
+      "domain": "mokarranindustries.com",
+      "last_sent_utc": "2026-12-06T03:38:04.227295+00:00"
     }
   }
 }
