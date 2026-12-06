@@ -1,54 +1,6 @@
 {
   "companies": [
     {
-      "id": "uw-medicine-it-services",
-      "company": "UW Medicine IT Services",
-      "location": "Remote (Global / India)",
-      "work_mode": "remote_global",
-      "website": "https://uw.wd5.myworkdayjobs.com/uwhires/job/seattle-wa/netw...",
-      "focus_area": "UW Medicine IT Services | Network Engineer 3 | Seattle, WA | REMOTE - USA (100%) | Full-time role with benefits | $145,008–$172,452/year UW Medicine IT Services supports the networks behind Harborview Medical Center, UW Medical Center, and ",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer",
-        "Data Scientist"
-      ],
-      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
-      "contacts": [
-        {
-          "name": "UW Medicine IT Services Team Lead",
-          "title": "Engineering / AI Team Manager",
-          "role_type": "team_manager",
-          "email": "mnewton2@uw.edu",
-          "source": "HN Who is Hiring (story 50716606)"
-        }
-      ]
-    },
-    {
-      "id": "topcalls-https-www-topcalls-ai",
-      "company": "Topcalls ( https://www.topcalls.ai )",
-      "location": "Remote (Global / India)",
-      "work_mode": "remote_global",
-      "website": "https://www.topcalls.ai",
-      "focus_area": "Topcalls ( https://www.topcalls.ai ) | Independent Sales Rep, AI Voice Calling Software (Commission Only) | REMOTE | Contract (1099) Commission only. You are an independent contractor (1099 for US reps). No base, no draw, no fees to you. 10",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer",
-        "Data Scientist"
-      ],
-      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
-      "contacts": [
-        {
-          "name": "Topcalls ( https://www.topcalls.ai ) Team Lead",
-          "title": "Engineering / AI Team Manager",
-          "role_type": "team_manager",
-          "email": "hello@topcalls.ai",
-          "source": "HN Who is Hiring (story 50716606)"
-        }
-      ]
-    },
-    {
       "id": "zoo",
       "company": "Zoo",
       "location": "Remote (Global / India)",

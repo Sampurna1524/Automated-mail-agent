@@ -805,9 +805,35 @@
       "status": "sent",
       "sent_at_utc": "2026-12-06T03:38:04.227295+00:00",
       "sent_at_ist": "2026-12-06T09:08:04.227295+05:30"
+    },
+    "mnewton2@uw.edu": {
+      "company_id": "uw-medicine-it-services",
+      "company_name": "UW Medicine IT Services",
+      "contact_name": "UW Medicine IT Services Team Lead",
+      "role_type": "team_manager",
+      "email": "mnewton2@uw.edu",
+      "subject": "Computer Vision & Applied AI Engineer (Production RAG, CV & IEEE Best Paper) — UW Medicine IT Services",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179653027554.2395.4126508154103187653@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-06T04:11:15.812209+00:00",
+      "sent_at_ist": "2026-12-06T09:41:15.812209+05:30"
+    },
+    "hello@topcalls.ai": {
+      "company_id": "topcalls-https-www-topcalls-ai",
+      "company_name": "Topcalls ( https://www.topcalls.ai )",
+      "contact_name": "Topcalls ( https://www.topcalls.ai ) Team Lead",
+      "role_type": "team_manager",
+      "email": "hello@topcalls.ai",
+      "subject": "AI/ML & Data Engineering Engineer (Production RAG, CV & IEEE Best Paper) — Topcalls ( https://www.topcalls.ai )",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179653032568.2395.12954168168862526418@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-06T04:12:05.953962+00:00",
+      "sent_at_ist": "2026-12-06T09:42:05.953962+05:30"
     }
   },
-  "last_updated_utc": "2026-12-06T03:38:04.227295+00:00",
+  "last_updated_utc": "2026-12-06T04:12:05.953962+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -1003,6 +1029,16 @@
       "company_name": "Mokarran Industries",
       "domain": "mokarranindustries.com",
       "last_sent_utc": "2026-12-06T03:38:04.227295+00:00"
+    },
+    "uw-medicine-it-services": {
+      "company_name": "UW Medicine IT Services",
+      "domain": "uw.wd5.myworkdayjobs.com",
+      "last_sent_utc": "2026-12-06T04:11:15.812209+00:00"
+    },
+    "topcalls-https-www-topcalls-ai": {
+      "company_name": "Topcalls ( https://www.topcalls.ai )",
+      "domain": "topcalls.ai",
+      "last_sent_utc": "2026-12-06T04:12:05.953962+00:00"
     }
   }
 }
