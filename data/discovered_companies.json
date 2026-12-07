@@ -1,26 +1,278 @@
 {
   "companies": [
     {
-      "id": "early-stage-startup",
-      "company": "Early-stage Startup",
-      "location": "Remote (Global / India)",
-      "work_mode": "remote_global",
-      "website": "https://kaveronix.com",
-      "focus_area": "Early-stage Startup | Software Engineer & Data Analyst | Full-Time | REMOTE (US & US Citizen) | $100,000 - $180,000 USD We’re hiring for two roles: a strong generalist Software Engineer and a Data Analyst. For the Software Engineer role, we",
+      "id": "rudra-dudhat",
+      "company": "Rudra Dudhat",
+      "location": "Navi Mumbai, Maharashtra, IN",
+      "work_mode": "onsite_mumbai",
+      "website": "https://rudradudhat2509.github.io",
+      "focus_area": "Building production AI systems & LLM pipelines · DSAI @ IIT Bhilai · Open to AI Engineering internships",
       "target_roles": [
         "AI/ML Engineer",
         "Software Engineer",
-        "Python Engineer",
-        "Data Scientist"
+        "Python Engineer"
       ],
-      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "why_sampurna_fits": "Active engineering team on GitHub aligned with Sampurna's Python, Java, RAG, and Computer Vision stack.",
       "contacts": [
         {
-          "name": "Early-stage Startup Team Lead",
+          "name": "Rudra Dudhat",
           "title": "Hiring / Engineering Contact",
           "role_type": "hiring_manager",
-          "email": "pauly.devy@kaveronix.com",
-          "source": "HN Who is Hiring (story 50338728)"
+          "email": "contact.rdudhat@gmail.com",
+          "source": "GitHub org profile (RudraDudhat2509)"
+        }
+      ]
+    },
+    {
+      "id": "yasin-shah",
+      "company": "Yasin Shah",
+      "location": "Mumbai, India",
+      "work_mode": "onsite_mumbai",
+      "website": "https://topmate.io/iamyasinshah",
+      "focus_area": "Sr. Data Scientist (GenAi/ML) | AI & Fintech Specialist | Agentic AI | Building scalable ML systems | Applied AI & LLM  | Turning data into scalable ML pipeline",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer"
+      ],
+      "why_sampurna_fits": "Active engineering team on GitHub aligned with Sampurna's Python, Java, RAG, and Computer Vision stack.",
+      "contacts": [
+        {
+          "name": "Yasin Shah",
+          "title": "Hiring / Engineering Contact",
+          "role_type": "hiring_manager",
+          "email": "shahyaseen71@gmail.com",
+          "source": "GitHub org profile (Yasin-Shah)"
+        }
+      ]
+    },
+    {
+      "id": "savio-dsouza",
+      "company": "Savio Dsouza",
+      "location": "Mumbai India",
+      "work_mode": "onsite_mumbai",
+      "website": "https://github.com/S3DFX-CYBER",
+      "focus_area": "CVE-2026-40316 | Co-Lead @OWASP TOP 10 LLM:09 2026 | AppSec Engineer | AI Security Researcher",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer"
+      ],
+      "why_sampurna_fits": "Active engineering team on GitHub aligned with Sampurna's Python, Java, RAG, and Computer Vision stack.",
+      "contacts": [
+        {
+          "name": "Savio Dsouza",
+          "title": "Engineering / AI Team Manager",
+          "role_type": "team_manager",
+          "email": "saviodsouza8a@gmail.com",
+          "source": "GitHub org profile (S3DFX-CYBER)"
+        }
+      ]
+    },
+    {
+      "id": "salman-shaikh",
+      "company": "Salman Shaikh",
+      "location": "Mumbai, MH, India",
+      "work_mode": "onsite_mumbai",
+      "website": "https://salman3xs.netlify.app/",
+      "focus_area": "AI Engineer | RAG & Agentic AI (LangGraph) | LLM Fine-tuning | FastAPI | Python & Cloud Architect",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer"
+      ],
+      "why_sampurna_fits": "Active engineering team on GitHub aligned with Sampurna's Python, Java, RAG, and Computer Vision stack.",
+      "contacts": [
+        {
+          "name": "Salman Shaikh",
+          "title": "Hiring / Engineering Contact",
+          "role_type": "hiring_manager",
+          "email": "salman3xs@gmail.com",
+          "source": "GitHub org profile (salman3xs)"
+        }
+      ]
+    },
+    {
+      "id": "pythonpune",
+      "company": "PythonPune",
+      "location": "Pune, India",
+      "work_mode": "onsite_pune",
+      "website": "https://pythonpune.in",
+      "focus_area": "PythonPune User Group",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer"
+      ],
+      "why_sampurna_fits": "Active engineering team on GitHub aligned with Sampurna's Python, Java, RAG, and Computer Vision stack.",
+      "contacts": [
+        {
+          "name": "PythonPune",
+          "title": "Hiring / Engineering Contact",
+          "role_type": "hiring_manager",
+          "email": "punepython@gmail.com",
+          "source": "GitHub org profile (pythonpune)"
+        }
+      ]
+    },
+    {
+      "id": "the-robotics-forum-vit-pune",
+      "company": "The Robotics Forum, VIT Pune",
+      "location": "Pune, India",
+      "work_mode": "onsite_pune",
+      "website": "www.vitpunerobotics.com",
+      "focus_area": "A team of highly dedicated students with an aim to spread awareness of Robotics",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer"
+      ],
+      "why_sampurna_fits": "Active engineering team on GitHub aligned with Sampurna's Python, Java, RAG, and Computer Vision stack.",
+      "contacts": [
+        {
+          "name": "The Robotics Forum, VIT Pune",
+          "title": "Hiring / Engineering Contact",
+          "role_type": "hiring_manager",
+          "email": "robotics.forum@vit.edu",
+          "source": "GitHub org profile (The-Robotics-Forum)"
+        }
+      ]
+    },
+    {
+      "id": "open-source-software-club-army-institute-of-technology-pune",
+      "company": "Open Source Software Club (Army Institute of Technology, Pune)",
+      "location": "Pune",
+      "work_mode": "onsite_pune",
+      "website": "https://www.aitoss.club",
+      "focus_area": "This organisation is made for promoting open source contribution and providing platform for students of AIT to learn.",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer"
+      ],
+      "why_sampurna_fits": "Active engineering team on GitHub aligned with Sampurna's Python, Java, RAG, and Computer Vision stack.",
+      "contacts": [
+        {
+          "name": "Open Source Software Club (Army Institute of Technology, Pune)",
+          "title": "Hiring / Engineering Contact",
+          "role_type": "hiring_manager",
+          "email": "ossclub@aitpune.edu.in",
+          "source": "GitHub org profile (aitoss)"
+        }
+      ]
+    },
+    {
+      "id": "aiadventures",
+      "company": "aiadventures",
+      "location": "Pune, India",
+      "work_mode": "onsite_pune",
+      "website": "www.aiadventures.in",
+      "focus_area": "Machine Learning Training Pune. Hands-on & Code-first approach of teaching. Learn Python, Data Science, Machine Learning, Deep Learning and Computer vision.",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer"
+      ],
+      "why_sampurna_fits": "Active engineering team on GitHub aligned with Sampurna's Python, Java, RAG, and Computer Vision stack.",
+      "contacts": [
+        {
+          "name": "aiadventures",
+          "title": "Hiring / Engineering Contact",
+          "role_type": "hiring_manager",
+          "email": "aiadventures.pune@gmail.com",
+          "source": "GitHub org profile (Ai-Adventures)"
+        }
+      ]
+    },
+    {
+      "id": "aishwarya-mittal",
+      "company": "Aishwarya Mittal",
+      "location": "Noida, Uttar Pradesh",
+      "work_mode": "onsite_noida",
+      "website": "aishmittal.github.io",
+      "focus_area": "Software Engineer @Google | IITR'18 | AI, ML, DS, Full Stack Development",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer"
+      ],
+      "why_sampurna_fits": "Active engineering team on GitHub aligned with Sampurna's Python, Java, RAG, and Computer Vision stack.",
+      "contacts": [
+        {
+          "name": "Aishwarya Mittal",
+          "title": "Hiring / Engineering Contact",
+          "role_type": "hiring_manager",
+          "email": "aishwaryamittal2011@gmail.com",
+          "source": "GitHub org profile (aishmittal)"
+        }
+      ]
+    },
+    {
+      "id": "python",
+      "company": "PythOn",
+      "location": "Delhi-Noida , India",
+      "work_mode": "onsite_noida",
+      "website": "https://blog-on-binaural-isochronic-beats.vercel.app/",
+      "focus_area": "🎧 ML Engineer | 🧪 Audio AI + Generative Models | 🚀 Building Real-World Tools with Python, TypeScript & Deep Learning",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer"
+      ],
+      "why_sampurna_fits": "Active engineering team on GitHub aligned with Sampurna's Python, Java, RAG, and Computer Vision stack.",
+      "contacts": [
+        {
+          "name": "PythOn",
+          "title": "Hiring / Engineering Contact",
+          "role_type": "hiring_manager",
+          "email": "pallavs2020@gmail.com",
+          "source": "GitHub org profile (pallav110)"
+        }
+      ]
+    },
+    {
+      "id": "jyotiraditya-khatua",
+      "company": "Jyotiraditya Khatua",
+      "location": "Noida sec 62",
+      "work_mode": "onsite_noida",
+      "website": "https://my-portfolio-liart-sigma-bhagdhblen.vercel.app/",
+      "focus_area": "AI/ML Engineer | Generative AI | Python, SQL, ML, DL | LLMs, RAG, AI Agents, FastAPI | Building Intelligent AI Solutions",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer"
+      ],
+      "why_sampurna_fits": "Active engineering team on GitHub aligned with Sampurna's Python, Java, RAG, and Computer Vision stack.",
+      "contacts": [
+        {
+          "name": "Jyotiraditya Khatua",
+          "title": "Hiring / Engineering Contact",
+          "role_type": "hiring_manager",
+          "email": "jyotiraditya20122004@gmail.com",
+          "source": "GitHub org profile (Jyotir2004)"
+        }
+      ]
+    },
+    {
+      "id": "bittu-kumar-singh",
+      "company": "Bittu kumar Singh",
+      "location": "Noida",
+      "work_mode": "onsite_noida",
+      "website": "https://www.datascienceportfol.io/bittu",
+      "focus_area": "AI Engineer | Generative AI | LLMs | RAG | AI Agents | LangChain | Python | AWS",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer"
+      ],
+      "why_sampurna_fits": "Active engineering team on GitHub aligned with Sampurna's Python, Java, RAG, and Computer Vision stack.",
+      "contacts": [
+        {
+          "name": "Bittu kumar Singh",
+          "title": "Hiring / Engineering Contact",
+          "role_type": "hiring_manager",
+          "email": "ai.bittukrs@gmail.com",
+          "source": "GitHub org profile (iambitttu)"
         }
       ]
     }

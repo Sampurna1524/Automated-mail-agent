@@ -909,9 +909,35 @@
       "status": "sent",
       "sent_at_utc": "2026-12-07T04:11:53.554161+00:00",
       "sent_at_ist": "2026-12-07T09:41:53.554161+05:30"
+    },
+    "pauly.devy@kaveronix.com": {
+      "company_id": "early-stage-startup",
+      "company_name": "Early-stage Startup",
+      "contact_name": "Early-stage Startup Team Lead",
+      "role_type": "hiring_manager",
+      "email": "pauly.devy@kaveronix.com",
+      "subject": "Production AI/ML & Data Engineering Engineer — Early-stage Startup",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179661888660.2414.5410246431191136076@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-07T04:48:06.874845+00:00",
+      "sent_at_ist": "2026-12-07T10:18:06.874845+05:30"
+    },
+    "suryaansh2002@gmail.com": {
+      "company_id": "suryaansh-rathinam",
+      "company_name": "Suryaansh Rathinam",
+      "contact_name": "Suryaansh Rathinam",
+      "role_type": "hiring_manager",
+      "email": "suryaansh2002@gmail.com",
+      "subject": "Production Software & AI/ML Engineering Engineer — Suryaansh Rathinam",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179661894245.2414.17027056426175125967@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-07T04:49:02.700665+00:00",
+      "sent_at_ist": "2026-12-07T10:19:02.700665+05:30"
     }
   },
-  "last_updated_utc": "2026-12-07T04:11:53.554161+00:00",
+  "last_updated_utc": "2026-12-07T04:49:02.700665+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -1147,6 +1173,16 @@
       "company_name": "AI Sound Lab (4M music producers)",
       "domain": "protonmail.com",
       "last_sent_utc": "2026-12-07T04:11:53.554161+00:00"
+    },
+    "early-stage-startup": {
+      "company_name": "Early-stage Startup",
+      "domain": "kaveronix.com",
+      "last_sent_utc": "2026-12-07T04:48:06.874845+00:00"
+    },
+    "suryaansh-rathinam": {
+      "company_name": "Suryaansh Rathinam",
+      "domain": "suryaanshrathinam.com",
+      "last_sent_utc": "2026-12-07T04:49:02.700665+00:00"
     }
   }
 }
