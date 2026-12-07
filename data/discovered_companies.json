@@ -1,12 +1,12 @@
 {
   "companies": [
     {
-      "id": "literal-labs",
-      "company": "Literal Labs",
+      "id": "early-stage-startup",
+      "company": "Early-stage Startup",
       "location": "Remote (Global / India)",
       "work_mode": "remote_global",
-      "website": "https://www.literal-labs.ai/benchmarks/whittle-9b-ternary-ll...",
-      "focus_area": "Literal Labs | Full Stack, FDE, ML Eng, ML Researcher, DevOps | Junior - Principal | REMOTE(UK / EU) Build AI that runs on the hardware people already own today. We make AI models small and fast enough to run on a phone, a laptop or a micro",
+      "website": "https://kaveronix.com",
+      "focus_area": "Early-stage Startup | Software Engineer & Data Analyst | Full-Time | REMOTE (US & US Citizen) | $100,000 - $180,000 USD We’re hiring for two roles: a strong generalist Software Engineer and a Data Analyst. For the Software Engineer role, we",
       "target_roles": [
         "AI/ML Engineer",
         "Software Engineer",
@@ -16,11 +16,11 @@
       "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
       "contacts": [
         {
-          "name": "Literal Labs Team Lead",
+          "name": "Early-stage Startup Team Lead",
           "title": "Hiring / Engineering Contact",
           "role_type": "hiring_manager",
-          "email": "leon@literal-labs.ai",
-          "source": "HN Who is Hiring (story 50716606)"
+          "email": "pauly.devy@kaveronix.com",
+          "source": "HN Who is Hiring (story 50338728)"
         }
       ]
     }

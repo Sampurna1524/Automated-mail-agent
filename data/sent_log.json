@@ -883,9 +883,35 @@
       "status": "sent",
       "sent_at_utc": "2026-12-07T03:38:12.096089+00:00",
       "sent_at_ist": "2026-12-07T09:08:12.096089+05:30"
+    },
+    "leon@literal-labs.ai": {
+      "company_id": "literal-labs",
+      "company_name": "Literal Labs",
+      "contact_name": "Literal Labs Team Lead",
+      "role_type": "hiring_manager",
+      "email": "leon@literal-labs.ai",
+      "subject": "Production AI/ML & Data Engineering Engineer — Literal Labs",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179661667863.2386.16039734105680394055@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-07T04:11:18.988876+00:00",
+      "sent_at_ist": "2026-12-07T09:41:18.988876+05:30"
+    },
+    "jamesdohn@protonmail.com": {
+      "company_id": "ai-sound-lab-4m-music-producers",
+      "company_name": "AI Sound Lab (4M music producers)",
+      "contact_name": "AI Sound Lab (4M music producers) Team Lead",
+      "role_type": "team_manager",
+      "email": "jamesdohn@protonmail.com",
+      "subject": "AI/ML & Data Engineering Engineer (Production RAG, CV & IEEE Best Paper) — AI Sound Lab (4M music producers)",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179661671325.2386.16607610821474590821@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-07T04:11:53.554161+00:00",
+      "sent_at_ist": "2026-12-07T09:41:53.554161+05:30"
     }
   },
-  "last_updated_utc": "2026-12-07T03:38:12.096089+00:00",
+  "last_updated_utc": "2026-12-07T04:11:53.554161+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -1111,6 +1137,16 @@
       "company_name": "Evenstamp ( https://evenstamp.com )",
       "domain": "evenstamp.com",
       "last_sent_utc": "2026-12-07T03:38:12.096089+00:00"
+    },
+    "literal-labs": {
+      "company_name": "Literal Labs",
+      "domain": "literal-labs.ai",
+      "last_sent_utc": "2026-12-07T04:11:18.988876+00:00"
+    },
+    "ai-sound-lab-4m-music-producers": {
+      "company_name": "AI Sound Lab (4M music producers)",
+      "domain": "protonmail.com",
+      "last_sent_utc": "2026-12-07T04:11:53.554161+00:00"
     }
   }
 }
