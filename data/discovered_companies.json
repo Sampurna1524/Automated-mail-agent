@@ -1,54 +1,6 @@
 {
   "companies": [
     {
-      "id": "taskade-https-www-taskade-com",
-      "company": "Taskade ( https://www.taskade.com )",
-      "location": "Remote (Global / India)",
-      "work_mode": "remote_global",
-      "website": "https://www.taskade.com",
-      "focus_area": "Taskade ( https://www.taskade.com ) | AI Forward Deployed Engineer, Full Stack Engineer, Front-end Engineer, Product Designer, Product Growth, Community / Social Media, Copywriter, Content Manager | San Francisco / Singapore / REMOTE | Full",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer",
-        "Data Scientist"
-      ],
-      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
-      "contacts": [
-        {
-          "name": "Taskade ( https://www.taskade.com ) Hiring Team",
-          "title": "Talent Acquisition / HR",
-          "role_type": "hr",
-          "email": "jobs@taskade.com",
-          "source": "HN Who is Hiring (story 50716606)"
-        }
-      ]
-    },
-    {
-      "id": "evenstamp-https-evenstamp-com",
-      "company": "Evenstamp ( https://evenstamp.com )",
-      "location": "Remote (Global / India)",
-      "work_mode": "remote_global",
-      "website": "https://evenstamp.com",
-      "focus_area": "Evenstamp ( https://evenstamp.com ) | [Systems / Security Engineer] | REMOTE | Full-time We build device identity and anti-fraud software for catching multi-accounting and anti-detect browsers. If you want to see what a session looks like t",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer",
-        "Data Scientist"
-      ],
-      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
-      "contacts": [
-        {
-          "name": "Evenstamp ( https://evenstamp.com ) Hiring Team",
-          "title": "Talent Acquisition / HR",
-          "role_type": "hr",
-          "email": "jobs@evenstamp.com",
-          "source": "HN Who is Hiring (story 50716606)"
-        }
-      ]
-    },
-    {
       "id": "literal-labs",
       "company": "Literal Labs",
       "location": "Remote (Global / India)",
