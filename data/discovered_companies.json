@@ -1,52 +1,6 @@
 {
   "companies": [
     {
-      "id": "savio-dsouza",
-      "company": "Savio Dsouza",
-      "location": "Mumbai India",
-      "work_mode": "onsite_mumbai",
-      "website": "https://github.com/S3DFX-CYBER",
-      "focus_area": "CVE-2026-40316 | Co-Lead @OWASP TOP 10 LLM:09 2026 | AppSec Engineer | AI Security Researcher",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer"
-      ],
-      "why_sampurna_fits": "Active engineering team on GitHub aligned with Sampurna's Python, Java, RAG, and Computer Vision stack.",
-      "contacts": [
-        {
-          "name": "Savio Dsouza",
-          "title": "Engineering / AI Team Manager",
-          "role_type": "team_manager",
-          "email": "saviodsouza8a@gmail.com",
-          "source": "GitHub org profile (S3DFX-CYBER)"
-        }
-      ]
-    },
-    {
-      "id": "salman-shaikh",
-      "company": "Salman Shaikh",
-      "location": "Mumbai, MH, India",
-      "work_mode": "onsite_mumbai",
-      "website": "https://salman3xs.netlify.app/",
-      "focus_area": "AI Engineer | RAG & Agentic AI (LangGraph) | LLM Fine-tuning | FastAPI | Python & Cloud Architect",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer"
-      ],
-      "why_sampurna_fits": "Active engineering team on GitHub aligned with Sampurna's Python, Java, RAG, and Computer Vision stack.",
-      "contacts": [
-        {
-          "name": "Salman Shaikh",
-          "title": "Hiring / Engineering Contact",
-          "role_type": "hiring_manager",
-          "email": "salman3xs@gmail.com",
-          "source": "GitHub org profile (salman3xs)"
-        }
-      ]
-    },
-    {
       "id": "pythonpune",
       "company": "PythonPune",
       "location": "Pune, India",

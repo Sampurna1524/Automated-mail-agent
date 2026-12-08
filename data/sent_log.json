@@ -961,9 +961,35 @@
       "status": "sent",
       "sent_at_utc": "2026-12-08T03:38:03.690590+00:00",
       "sent_at_ist": "2026-12-08T09:08:03.690590+05:30"
+    },
+    "saviodsouza8a@gmail.com": {
+      "company_id": "savio-dsouza",
+      "company_name": "Savio Dsouza",
+      "contact_name": "Savio Dsouza",
+      "role_type": "team_manager",
+      "email": "saviodsouza8a@gmail.com",
+      "subject": "Software & AI/ML Engineering Engineer (Production RAG, CV & IEEE Best Paper) — Savio Dsouza",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179670307513.2400.15765839103434183073@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-08T04:11:15.405831+00:00",
+      "sent_at_ist": "2026-12-08T09:41:15.405831+05:30"
+    },
+    "salman3xs@gmail.com": {
+      "company_id": "salman-shaikh",
+      "company_name": "Salman Shaikh",
+      "contact_name": "Salman Shaikh",
+      "role_type": "hiring_manager",
+      "email": "salman3xs@gmail.com",
+      "subject": "Production Software & AI/ML Engineering Engineer — Salman Shaikh",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179670310966.2400.12133827226307935538@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-08T04:11:49.940392+00:00",
+      "sent_at_ist": "2026-12-08T09:41:49.940392+05:30"
     }
   },
-  "last_updated_utc": "2026-12-08T03:38:03.690590+00:00",
+  "last_updated_utc": "2026-12-08T04:11:49.940392+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -1219,6 +1245,16 @@
       "company_name": "Yasin Shah",
       "domain": "topmate.io",
       "last_sent_utc": "2026-12-08T03:38:03.690590+00:00"
+    },
+    "savio-dsouza": {
+      "company_name": "Savio Dsouza",
+      "domain": "github.com",
+      "last_sent_utc": "2026-12-08T04:11:15.405831+00:00"
+    },
+    "salman-shaikh": {
+      "company_name": "Salman Shaikh",
+      "domain": "salman3xs.netlify.app",
+      "last_sent_utc": "2026-12-08T04:11:49.940392+00:00"
     }
   }
 }
