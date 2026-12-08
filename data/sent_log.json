@@ -935,9 +935,35 @@
       "status": "sent",
       "sent_at_utc": "2026-12-07T04:49:02.700665+00:00",
       "sent_at_ist": "2026-12-07T10:19:02.700665+05:30"
+    },
+    "contact.rdudhat@gmail.com": {
+      "company_id": "rudra-dudhat",
+      "company_name": "Rudra Dudhat",
+      "contact_name": "Rudra Dudhat",
+      "role_type": "hiring_manager",
+      "email": "contact.rdudhat@gmail.com",
+      "subject": "Production Software & AI/ML Engineering Engineer — Rudra Dudhat",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179670103508.2476.14748503276427499660@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-08T03:37:15.462586+00:00",
+      "sent_at_ist": "2026-12-08T09:07:15.462586+05:30"
+    },
+    "shahyaseen71@gmail.com": {
+      "company_id": "yasin-shah",
+      "company_name": "Yasin Shah",
+      "contact_name": "Yasin Shah",
+      "role_type": "hiring_manager",
+      "email": "shahyaseen71@gmail.com",
+      "subject": "Production AI/ML & Data Engineering Engineer — Yasin Shah",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179670108344.2476.4268201155098384685@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-08T03:38:03.690590+00:00",
+      "sent_at_ist": "2026-12-08T09:08:03.690590+05:30"
     }
   },
-  "last_updated_utc": "2026-12-07T04:49:02.700665+00:00",
+  "last_updated_utc": "2026-12-08T03:38:03.690590+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -1183,6 +1209,16 @@
       "company_name": "Suryaansh Rathinam",
       "domain": "suryaanshrathinam.com",
       "last_sent_utc": "2026-12-07T04:49:02.700665+00:00"
+    },
+    "rudra-dudhat": {
+      "company_name": "Rudra Dudhat",
+      "domain": "rudradudhat2509.github.io",
+      "last_sent_utc": "2026-12-08T03:37:15.462586+00:00"
+    },
+    "yasin-shah": {
+      "company_name": "Yasin Shah",
+      "domain": "topmate.io",
+      "last_sent_utc": "2026-12-08T03:38:03.690590+00:00"
     }
   }
 }

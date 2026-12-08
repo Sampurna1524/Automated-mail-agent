@@ -1,52 +1,6 @@
 {
   "companies": [
     {
-      "id": "rudra-dudhat",
-      "company": "Rudra Dudhat",
-      "location": "Navi Mumbai, Maharashtra, IN",
-      "work_mode": "onsite_mumbai",
-      "website": "https://rudradudhat2509.github.io",
-      "focus_area": "Building production AI systems & LLM pipelines · DSAI @ IIT Bhilai · Open to AI Engineering internships",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer"
-      ],
-      "why_sampurna_fits": "Active engineering team on GitHub aligned with Sampurna's Python, Java, RAG, and Computer Vision stack.",
-      "contacts": [
-        {
-          "name": "Rudra Dudhat",
-          "title": "Hiring / Engineering Contact",
-          "role_type": "hiring_manager",
-          "email": "contact.rdudhat@gmail.com",
-          "source": "GitHub org profile (RudraDudhat2509)"
-        }
-      ]
-    },
-    {
-      "id": "yasin-shah",
-      "company": "Yasin Shah",
-      "location": "Mumbai, India",
-      "work_mode": "onsite_mumbai",
-      "website": "https://topmate.io/iamyasinshah",
-      "focus_area": "Sr. Data Scientist (GenAi/ML) | AI & Fintech Specialist | Agentic AI | Building scalable ML systems | Applied AI & LLM  | Turning data into scalable ML pipeline",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer"
-      ],
-      "why_sampurna_fits": "Active engineering team on GitHub aligned with Sampurna's Python, Java, RAG, and Computer Vision stack.",
-      "contacts": [
-        {
-          "name": "Yasin Shah",
-          "title": "Hiring / Engineering Contact",
-          "role_type": "hiring_manager",
-          "email": "shahyaseen71@gmail.com",
-          "source": "GitHub org profile (Yasin-Shah)"
-        }
-      ]
-    },
-    {
       "id": "savio-dsouza",
       "company": "Savio Dsouza",
       "location": "Mumbai India",
