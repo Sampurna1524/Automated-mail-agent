@@ -987,9 +987,35 @@
       "status": "sent",
       "sent_at_utc": "2026-12-08T04:11:49.940392+00:00",
       "sent_at_ist": "2026-12-08T09:41:49.940392+05:30"
+    },
+    "punepython@gmail.com": {
+      "company_id": "pythonpune",
+      "company_name": "PythonPune",
+      "contact_name": "PythonPune",
+      "role_type": "hiring_manager",
+      "email": "punepython@gmail.com",
+      "subject": "Production Software & AI/ML Engineering Engineer — PythonPune",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179670523511.2204.3944278811465968516@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-08T04:47:15.379052+00:00",
+      "sent_at_ist": "2026-12-08T10:17:15.379052+05:30"
+    },
+    "robotics.forum@vit.edu": {
+      "company_id": "the-robotics-forum-vit-pune",
+      "company_name": "The Robotics Forum, VIT Pune",
+      "contact_name": "The Robotics Forum, VIT Pune",
+      "role_type": "hiring_manager",
+      "email": "robotics.forum@vit.edu",
+      "subject": "Production Computer Vision & Applied AI Engineer — The Robotics Forum, VIT Pune",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179670529417.2204.14064123122156362722@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-08T04:48:14.414283+00:00",
+      "sent_at_ist": "2026-12-08T10:18:14.414283+05:30"
     }
   },
-  "last_updated_utc": "2026-12-08T04:11:49.940392+00:00",
+  "last_updated_utc": "2026-12-08T04:48:14.414283+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -1255,6 +1281,16 @@
       "company_name": "Salman Shaikh",
       "domain": "salman3xs.netlify.app",
       "last_sent_utc": "2026-12-08T04:11:49.940392+00:00"
+    },
+    "pythonpune": {
+      "company_name": "PythonPune",
+      "domain": "pythonpune.in",
+      "last_sent_utc": "2026-12-08T04:47:15.379052+00:00"
+    },
+    "the-robotics-forum-vit-pune": {
+      "company_name": "The Robotics Forum, VIT Pune",
+      "domain": "vitpunerobotics.com",
+      "last_sent_utc": "2026-12-08T04:48:14.414283+00:00"
     }
   }
 }

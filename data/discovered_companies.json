@@ -1,52 +1,6 @@
 {
   "companies": [
     {
-      "id": "pythonpune",
-      "company": "PythonPune",
-      "location": "Pune, India",
-      "work_mode": "onsite_pune",
-      "website": "https://pythonpune.in",
-      "focus_area": "PythonPune User Group",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer"
-      ],
-      "why_sampurna_fits": "Active engineering team on GitHub aligned with Sampurna's Python, Java, RAG, and Computer Vision stack.",
-      "contacts": [
-        {
-          "name": "PythonPune",
-          "title": "Hiring / Engineering Contact",
-          "role_type": "hiring_manager",
-          "email": "punepython@gmail.com",
-          "source": "GitHub org profile (pythonpune)"
-        }
-      ]
-    },
-    {
-      "id": "the-robotics-forum-vit-pune",
-      "company": "The Robotics Forum, VIT Pune",
-      "location": "Pune, India",
-      "work_mode": "onsite_pune",
-      "website": "www.vitpunerobotics.com",
-      "focus_area": "A team of highly dedicated students with an aim to spread awareness of Robotics",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer"
-      ],
-      "why_sampurna_fits": "Active engineering team on GitHub aligned with Sampurna's Python, Java, RAG, and Computer Vision stack.",
-      "contacts": [
-        {
-          "name": "The Robotics Forum, VIT Pune",
-          "title": "Hiring / Engineering Contact",
-          "role_type": "hiring_manager",
-          "email": "robotics.forum@vit.edu",
-          "source": "GitHub org profile (The-Robotics-Forum)"
-        }
-      ]
-    },
-    {
       "id": "open-source-software-club-army-institute-of-technology-pune",
       "company": "Open Source Software Club (Army Institute of Technology, Pune)",
       "location": "Pune",
