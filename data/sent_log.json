@@ -1065,9 +1065,35 @@
       "status": "sent",
       "sent_at_utc": "2026-12-09T04:12:01.514858+00:00",
       "sent_at_ist": "2026-12-09T09:42:01.514858+05:30"
+    },
+    "jyotiraditya20122004@gmail.com": {
+      "company_id": "jyotiraditya-khatua",
+      "company_name": "Jyotiraditya Khatua",
+      "contact_name": "Jyotiraditya Khatua",
+      "role_type": "hiring_manager",
+      "email": "jyotiraditya20122004@gmail.com",
+      "subject": "Production AI/ML & Data Engineering Engineer — Jyotiraditya Khatua",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179679163621.2203.10846005744027284381@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-09T04:47:16.697218+00:00",
+      "sent_at_ist": "2026-12-09T10:17:16.697218+05:30"
+    },
+    "ai.bittukrs@gmail.com": {
+      "company_id": "bittu-kumar-singh",
+      "company_name": "Bittu kumar Singh",
+      "contact_name": "Bittu kumar Singh",
+      "role_type": "hiring_manager",
+      "email": "ai.bittukrs@gmail.com",
+      "subject": "Production Software & AI/ML Engineering Engineer — Bittu kumar Singh",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179679168205.2203.1470444148530115879@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-09T04:48:02.392886+00:00",
+      "sent_at_ist": "2026-12-09T10:18:02.392886+05:30"
     }
   },
-  "last_updated_utc": "2026-12-09T04:12:01.514858+00:00",
+  "last_updated_utc": "2026-12-09T04:48:02.392886+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -1363,6 +1389,16 @@
       "company_name": "PythOn",
       "domain": "blog-on-binaural-isochronic-beats.vercel.app",
       "last_sent_utc": "2026-12-09T04:12:01.514858+00:00"
+    },
+    "jyotiraditya-khatua": {
+      "company_name": "Jyotiraditya Khatua",
+      "domain": "my-portfolio-liart-sigma-bhagdhblen.vercel.app",
+      "last_sent_utc": "2026-12-09T04:47:16.697218+00:00"
+    },
+    "bittu-kumar-singh": {
+      "company_name": "Bittu kumar Singh",
+      "domain": "datascienceportfol.io",
+      "last_sent_utc": "2026-12-09T04:48:02.392886+00:00"
     }
   }
 }
