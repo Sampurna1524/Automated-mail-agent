@@ -1013,9 +1013,35 @@
       "status": "sent",
       "sent_at_utc": "2026-12-08T04:48:14.414283+00:00",
       "sent_at_ist": "2026-12-08T10:18:14.414283+05:30"
+    },
+    "ossclub@aitpune.edu.in": {
+      "company_id": "open-source-software-club-army-institute-of-technology-pune",
+      "company_name": "Open Source Software Club (Army Institute of Technology, Pune)",
+      "contact_name": "Open Source Software Club (Army Institute of Technology, Pune)",
+      "role_type": "hiring_manager",
+      "email": "ossclub@aitpune.edu.in",
+      "subject": "Production Software & AI/ML Engineering Engineer — Open Source Software Club (Army Institute of Technology, Pune)",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179678743884.2686.13215163235633818134@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-09T03:37:19.176197+00:00",
+      "sent_at_ist": "2026-12-09T09:07:19.176197+05:30"
+    },
+    "aiadventures.pune@gmail.com": {
+      "company_id": "aiadventures",
+      "company_name": "aiadventures",
+      "contact_name": "aiadventures",
+      "role_type": "hiring_manager",
+      "email": "aiadventures.pune@gmail.com",
+      "subject": "Production Computer Vision & Applied AI Engineer — aiadventures",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179678749175.2686.14150731716782364390@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-09T03:38:11.987059+00:00",
+      "sent_at_ist": "2026-12-09T09:08:11.987059+05:30"
     }
   },
-  "last_updated_utc": "2026-12-08T04:48:14.414283+00:00",
+  "last_updated_utc": "2026-12-09T03:38:11.987059+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -1291,6 +1317,16 @@
       "company_name": "The Robotics Forum, VIT Pune",
       "domain": "vitpunerobotics.com",
       "last_sent_utc": "2026-12-08T04:48:14.414283+00:00"
+    },
+    "open-source-software-club-army-institute-of-technology-pune": {
+      "company_name": "Open Source Software Club (Army Institute of Technology, Pune)",
+      "domain": "aitoss.club",
+      "last_sent_utc": "2026-12-09T03:37:19.176197+00:00"
+    },
+    "aiadventures": {
+      "company_name": "aiadventures",
+      "domain": "aiadventures.in",
+      "last_sent_utc": "2026-12-09T03:38:11.987059+00:00"
     }
   }
 }

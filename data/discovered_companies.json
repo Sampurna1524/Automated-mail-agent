@@ -1,52 +1,6 @@
 {
   "companies": [
     {
-      "id": "open-source-software-club-army-institute-of-technology-pune",
-      "company": "Open Source Software Club (Army Institute of Technology, Pune)",
-      "location": "Pune",
-      "work_mode": "onsite_pune",
-      "website": "https://www.aitoss.club",
-      "focus_area": "This organisation is made for promoting open source contribution and providing platform for students of AIT to learn.",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer"
-      ],
-      "why_sampurna_fits": "Active engineering team on GitHub aligned with Sampurna's Python, Java, RAG, and Computer Vision stack.",
-      "contacts": [
-        {
-          "name": "Open Source Software Club (Army Institute of Technology, Pune)",
-          "title": "Hiring / Engineering Contact",
-          "role_type": "hiring_manager",
-          "email": "ossclub@aitpune.edu.in",
-          "source": "GitHub org profile (aitoss)"
-        }
-      ]
-    },
-    {
-      "id": "aiadventures",
-      "company": "aiadventures",
-      "location": "Pune, India",
-      "work_mode": "onsite_pune",
-      "website": "www.aiadventures.in",
-      "focus_area": "Machine Learning Training Pune. Hands-on & Code-first approach of teaching. Learn Python, Data Science, Machine Learning, Deep Learning and Computer vision.",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer"
-      ],
-      "why_sampurna_fits": "Active engineering team on GitHub aligned with Sampurna's Python, Java, RAG, and Computer Vision stack.",
-      "contacts": [
-        {
-          "name": "aiadventures",
-          "title": "Hiring / Engineering Contact",
-          "role_type": "hiring_manager",
-          "email": "aiadventures.pune@gmail.com",
-          "source": "GitHub org profile (Ai-Adventures)"
-        }
-      ]
-    },
-    {
       "id": "aishwarya-mittal",
       "company": "Aishwarya Mittal",
       "location": "Noida, Uttar Pradesh",
