@@ -1,52 +1,6 @@
 {
   "companies": [
     {
-      "id": "aishwarya-mittal",
-      "company": "Aishwarya Mittal",
-      "location": "Noida, Uttar Pradesh",
-      "work_mode": "onsite_noida",
-      "website": "aishmittal.github.io",
-      "focus_area": "Software Engineer @Google | IITR'18 | AI, ML, DS, Full Stack Development",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer"
-      ],
-      "why_sampurna_fits": "Active engineering team on GitHub aligned with Sampurna's Python, Java, RAG, and Computer Vision stack.",
-      "contacts": [
-        {
-          "name": "Aishwarya Mittal",
-          "title": "Hiring / Engineering Contact",
-          "role_type": "hiring_manager",
-          "email": "aishwaryamittal2011@gmail.com",
-          "source": "GitHub org profile (aishmittal)"
-        }
-      ]
-    },
-    {
-      "id": "python",
-      "company": "PythOn",
-      "location": "Delhi-Noida , India",
-      "work_mode": "onsite_noida",
-      "website": "https://blog-on-binaural-isochronic-beats.vercel.app/",
-      "focus_area": "🎧 ML Engineer | 🧪 Audio AI + Generative Models | 🚀 Building Real-World Tools with Python, TypeScript & Deep Learning",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer"
-      ],
-      "why_sampurna_fits": "Active engineering team on GitHub aligned with Sampurna's Python, Java, RAG, and Computer Vision stack.",
-      "contacts": [
-        {
-          "name": "PythOn",
-          "title": "Hiring / Engineering Contact",
-          "role_type": "hiring_manager",
-          "email": "pallavs2020@gmail.com",
-          "source": "GitHub org profile (pallav110)"
-        }
-      ]
-    },
-    {
       "id": "jyotiraditya-khatua",
       "company": "Jyotiraditya Khatua",
       "location": "Noida sec 62",

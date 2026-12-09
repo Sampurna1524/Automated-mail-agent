@@ -1039,9 +1039,35 @@
       "status": "sent",
       "sent_at_utc": "2026-12-09T03:38:11.987059+00:00",
       "sent_at_ist": "2026-12-09T09:08:11.987059+05:30"
+    },
+    "aishwaryamittal2011@gmail.com": {
+      "company_id": "aishwarya-mittal",
+      "company_name": "Aishwarya Mittal",
+      "contact_name": "Aishwarya Mittal",
+      "role_type": "hiring_manager",
+      "email": "aishwaryamittal2011@gmail.com",
+      "subject": "Production Software & AI/ML Engineering Engineer — Aishwarya Mittal",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179678947632.2390.12812647698734444125@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-09T04:11:16.693488+00:00",
+      "sent_at_ist": "2026-12-09T09:41:16.693488+05:30"
+    },
+    "pallavs2020@gmail.com": {
+      "company_id": "python",
+      "company_name": "PythOn",
+      "contact_name": "PythOn",
+      "role_type": "hiring_manager",
+      "email": "pallavs2020@gmail.com",
+      "subject": "Production Software & AI/ML Engineering Engineer — PythOn",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179678952124.2390.17499074920362514969@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-09T04:12:01.514858+00:00",
+      "sent_at_ist": "2026-12-09T09:42:01.514858+05:30"
     }
   },
-  "last_updated_utc": "2026-12-09T03:38:11.987059+00:00",
+  "last_updated_utc": "2026-12-09T04:12:01.514858+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -1327,6 +1353,16 @@
       "company_name": "aiadventures",
       "domain": "aiadventures.in",
       "last_sent_utc": "2026-12-09T03:38:11.987059+00:00"
+    },
+    "aishwarya-mittal": {
+      "company_name": "Aishwarya Mittal",
+      "domain": "aishmittal.github.io",
+      "last_sent_utc": "2026-12-09T04:11:16.693488+00:00"
+    },
+    "python": {
+      "company_name": "PythOn",
+      "domain": "blog-on-binaural-isochronic-beats.vercel.app",
+      "last_sent_utc": "2026-12-09T04:12:01.514858+00:00"
     }
   }
 }
