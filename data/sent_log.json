@@ -1117,9 +1117,35 @@
       "status": "sent",
       "sent_at_utc": "2026-12-10T03:38:37.020112+00:00",
       "sent_at_ist": "2026-12-10T09:08:37.020112+05:30"
+    },
+    "info@serendy.ai": {
+      "company_id": "serendy",
+      "company_name": "Serendy",
+      "contact_name": "Serendy Team Lead",
+      "role_type": "hiring_manager",
+      "email": "info@serendy.ai",
+      "subject": "Production AI/ML & Data Engineering Engineer — Serendy",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179687587724.2405.6035394317954952930@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-10T04:11:17.511932+00:00",
+      "sent_at_ist": "2026-12-10T09:41:17.511932+05:30"
+    },
+    "recruitment@maspartner.com": {
+      "company_id": "mercurius-advisory-services-maspartner",
+      "company_name": "Mercurius Advisory Services (Maspartner)",
+      "contact_name": "Mercurius Advisory Services (Maspartner) Hiring Team",
+      "role_type": "hr",
+      "email": "recruitment@maspartner.com",
+      "subject": "Application for AI/ML & Data Engineering Engineer — Sampurna Roy (Mercurius Advisory Services (Maspartner))",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179687592065.2405.17185307917659823779@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-10T04:12:00.922447+00:00",
+      "sent_at_ist": "2026-12-10T09:42:00.922447+05:30"
     }
   },
-  "last_updated_utc": "2026-12-10T03:38:37.020112+00:00",
+  "last_updated_utc": "2026-12-10T04:12:00.922447+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -1435,6 +1461,16 @@
       "company_name": "TalentGro Global",
       "domain": "talentg.io",
       "last_sent_utc": "2026-12-10T03:38:37.020112+00:00"
+    },
+    "serendy": {
+      "company_name": "Serendy",
+      "domain": "serendy.ai",
+      "last_sent_utc": "2026-12-10T04:11:17.511932+00:00"
+    },
+    "mercurius-advisory-services-maspartner": {
+      "company_name": "Mercurius Advisory Services (Maspartner)",
+      "domain": "maspartner.com",
+      "last_sent_utc": "2026-12-10T04:12:00.922447+00:00"
     }
   }
 }

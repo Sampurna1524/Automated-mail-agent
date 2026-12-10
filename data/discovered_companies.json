@@ -1,54 +1,6 @@
 {
   "companies": [
     {
-      "id": "serendy",
-      "company": "Serendy",
-      "location": "Remote (Global / India)",
-      "work_mode": "remote_global",
-      "website": "https://serendy.ai",
-      "focus_area": "Serendy | Two roles: Senior Mobile Engineer (React Native/Expo) + Senior Backend Engineer (Supabase/Postgres, partner product feeds) | REMOTE | Part-time freelance from Jan 2027, more permanent from July 2027 with stock options New consumer",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer",
-        "Data Scientist"
-      ],
-      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
-      "contacts": [
-        {
-          "name": "Serendy Team Lead",
-          "title": "Hiring Manager / Leadership",
-          "role_type": "hiring_manager",
-          "email": "info@serendy.ai",
-          "source": "HN Who is Hiring (story 50716606)"
-        }
-      ]
-    },
-    {
-      "id": "mercurius-advisory-services-maspartner",
-      "company": "Mercurius Advisory Services (Maspartner)",
-      "location": "Remote (Global / India)",
-      "work_mode": "remote_global",
-      "website": "https://maspartner.com/en-us/careers/",
-      "focus_area": "Mercurius Advisory Services (Maspartner) | Accounting Executive, Sr. Accounting Executive, Asst. Manager (Accounting), Content Writer, Graphic Designer | New Delhi, India | ONSITE | Full-time We're an outsourced accounting and tax firm serv",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer",
-        "Data Scientist"
-      ],
-      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
-      "contacts": [
-        {
-          "name": "Mercurius Advisory Services (Maspartner) Hiring Team",
-          "title": "Talent Acquisition / HR",
-          "role_type": "hr",
-          "email": "recruitment@maspartner.com",
-          "source": "HN Who is Hiring (story 50716606)"
-        }
-      ]
-    },
-    {
       "id": "n26-se",
       "company": "N26 SE",
       "location": "Remote (Global / India)",
