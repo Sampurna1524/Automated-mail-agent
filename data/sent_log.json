@@ -1091,9 +1091,35 @@
       "status": "sent",
       "sent_at_utc": "2026-12-09T04:48:02.392886+00:00",
       "sent_at_ist": "2026-12-09T10:18:02.392886+05:30"
+    },
+    "alexrotar97@icloud.com": {
+      "company_id": "seeking-work",
+      "company_name": "SEEKING WORK",
+      "contact_name": "SEEKING WORK Team Lead",
+      "role_type": "hiring_manager",
+      "email": "alexrotar97@icloud.com",
+      "subject": "Production AI/ML & Data Engineering Engineer — SEEKING WORK",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179687383749.2209.16497792418549366954@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-10T03:37:17.808648+00:00",
+      "sent_at_ist": "2026-12-10T09:07:17.808648+05:30"
+    },
+    "contact@talentgroglobal.com": {
+      "company_id": "talentgro-global",
+      "company_name": "TalentGro Global",
+      "contact_name": "TalentGro Global Hiring Team",
+      "role_type": "hr",
+      "email": "contact@talentgroglobal.com",
+      "subject": "Application for AI/ML & Data Engineering Engineer — Sampurna Roy (TalentGro Global)",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179687391671.2209.3811102386917977770@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-10T03:38:37.020112+00:00",
+      "sent_at_ist": "2026-12-10T09:08:37.020112+05:30"
     }
   },
-  "last_updated_utc": "2026-12-09T04:48:02.392886+00:00",
+  "last_updated_utc": "2026-12-10T03:38:37.020112+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -1399,6 +1425,16 @@
       "company_name": "Bittu kumar Singh",
       "domain": "datascienceportfol.io",
       "last_sent_utc": "2026-12-09T04:48:02.392886+00:00"
+    },
+    "seeking-work": {
+      "company_name": "SEEKING WORK",
+      "domain": "naturespen.com",
+      "last_sent_utc": "2026-12-10T03:37:17.808648+00:00"
+    },
+    "talentgro-global": {
+      "company_name": "TalentGro Global",
+      "domain": "talentg.io",
+      "last_sent_utc": "2026-12-10T03:38:37.020112+00:00"
     }
   }
 }
