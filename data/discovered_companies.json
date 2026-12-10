@@ -1,54 +1,6 @@
 {
   "companies": [
     {
-      "id": "n26-se",
-      "company": "N26 SE",
-      "location": "Remote (Global / India)",
-      "work_mode": "remote_global",
-      "website": "https://www.n26.com",
-      "focus_area": "N26 SE | Sr. and Mid SRE | Berlin, Barcelona| https://www.n26.com | Full-time N26 has reimagined banking for today’s digital world. Technology and design empower everything we do and it’s how we are building the global banking platform the ",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer",
-        "Data Scientist"
-      ],
-      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
-      "contacts": [
-        {
-          "name": "N26 SE Team Lead",
-          "title": "Hiring / Engineering Contact",
-          "role_type": "hiring_manager",
-          "email": "dmitrii.sergeev@n26.com",
-          "source": "HN Who is Hiring (story 50716606)"
-        }
-      ]
-    },
-    {
-      "id": "memorang",
-      "company": "Memorang",
-      "location": "Remote (Global / India)",
-      "work_mode": "remote_global",
-      "website": "https://memorang.com",
-      "focus_area": "Memorang | Staff Engineer + Design Engineer + Sales Engineer / FDE / Solutions Architect | Full-Time | Los Angeles Only Memorang is an “AI stack for education” that helps organizations build, launch, and monetize AI-powered learning and ass",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer",
-        "Data Scientist"
-      ],
-      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
-      "contacts": [
-        {
-          "name": "Memorang Hiring Team",
-          "title": "Talent Acquisition / HR",
-          "role_type": "hr",
-          "email": "careers@memorang.com",
-          "source": "HN Who is Hiring (story 50716606)"
-        }
-      ]
-    },
-    {
       "id": "zyaku-llc",
       "company": "ZYAKU LLC",
       "location": "Remote (Global / India)",
