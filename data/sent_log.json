@@ -1169,9 +1169,35 @@
       "status": "sent",
       "sent_at_utc": "2026-12-10T04:48:08.175255+00:00",
       "sent_at_ist": "2026-12-10T10:18:08.175255+05:30"
+    },
+    "careers.armenia@zyaku.com": {
+      "company_id": "zyaku-llc",
+      "company_name": "ZYAKU LLC",
+      "contact_name": "ZYAKU LLC Hiring Team",
+      "role_type": "hr",
+      "email": "careers.armenia@zyaku.com",
+      "subject": "Application for AI/ML & Data Engineering Engineer — Sampurna Roy (ZYAKU LLC)",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179696023727.2410.13994663688431519097@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-11T03:37:17.641774+00:00",
+      "sent_at_ist": "2026-12-11T09:07:17.641774+05:30"
+    },
+    "recruiting@albert.com": {
+      "company_id": "albert",
+      "company_name": "ALBERT",
+      "contact_name": "ALBERT Hiring Team",
+      "role_type": "hr",
+      "email": "recruiting@albert.com",
+      "subject": "Application for AI/ML & Data Engineering Engineer — Sampurna Roy (ALBERT)",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179696028470.2410.687329121929765337@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-11T03:38:05.069855+00:00",
+      "sent_at_ist": "2026-12-11T09:08:05.069855+05:30"
     }
   },
-  "last_updated_utc": "2026-12-10T04:48:08.175255+00:00",
+  "last_updated_utc": "2026-12-11T03:38:05.069855+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -1507,6 +1533,16 @@
       "company_name": "Memorang",
       "domain": "memorang.com",
       "last_sent_utc": "2026-12-10T04:48:08.175255+00:00"
+    },
+    "zyaku-llc": {
+      "company_name": "ZYAKU LLC",
+      "domain": "zyaku.com",
+      "last_sent_utc": "2026-12-11T03:37:17.641774+00:00"
+    },
+    "albert": {
+      "company_name": "ALBERT",
+      "domain": "albert.com",
+      "last_sent_utc": "2026-12-11T03:38:05.069855+00:00"
     }
   }
 }

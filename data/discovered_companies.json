@@ -1,12 +1,12 @@
 {
   "companies": [
     {
-      "id": "zyaku-llc",
-      "company": "ZYAKU LLC",
+      "id": "stealth-ai-agents-startup-brazil",
+      "company": "Stealth AI agents startup (Brazil)",
       "location": "Remote (Global / India)",
       "work_mode": "remote_global",
-      "website": "https://zyaku.com/armenia/careers",
-      "focus_area": "ZYAKU LLC | Yerevan, Armenia | ONSITE | Full-time | https://zyaku.com/armenia/careers ZYAKU LLC is the Armenian company that does the software engineering and R&D for Zyaku, a publishing and messaging platform built to keep working when the",
+      "website": "https://muse.ai/s/concurso-agentes-de-ia-pagina-publica-xjh6...",
+      "focus_area": "Stealth AI agents startup (Brazil) | Technical Co-Founder | REMOTE | Equity + R$ 30,000 (~US$ 5,280) contest prize | https://muse.ai/s/concurso-agentes-de-ia-pagina-publica-xjh6... We're building a team of AI agents for creators and compani",
       "target_roles": [
         "AI/ML Engineer",
         "Software Engineer",
@@ -16,10 +16,82 @@
       "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
       "contacts": [
         {
-          "name": "ZYAKU LLC Hiring Team",
-          "title": "Talent Acquisition / HR",
-          "role_type": "hr",
-          "email": "careers.armenia@zyaku.com",
+          "name": "Stealth AI agents startup (Brazil) Team Lead",
+          "title": "Hiring Manager / Leadership",
+          "role_type": "hiring_manager",
+          "email": "63dcx783@mail.grokbot.com",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    },
+    {
+      "id": "alternative-funding-group-afg",
+      "company": "Alternative Funding Group (AFG)",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://altfunding.com",
+      "focus_area": "Alternative Funding Group (AFG) | Applied AI Engineer | Fort Lauderdale, FL (hybrid or onsite preferred) | REMOTE considered for exceptional candidates with 4+ hours of US Eastern overlap | Full-time | $120k-$160k base (US) plus milestone b",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "Alternative Funding Group (AFG) Team Lead",
+          "title": "Hiring / Engineering Contact",
+          "role_type": "hiring_manager",
+          "email": "roman@altfunding.com",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    },
+    {
+      "id": "hi-i-read-your-post-about-ai-sound-lab-4m-music-producers",
+      "company": "Hi, I read your post about AI Sound Lab (4M music producers)",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://aibrainl.ink/portfolio?s=hn",
+      "focus_area": "Hi, I read your post about AI Sound Lab (4M music producers) | Full Stack Product Engineering Lead (TS, Next.js, Cloudflare, Postgres) | REMOTE | Full-time (Contractor) | USD 3,000/month. I run AIBrainLink, a small software company in Bucha",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "Hi, I read your post about AI Sound Lab (4M music producers) Team Lead",
+          "title": "Engineering / AI Team Manager",
+          "role_type": "team_manager",
+          "email": "aibrainlink@gmail.com",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    },
+    {
+      "id": "drive",
+      "company": "Drive",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://drive.google.com/file/d/1CKnidwjlFh4vX_E5hBmDwMCt3Wc...",
+      "focus_area": "Location: New Delhi, India Remote: Yes (US/UK/EU overlap) Willing to relocate: Yes Technologies: React Native (Expo, New Architecture), TypeScript, Swift/Kotlin native modules, TanStack Query, Zustand, GraphQL, offline-first (SQLite/Drizzle",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "Drive Team Lead",
+          "title": "Hiring / Engineering Contact",
+          "role_type": "hiring_manager",
+          "email": "ranabhuvi98@gmail.com",
           "source": "HN Who is Hiring (story 50716606)"
         }
       ]
