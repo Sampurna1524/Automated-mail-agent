@@ -1221,9 +1221,35 @@
       "status": "sent",
       "sent_at_utc": "2026-12-11T04:11:55.229568+00:00",
       "sent_at_ist": "2026-12-11T09:41:55.229568+05:30"
+    },
+    "aibrainlink@gmail.com": {
+      "company_id": "hi-i-read-your-post-about-ai-sound-lab-4m-music-producers",
+      "company_name": "Hi, I read your post about AI Sound Lab (4M music producers)",
+      "contact_name": "Hi, I read your post about AI Sound Lab (4M music producers) Team Lead",
+      "role_type": "team_manager",
+      "email": "aibrainlink@gmail.com",
+      "subject": "AI/ML & Data Engineering Engineer (Production RAG, CV & IEEE Best Paper) — Hi, I read your post about AI Sound Lab (4M music producers)",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179696443972.2205.15600923391818873664@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-11T04:47:19.995982+00:00",
+      "sent_at_ist": "2026-12-11T10:17:19.995982+05:30"
+    },
+    "ranabhuvi98@gmail.com": {
+      "company_id": "drive",
+      "company_name": "Drive",
+      "contact_name": "Drive Team Lead",
+      "role_type": "hiring_manager",
+      "email": "ranabhuvi98@gmail.com",
+      "subject": "Production AI/ML & Data Engineering Engineer — Drive",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179696447616.2205.18262437352992835015@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-11T04:47:56.436568+00:00",
+      "sent_at_ist": "2026-12-11T10:17:56.436568+05:30"
     }
   },
-  "last_updated_utc": "2026-12-11T04:11:55.229568+00:00",
+  "last_updated_utc": "2026-12-11T04:47:56.436568+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -1579,6 +1605,16 @@
       "company_name": "Alternative Funding Group (AFG)",
       "domain": "altfunding.com",
       "last_sent_utc": "2026-12-11T04:11:55.229568+00:00"
+    },
+    "hi-i-read-your-post-about-ai-sound-lab-4m-music-producers": {
+      "company_name": "Hi, I read your post about AI Sound Lab (4M music producers)",
+      "domain": "aibrainl.ink",
+      "last_sent_utc": "2026-12-11T04:47:19.995982+00:00"
+    },
+    "drive": {
+      "company_name": "Drive",
+      "domain": "drive.google.com",
+      "last_sent_utc": "2026-12-11T04:47:56.436568+00:00"
     }
   }
 }
