@@ -1,54 +1,6 @@
 {
   "companies": [
     {
-      "id": "stealth-ai-agents-startup-brazil",
-      "company": "Stealth AI agents startup (Brazil)",
-      "location": "Remote (Global / India)",
-      "work_mode": "remote_global",
-      "website": "https://muse.ai/s/concurso-agentes-de-ia-pagina-publica-xjh6...",
-      "focus_area": "Stealth AI agents startup (Brazil) | Technical Co-Founder | REMOTE | Equity + R$ 30,000 (~US$ 5,280) contest prize | https://muse.ai/s/concurso-agentes-de-ia-pagina-publica-xjh6... We're building a team of AI agents for creators and compani",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer",
-        "Data Scientist"
-      ],
-      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
-      "contacts": [
-        {
-          "name": "Stealth AI agents startup (Brazil) Team Lead",
-          "title": "Hiring Manager / Leadership",
-          "role_type": "hiring_manager",
-          "email": "63dcx783@mail.grokbot.com",
-          "source": "HN Who is Hiring (story 50716606)"
-        }
-      ]
-    },
-    {
-      "id": "alternative-funding-group-afg",
-      "company": "Alternative Funding Group (AFG)",
-      "location": "Remote (Global / India)",
-      "work_mode": "remote_global",
-      "website": "https://altfunding.com",
-      "focus_area": "Alternative Funding Group (AFG) | Applied AI Engineer | Fort Lauderdale, FL (hybrid or onsite preferred) | REMOTE considered for exceptional candidates with 4+ hours of US Eastern overlap | Full-time | $120k-$160k base (US) plus milestone b",
-      "target_roles": [
-        "AI/ML Engineer",
-        "Software Engineer",
-        "Python Engineer",
-        "Data Scientist"
-      ],
-      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
-      "contacts": [
-        {
-          "name": "Alternative Funding Group (AFG) Team Lead",
-          "title": "Hiring / Engineering Contact",
-          "role_type": "hiring_manager",
-          "email": "roman@altfunding.com",
-          "source": "HN Who is Hiring (story 50716606)"
-        }
-      ]
-    },
-    {
       "id": "hi-i-read-your-post-about-ai-sound-lab-4m-music-producers",
       "company": "Hi, I read your post about AI Sound Lab (4M music producers)",
       "location": "Remote (Global / India)",

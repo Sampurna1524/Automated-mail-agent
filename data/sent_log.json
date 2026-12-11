@@ -1195,9 +1195,35 @@
       "status": "sent",
       "sent_at_utc": "2026-12-11T03:38:05.069855+00:00",
       "sent_at_ist": "2026-12-11T09:08:05.069855+05:30"
+    },
+    "63dcx783@mail.grokbot.com": {
+      "company_id": "stealth-ai-agents-startup-brazil",
+      "company_name": "Stealth AI agents startup (Brazil)",
+      "contact_name": "Stealth AI agents startup (Brazil) Team Lead",
+      "role_type": "hiring_manager",
+      "email": "63dcx783@mail.grokbot.com",
+      "subject": "Production AI/ML & Data Engineering Engineer — Stealth AI agents startup (Brazil)",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179696227578.2510.8791129724798849627@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-11T04:11:16.054487+00:00",
+      "sent_at_ist": "2026-12-11T09:41:16.054487+05:30"
+    },
+    "roman@altfunding.com": {
+      "company_id": "alternative-funding-group-afg",
+      "company_name": "Alternative Funding Group (AFG)",
+      "contact_name": "Alternative Funding Group (AFG) Team Lead",
+      "role_type": "hiring_manager",
+      "email": "roman@altfunding.com",
+      "subject": "Production AI/ML & Data Engineering Engineer — Alternative Funding Group (AFG)",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179696231495.2510.9803599429153971261@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-11T04:11:55.229568+00:00",
+      "sent_at_ist": "2026-12-11T09:41:55.229568+05:30"
     }
   },
-  "last_updated_utc": "2026-12-11T03:38:05.069855+00:00",
+  "last_updated_utc": "2026-12-11T04:11:55.229568+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -1543,6 +1569,16 @@
       "company_name": "ALBERT",
       "domain": "albert.com",
       "last_sent_utc": "2026-12-11T03:38:05.069855+00:00"
+    },
+    "stealth-ai-agents-startup-brazil": {
+      "company_name": "Stealth AI agents startup (Brazil)",
+      "domain": "muse.ai",
+      "last_sent_utc": "2026-12-11T04:11:16.054487+00:00"
+    },
+    "alternative-funding-group-afg": {
+      "company_name": "Alternative Funding Group (AFG)",
+      "domain": "altfunding.com",
+      "last_sent_utc": "2026-12-11T04:11:55.229568+00:00"
     }
   }
 }
