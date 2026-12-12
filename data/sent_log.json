@@ -1247,9 +1247,35 @@
       "status": "sent",
       "sent_at_utc": "2026-12-11T04:47:56.436568+00:00",
       "sent_at_ist": "2026-12-11T10:17:56.436568+05:30"
+    },
+    "recruiting@stradem.com": {
+      "company_id": "stradem",
+      "company_name": "Stradem",
+      "contact_name": "Stradem Hiring Team",
+      "role_type": "hr",
+      "email": "recruiting@stradem.com",
+      "subject": "Application for AI/ML & Data Engineering Engineer — Sampurna Roy (Stradem)",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179704663900.2216.3670183054084058363@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-12T03:37:19.409414+00:00",
+      "sent_at_ist": "2026-12-12T09:07:19.409414+05:30"
+    },
+    "max@kaida.dev": {
+      "company_id": "kaida",
+      "company_name": "Kaida",
+      "contact_name": "Kaida Team Lead",
+      "role_type": "team_manager",
+      "email": "max@kaida.dev",
+      "subject": "AI/ML & Data Engineering Engineer (Production RAG, CV & IEEE Best Paper) — Kaida",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179704668962.2216.8723797180571869543@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-12T03:38:10.024917+00:00",
+      "sent_at_ist": "2026-12-12T09:08:10.024917+05:30"
     }
   },
-  "last_updated_utc": "2026-12-11T04:47:56.436568+00:00",
+  "last_updated_utc": "2026-12-12T03:38:10.024917+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -1615,6 +1641,16 @@
       "company_name": "Drive",
       "domain": "drive.google.com",
       "last_sent_utc": "2026-12-11T04:47:56.436568+00:00"
+    },
+    "stradem": {
+      "company_name": "Stradem",
+      "domain": "stradem.com",
+      "last_sent_utc": "2026-12-12T03:37:19.409414+00:00"
+    },
+    "kaida": {
+      "company_name": "Kaida",
+      "domain": "kaida.dev",
+      "last_sent_utc": "2026-12-12T03:38:10.024917+00:00"
     }
   }
 }

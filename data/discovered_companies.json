@@ -1,3 +1,28 @@
 {
-  "companies": []
+  "companies": [
+    {
+      "id": "joy-thomas-pm-portfolio",
+      "company": "Joy-Thomas-Pm-Portfolio",
+      "location": "Remote (Global / India)",
+      "work_mode": "remote_global",
+      "website": "https://joy-thomas-pm-portfolio.lovable.app",
+      "focus_area": "Location: Abuja, Nigeria Remote: yes Willing to relocate: yes Role: Associate or Junior Product Manager Skills: PRDs, user research, SQL, prototyping, AI-assisted work I check line by line Portfolio: https://joy-thomas-pm-portfolio.lovable.",
+      "target_roles": [
+        "AI/ML Engineer",
+        "Software Engineer",
+        "Python Engineer",
+        "Data Scientist"
+      ],
+      "why_sampurna_fits": "Posted active AI/ML/Software engineering hiring with direct contact on Hacker News.",
+      "contacts": [
+        {
+          "name": "Joy-Thomas-Pm-Portfolio Team Lead",
+          "title": "Engineering / AI Team Manager",
+          "role_type": "team_manager",
+          "email": "joy@msdigitalskillhub.com.ng",
+          "source": "HN Who is Hiring (story 50716606)"
+        }
+      ]
+    }
+  ]
 }
