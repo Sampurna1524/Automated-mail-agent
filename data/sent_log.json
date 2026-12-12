@@ -1273,9 +1273,22 @@
       "status": "sent",
       "sent_at_utc": "2026-12-12T03:38:10.024917+00:00",
       "sent_at_ist": "2026-12-12T09:08:10.024917+05:30"
+    },
+    "joy@msdigitalskillhub.com.ng": {
+      "company_id": "joy-thomas-pm-portfolio",
+      "company_name": "Joy-Thomas-Pm-Portfolio",
+      "contact_name": "Joy-Thomas-Pm-Portfolio Team Lead",
+      "role_type": "team_manager",
+      "email": "joy@msdigitalskillhub.com.ng",
+      "subject": "AI/ML & Data Engineering Engineer (Production RAG, CV & IEEE Best Paper) — Joy-Thomas-Pm-Portfolio",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179704873522.2394.647973769697846172@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-12T04:12:15.527373+00:00",
+      "sent_at_ist": "2026-12-12T09:42:15.527373+05:30"
     }
   },
-  "last_updated_utc": "2026-12-12T03:38:10.024917+00:00",
+  "last_updated_utc": "2026-12-12T04:12:15.527373+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -1651,6 +1664,11 @@
       "company_name": "Kaida",
       "domain": "kaida.dev",
       "last_sent_utc": "2026-12-12T03:38:10.024917+00:00"
+    },
+    "joy-thomas-pm-portfolio": {
+      "company_name": "Joy-Thomas-Pm-Portfolio",
+      "domain": "joy-thomas-pm-portfolio.lovable.app",
+      "last_sent_utc": "2026-12-12T04:12:15.527373+00:00"
     }
   }
 }
