@@ -1299,9 +1299,22 @@
       "status": "sent",
       "sent_at_utc": "2026-12-15T03:38:22.436054+00:00",
       "sent_at_ist": "2026-12-15T09:08:22.436054+05:30"
+    },
+    "ryan@salesjack.com": {
+      "company_id": "salesjack",
+      "company_name": "SalesJack",
+      "contact_name": "SalesJack Team Lead",
+      "role_type": "hiring_manager",
+      "email": "ryan@salesjack.com",
+      "subject": "Production AI/ML & Data Engineering Engineer — SalesJack",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179739229750.2608.16254734620075808472@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-16T03:38:18.148878+00:00",
+      "sent_at_ist": "2026-12-16T09:08:18.148878+05:30"
     }
   },
-  "last_updated_utc": "2026-12-15T03:38:22.436054+00:00",
+  "last_updated_utc": "2026-12-16T03:38:18.148878+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -1687,6 +1700,11 @@
       "company_name": "InstaSupply",
       "domain": "instasupply.ca",
       "last_sent_utc": "2026-12-15T03:38:22.436054+00:00"
+    },
+    "salesjack": {
+      "company_name": "SalesJack",
+      "domain": "jobs.ashbyhq.com",
+      "last_sent_utc": "2026-12-16T03:38:18.148878+00:00"
     }
   }
 }
