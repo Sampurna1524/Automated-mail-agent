@@ -1325,9 +1325,22 @@
       "status": "sent",
       "sent_at_utc": "2026-12-17T03:38:19.231319+00:00",
       "sent_at_ist": "2026-12-17T09:08:19.231319+05:30"
+    },
+    "akshatkarani@gmail.com": {
+      "company_id": "akshat-karani",
+      "company_name": "Akshat Karani",
+      "contact_name": "Akshat Karani",
+      "role_type": "hiring_manager",
+      "email": "akshatkarani@gmail.com",
+      "subject": "Production Software & AI/ML Engineering Engineer — Akshat Karani",
+      "personalization_source": "dynamic_template",
+      "message_id": "<179773789636.2351.17017860776618937186@gmail.com>",
+      "status": "sent",
+      "sent_at_utc": "2026-12-20T03:38:16.745122+00:00",
+      "sent_at_ist": "2026-12-20T09:08:16.745122+05:30"
     }
   },
-  "last_updated_utc": "2026-12-17T03:38:19.231319+00:00",
+  "last_updated_utc": "2026-12-20T03:38:16.745122+00:00",
   "sent_companies": {
     "qure-ai": {
       "company_name": "Qure.ai",
@@ -1723,6 +1736,11 @@
       "company_name": "Osean Labs K.K.",
       "domain": "oseanlabs.com",
       "last_sent_utc": "2026-12-17T03:38:19.231319+00:00"
+    },
+    "akshat-karani": {
+      "company_name": "Akshat Karani",
+      "domain": "akshatkarani.github.io",
+      "last_sent_utc": "2026-12-20T03:38:16.745122+00:00"
     }
   }
 }
